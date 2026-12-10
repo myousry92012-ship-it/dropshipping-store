@@ -79,3 +79,12 @@
 .shop-notice strong{color:#343a2d}
 @media(max-width:760px){.shop-intro{padding:58px 5% 45px}.shop-count strong{font-size:38px}.shop-main{padding:36px 5% 65px}.clean-shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 15px}.clean-product-image{height:210px}.clean-product-meta{align-items:flex-start;flex-direction:column;gap:8px}.clean-product-card h2{font-size:18px}.clean-product-card>p{min-height:60px}}
 @media(max-width:480px){.shop-intro{align-items:flex-start}.shop-count{padding-top:7px}.shop-count strong{font-size:30px}.shop-count span{font-size:7px}.clean-shop-grid{grid-template-columns:1fr}.clean-product-image{height:250px}.clean-product-meta{flex-direction:row;align-items:center}.clean-product-card>p{min-height:0}}
+
+
+/* PLAYFORM category navigation and supplier product concept cards */
+.shop-category-links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.shop-category-links a{display:inline-block;padding:9px 15px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:10px;font-weight:700;text-decoration:none;transition:background .2s,border-color .2s}
+.shop-category-links a:hover{background:#e6edcf;border-color:#cbd5ad}
+.supplier-art{background:#e8e9e1}
+.supplier-art img{width:100%;height:100%;object-fit:contain;padding:18px;mix-blend-mode:multiply}
+@media(max-width:760px){.shop-category-links{gap:7px}.shop-category-links a{padding:8px 12px}}
