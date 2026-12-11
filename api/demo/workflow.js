@@ -4,13 +4,13 @@ module.exports = async function handler(request, response) {
   response.setHeader("Cache-Control", "no-store");
   response.setHeader("X-Content-Type-Options", "nosniff");
 
-  if (request.method !== "POST") {
+  if (request.method !== "POST" && request.method !== "GET") {
     response.setHeader("Allow", "POST");
     return response.status(405).json({ ok: false, error: "Method not allowed." });
   }
 
   try {
-    let body = request.body;
+    let body = request.method === "GET" ? { scenario: (request.query && request.query.scenario) || "success" } : request.body;
     if (typeof body === "string") body = JSON.parse(body);
     else if (Buffer.isBuffer(body)) body = JSON.parse(body.toString("utf8"));
     if (!body || typeof body !== "object" || Array.isArray(body)) {
