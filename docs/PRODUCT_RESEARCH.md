@@ -176,3 +176,26 @@ These six additions bring the catalogue to 24 candidates. They are all marked **
 ## Final decision
 
 Keep all 24 products in the **research catalogue**, not an active shop. Nothing is approved for sale yet. Before any listing, recalculate exact postal-code freight, recheck exact-variant stock, verify product quality/compliance, confirm returns/refund handling and compare the live delivered price again.
+
+## Follow-up discovery audit — December 11, 2026
+
+This follow-up searched the CJ catalogue for Canada-warehouse matches in six store categories (gaming desk mats, phone stands, room night lights, kitchen silicone organizers, car storage organizers and travel organizers). The filtered catalogue query returned **zero matches** in all six searches. This is not proof that CJ has no Canadian inventory at all; it means the selected search terms and filters did not surface a match we could verify. No local-stock claims are being made.
+
+The following discovery items were inspected but **not added** to the 24-candidate shortlist because they failed basic evidence or economics checks:
+
+- **RGB luminous gaming desk mat** — product PID 1401810436990570496. CJ's listing showed 711 listed and broad inventory, but the available A–G variant labels were not tied clearly to actual dimensions; the variant records returned the same implausible 200×200×40mm specification across different variants. No CJ buyer reviews were returned. A Canadian RGB desk-mat example was listed at CA$24.99, so the product could not be priced credibly with the variant mapping unresolved. This is not a reliable candidate.
+- **Silicone deer/rabbit rechargeable night light** — PID 1366301588704071680. CJ returned 8 reviews: seven 5-star and one 2-star review reporting that the battery runs out quickly. The product is flagged BATTERY for shipping. Battery runtime, charge performance and shipping treatment are not verified; this is not approved.
+- **Foldable car trunk storage box** — PID 1797172541576978432; exact black variant VID 1797172541656670208 / SKU CJYD205191101AZ. Variant cost US$5.97, weight 848g, factory stock 11,175 and CJ-owned stock 0. No buyer reviews. The generic CN-to-Canada logistics quote returned US$14.47 total with an 8–12 day ordinary option, giving estimated landed cost about CA$29.40 before card fees. Canadian Tire had a comparable folding cargo bag at CA$31.99, and Walmart examples were lower. The margin and lack of CJ-owned stock do not justify shortlisting it.
+- **Metal rotating folding phone stand** — PID 2406211036201610300; black variant VID 2406211036201610800 / SKU CJSJ206576303CX, US$1.51, 150g. No CJ buyer reviews. The exact product's strength, hinge life and phone stability have not been tested; it was not promoted into the shortlist.
+- **Retractable desktop phone stand** — PID 1399948411737870336. The supplier description contains an unclear packing-list quantity ("Phone stand*41"), so the exact included quantity/package must be corrected before considering it.
+
+Market reference checks for the follow-up include an RGB desk mat example from Setup Supplies Canada (CA$24.99), a Canadian Tire folding cargo bag (CA$31.99) and Walmart Canada cargo-organizer alternatives. URLs: https://setupsupplies.com/collections/mousepads ; https://www.canadiantire.ca/en/pdp/autotrends-folding-cargo-bag-0408120p.html ; https://www.walmart.ca/en/search?q=folding%20trunk%20organizer .
+
+### Follow-up decision
+
+- The research shortlist remains **24 candidates**: 18 hold, 6 reject, 0 approved.
+- The follow-up discovery items above are excluded from the shortlist and are not counted in the totals.
+- No product can honestly be called independently quality-verified: no sample has been purchased or physically inspected.
+- "High factory inventory" is not treated as "CJ-owned ready stock". A factory-stock number can change and does not prove the supplier will ship the exact selected variant in time.
+- Canada-warehouse matches were not found by the six filtered searches. Current estimates still rely mainly on generic China-to-Canada routes, not exact customer-postal-code checkout quotes.
+- Do not publish products for sale until the chosen sample has been inspected, the exact variant and package contents are confirmed, current stock is rechecked, and destination-postal-code freight plus the full contribution calculation pass.
