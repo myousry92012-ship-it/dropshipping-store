@@ -39,7 +39,7 @@
       return '<article class="store-product-card">' +
         '<div class="store-card-image"><span class="store-card-index">' + String(index + 1).padStart(2, "0") + ' / PF</span>' +
         '<span class="store-card-status ' + statusClass + '">' + escapeHtml(statusLabel(p.status)) + '</span>' +
-        '<img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.name) + '" loading="lazy" onerror="this.style.display=\'none\'"></div>' +
+        '<img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.name) + '" loading="lazy"></div>' +
         '<div class="store-card-content"><div class="store-card-meta"><span>' + escapeHtml(p.category) + '</span><span>PREVIEW ITEM</span></div>' +
         '<h3 class="store-card-title">' + escapeHtml(p.name) + '</h3><p class="store-card-variant">' + escapeHtml(p.variant) + '</p>' +
         '<div class="store-card-price"><div><span>Preview price</span><strong>' + money(p.targetPriceCAD) + '</strong></div></div>' +
@@ -73,7 +73,7 @@
     root.innerHTML = cart.map(item => {
       const p = getProduct(item.id);
       if (!p) return "";
-      return '<article class="cart-item"><div class="cart-item-image"><img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.name) + '" onerror="this.style.display=\'none\'"></div>' +
+      return '<article class="cart-item"><div class="cart-item-image"><img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.name) + '"></div>' +
         '<div class="cart-item-info"><strong>' + escapeHtml(p.name) + '</strong><small>' + escapeHtml(p.category) + ' · Preview item</small>' +
         '<div class="cart-quantity"><button type="button" data-qty="' + escapeHtml(p.id) + '" data-change="-1" aria-label="Decrease quantity">−</button><span>' + item.qty + '</span>' +
         '<button type="button" data-qty="' + escapeHtml(p.id) + '" data-change="1" aria-label="Increase quantity">+</button></div></div>' +
