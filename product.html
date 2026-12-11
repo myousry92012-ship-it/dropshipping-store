@@ -1,7 +1,62 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Research Notes — PLAYFORM</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"></head><body>
-<div class="announcement">PLAYFORM IS IN PRE-LAUNCH RESEARCH — NO CHECKOUT</div>
-<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">P</span> PLAYFORM<span class="brand-dot">.</span></a><nav class="page-nav"><a href="index.html">Home</a><a class="active" href="shop.html">Catalogue</a><a href="about.html">About</a><a href="faq.html">FAQ</a></nav><a class="header-cta" href="contact.html">Contact <span>↗</span></a></header>
-<main><section class="page-hero"><p class="eyebrow">PLAYFORM / PRODUCT RESEARCH</p><h1>Checked before<br><em>anything is sold.</em></h1><p class="lead">We verify exact variants, supplier stock, Canadian shipping routes, product feedback and real competitor prices before a product can be approved.</p></section>
-<section class="page-content"><div class="info-grid"><article class="info-card"><p class="eyebrow">01 / PRODUCT</p><h3>Verify the supplier</h3><p>Check the exact CJ product variant, reviews, stock and included parts. A product page with high listing volume is not proof of quality.</p></article><article class="info-card"><p class="eyebrow">02 / DELIVERY</p><h3>Recalculate shipping</h3><p>Shipping must be quoted for the customer's postal code, selected variant and current shipping method.</p></article><article class="info-card"><p class="eyebrow">03 / MARGIN</p><h3>Price honestly</h3><p>Use product cost, freight, payment fees, taxes, refunds and customer support costs. Contribution estimates are not net profit.</p></article><article class="info-card"><p class="eyebrow">04 / LAUNCH</p><h3>Test before launch</h3><p>Checkout, supplier ordering and tracking must pass sandbox tests before any real customer payment or supplier charge is enabled.</p></article></div><div class="note-panel">This is a pre-launch project. No products are currently available to purchase, and checkout is disabled.</div><p><a class="text-link" href="shop.html">← Back to the research catalogue</a></p></section></main>
-<footer><a class="brand" href="index.html"><span class="brand-mark">P</span> PLAYFORM<span class="brand-dot">.</span></a><p>Useful finds for everyday spaces. In the making.</p><span>© <span id="year"></span> PLAYFORM</span></footer><script src="script.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PLAYFORM product details and availability.">
+  <title>Product Details — PLAYFORM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement">PLAYFORM IS IN PRE-LAUNCH RESEARCH — CHECKED BEFORE IT'S SOLD</div>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">P</span> PLAYFORM<span class="brand-dot">.</span></a>
+    <nav class="page-nav" aria-label="Main navigation"><a href="index.html">Home</a><a class="active" href="shop.html">Catalogue</a><a href="about.html">About</a><a href="faq.html">FAQ</a></nav>
+    <a class="header-cta" href="contact.html">Contact <span>↗</span></a>
+  </header>
+  <main>
+    <section class="page-content" id="product-detail" aria-live="polite">
+      <p class="eyebrow">PLAYFORM / PRODUCT DETAILS</p>
+      <p>Loading product…</p>
+    </section>
+  </main>
+  <footer><a class="brand" href="index.html"><span class="brand-mark">P</span> PLAYFORM<span class="brand-dot">.</span></a><p>Useful finds for everyday spaces. In the making.</p><span>© <span id="year"></span> PLAYFORM</span></footer>
+  <script src="products.js"></script>
+  <script>
+  (() => {
+    const root=document.getElementById("product-detail");
+    const id=new URLSearchParams(location.search).get("id");
+    const product=(window.PLAYFORM_PRODUCTS||[]).find(item=>item.id===id);
+    const safe=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const money=value=>new Intl.NumberFormat("en-CA",{style:"currency",currency:"CAD"}).format(value);
+    if(!product){
+      root.innerHTML='<p class="eyebrow">PLAYFORM / PRODUCT DETAILS</p><h1>Product not found.</h1><p class="lead">This item may have moved or the link may be incomplete.</p><a class="text-link" href="shop.html">← Back to catalogue</a>';
+      return;
+    }
+    const status=product.status==="reject"?"Not moving forward":product.status==="shortlist"?"Shortlisted for final checks":"Still being researched";
+    const statusCopy=product.status==="reject"?"We are not planning to offer this item.":product.status==="shortlist"?"This item is being checked before any launch decision.":"We are still verifying the exact variant, supplier quality, stock and Canadian delivery.";
+    root.innerHTML=`
+      <p class="eyebrow">${safe(product.category)} / PRODUCT DETAILS</p>
+      <div class="info-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start">
+        <div><img src="${safe(product.image)}" alt="${safe(product.name)}" style="width:100%;height:auto;max-height:520px;object-fit:contain;background:#f5f5f5;border-radius:18px"></div>
+        <div>
+          <p class="eyebrow">PLAYFORM RESEARCH CANDIDATE</p>
+          <h1>${safe(product.name)}</h1>
+          <p class="lead">${safe(product.variant)}</p>
+          <div class="note-panel"><strong>${safe(status)}</strong><p>${safe(statusCopy)}</p></div>
+          <div class="catalogue-prices">
+            <div><span>Proposed price</span><strong>${money(product.targetPriceCAD)}</strong></div>
+            <div><span>Estimated delivery</span><strong>${safe(product.shippingDays)}</strong></div>
+          </div>
+          <p>Delivery timing is an early estimate, not a guarantee. Final shipping cost and timing depend on the destination postal code, stock location and available shipping method.</p>
+          <button class="header-cta" type="button" disabled aria-disabled="true" style="opacity:.55;cursor:not-allowed">Not available to order yet</button>
+        </div>
+      </div>
+      <p style="margin-top:32px"><a class="text-link" href="shop.html">← Back to catalogue</a></p>
+      <p class="catalogue-footnote">PLAYFORM is still in pre-launch research. No checkout or supplier order is enabled.</p>`;
+  })();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
