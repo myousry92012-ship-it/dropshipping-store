@@ -61,10 +61,9 @@
     summary.innerHTML = "";
     jsonOutput.textContent = "Waiting for the demo API…";
     try {
-      const response = await fetch("/api/demo/workflow", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ scenario })
+      const response = await fetch("/api/demo/workflow?scenario=" + encodeURIComponent(scenario), {
+        method: "GET",
+        headers: { "Accept": "application/json" }
       });
       const result = await response.json();
       if (!response.ok || result.ok !== true) {
