@@ -7,8 +7,8 @@ Updated: December 11, 2026
 | Step | Status | What is done / what remains |
 |---|---|---|
 | 1. Audit current website and repository | Complete | Reviewed the existing GitHub Pages HTML/CSS/JS. Preserved the main branch and created a separate build branch. |
-| 2. Research 3–5 candidates in each of six categories | First pass complete; not launch-ready | 18 CJ variants were researched across Gaming, Phone & Tech, Room, Kitchen, Car, and Outdoor & Travel. Costs, weights, variants, sample Canada freight, reviews, competitor checks and stock locations were inspected. 12 remain on hold and 6 are rejected; none are approved for sale. We need stronger replacements for rejected items and more exact checks. |
-| 3. Build the store catalogue and customer-facing pages | Complete for pre-launch review | Homepage and catalogue show six categories, 18 research cards, proposed CAD prices, estimated landed cost and status labels. All pages keep the store clearly pre-launch; no checkout or buy buttons. |
+| 2. Research 3–5 candidates in each of six categories | First pass complete; not launch-ready | 24 CJ variants were researched across Gaming, Phone & Tech, Room, Kitchen, Car, and Outdoor & Travel. Costs, weights, variants, sample Canada freight, reviews, competitor checks and stock locations were inspected. 18 remain on hold and 6 are rejected; none are approved for sale. The six additions are still provisional and require fit, quality, stock and exact-postal-code checks. |
+| 3. Build the store catalogue and customer-facing pages | Complete for pre-launch review | Homepage and catalogue show six categories, 24 research cards, proposed CAD prices, estimated landed cost and status labels. All pages keep the store clearly pre-launch; no checkout or buy buttons. |
 | 4. Create the secure automation foundation | Partial | Added a server-only helper using CJ's current standard dropshipping flow: freight quote, create order, confirm order, separate balance payment, plus sandbox create/confirm/simulated-payment/test-tracking helpers. Added webhook signature helper, health endpoint and database schema. Still needed: database connection, payment checkout/webhook, durable CJ webhook route and customer email notifications. |
 | 5. Deploy a separate review copy | Complete | Created a separate Vercel project and deployed a review snapshot. It does not replace the existing GitHub Pages site and is not automatically synced with the GitHub branch. |
 | 6. Run end-to-end sandbox tests | Not yet complete | The public endpoint confirms that no CJ/payment/database credentials are configured and live fulfilment is off. To test CJ's sandbox, the server will need an API token stored as a Vercel secret; sandbox orders simulate payment/tracking but do not deliver real items. A database and webhook tests are also required. |
@@ -16,8 +16,8 @@ Updated: December 11, 2026
 
 ## Current product decision
 
-- 18 candidates on the research catalogue.
-- 12 hold for more checks.
+- 24 candidates on the research catalogue.
+- 18 hold for more checks.
 - 6 rejected.
 - 0 approved for sale.
 
