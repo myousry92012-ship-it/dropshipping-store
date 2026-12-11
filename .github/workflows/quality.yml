@@ -1,0 +1,28 @@
+name: PLAYFORM quality checks
+
+on:
+  push:
+    branches:
+      - main
+      - playform-prelaunch-build
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run automation unit tests
+        run: npm test
+      - name: Check JavaScript syntax
+        run: |
+          node --check automation-demo.js
+          node --check api/demo/workflow.js
+          node --check lib/demo-workflow.js
