@@ -115,7 +115,7 @@ Ask the parent to run all four buttons:
 3. **Test invalid payment signature** — demonstrates that an untrusted payment event is rejected before fulfilment.
 4. **Test supplier payment failure** — demonstrates that a supplier-payment problem stops dispatch/tracking notification and is flagged for reconciliation.
 
-The page returns a server-side trace and a JSON response. The Node test suite is run with `npm test`.
+The page returns a server-side trace and a JSON response. The Node test suite is run with `npm test`. The GitHub Actions quality workflow has also completed successfully, including all six unit tests and JavaScript syntax checks.
 
 **Be clear when demonstrating:** these are executable server-side simulations, not actual Stripe or CJ account transactions. They do not collect card information, contact CJ, spend money, create real shipping labels or send email. That allows the workflow and its safety behaviour to be shown before any payment credentials or supplier-account access are connected.
 
@@ -128,3 +128,10 @@ The next integration stage uses test credentials only:
 - Email test/preview mode for customer notification checks.
 
 Do not add live Stripe keys, switch CJ to live order mode, add real products to checkout, or enable `LIVE_FULFILLMENT_ENABLED` as part of a parent demonstration. The store currently has zero approved products.
+
+
+### Verified staging link
+
+Parent-facing automation demo: https://playform-prelaunch-myousry92012-4492s-projects.vercel.app/automation-demo.html
+
+The success, duplicate-event, invalid-signature and supplier-payment-failure scenarios were smoke-tested against the deployed server endpoint. These are synthetic demo events and do not touch actual payment, supplier or customer accounts.
