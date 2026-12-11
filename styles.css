@@ -101,3 +101,34 @@
 .kitchen-visual{background:#e4e8d9}
 .concept-symbol{font:500 112px var(--display);color:#6d795d;line-height:1}
 @media(max-width:760px){.shop-category-links{gap:7px}.category-filter{padding:8px 12px}}
+
+
+/* PLAYFORM research catalogue */
+.catalogue-intro{align-items:center}
+.catalogue-notice{padding:17px 19px;margin-bottom:28px;background:#eceee5;border:1px solid #dfe2d5;color:#64695d;font-size:12px;line-height:1.75}
+.catalogue-notice strong{display:block;color:#252a21;font-size:13px;margin-bottom:4px}
+.catalogue-filters{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 16px}
+.catalogue-status-summary{font-size:11px;color:#7a7e73;margin:0 0 22px}
+.catalogue-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 20px}
+.catalogue-card{min-width:0;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.catalogue-image{height:245px;display:flex;align-items:center;justify-content:center;background:#e8e9e1;position:relative;overflow:hidden}
+.catalogue-image img{width:100%;height:100%;object-fit:contain;padding:20px;mix-blend-mode:multiply}
+.catalogue-status{position:absolute;top:13px;right:13px;padding:7px 9px;border-radius:2px;background:#ece9df;color:#6e6b5e;font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.status-shortlist .catalogue-status{background:#e6edcf;color:#647c2b}
+.status-reject .catalogue-status{background:#f1e2df;color:#92554b}
+.catalogue-meta{display:flex;justify-content:space-between;gap:10px;margin-top:16px;color:#85897e;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.catalogue-card h2{font:600 20px var(--display);letter-spacing:-.045em;margin:8px 0 3px}
+.catalogue-variant{font-size:10px;color:#898d82;margin:0 0 13px}
+.catalogue-prices{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;background:#eceee5}
+.catalogue-prices div{display:flex;flex-direction:column;gap:4px}
+.catalogue-prices span{font-size:8px;color:#73786b;letter-spacing:.07em;text-transform:uppercase}
+.catalogue-prices strong{font:600 17px var(--display);color:#272c23}
+.catalogue-contribution{font-size:10px;color:#6c7f3e;font-weight:700;margin:10px 0}
+.catalogue-risk{min-height:54px;font-size:11px;line-height:1.7;color:#777b70;margin:0}
+.catalogue-links{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.catalogue-links a{font-size:10px;font-weight:700;border-bottom:1px solid #a9b18f;padding-bottom:4px}
+.catalogue-links span{font-size:8px;color:#9a9d93;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.catalogue-footnote{border-top:1px solid var(--line);margin-top:38px;padding-top:18px}
+.catalogue-footnote p{font-size:10px;color:#777b70;line-height:1.8;margin:0 0 10px}
+@media(max-width:900px){.catalogue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.catalogue-grid{grid-template-columns:1fr}.catalogue-image{height:260px}.catalogue-prices{grid-template-columns:1fr 1fr}.catalogue-links{align-items:flex-start;flex-direction:column}.catalogue-risk{min-height:0}}
