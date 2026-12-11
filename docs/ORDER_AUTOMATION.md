@@ -1,81 +1,91 @@
-# PLAYFORM — Order automation blueprint
+# PLAYFORM — CJ automatic order and tracking blueprint
 
-## Goal
+## Target customer flow
 
-After a customer's payment is confirmed by a signed payment-provider webhook, PLAYFORM should create the corresponding CJ order, pay CJ from the CJ account balance, receive CJ order/logistics changes, and send tracking to the customer. The current repository contains a guarded CJ API helper and an order/webhook schema draft. **It does not yet process live payments or create live CJ orders.**
+1. A customer places an order through the PLAYFORM checkout.
+2. A payment provider sends a signed "payment successful" event to our server.
+3. PLAYFORM verifies the signature, checks the amount/currency against its server-side order record, and records the event once.
+4. The server checks the exact CJ variant stock and recalculates freight for the selected origin country and customer's postal code.
+5. PLAYFORM creates a normal CJ dropshipping order, then confirms it.
+6. PLAYFORM pays the CJ order from the CJ balance after the database has recorded the CJ order ID and locked the payment action against retries.
+7. CJ sends status/tracking updates. PLAYFORM stores the change and emails the tracking information to the customer.
 
-## Intended architecture
+## Current verified CJ API flow for normal dropshipping
 
-1. **Storefront** — current HTML/CSS/JavaScript pages and 18-candidate research catalogue. Checkout remains disabled.
-2. **Hosted checkout** — a payment provider owned and administered by an eligible adult. Card data remains with the provider; PLAYFORM should never store card numbers/CVV.
-3. **Payment webhook** — verifies the provider's signed event on the server; never trust a redirect or browser-supplied "paid" value.
-4. **Order database** — persist order state and unique payment event IDs before supplier fulfilment. The schema draft is in `database/schema.sql`.
-5. **CJ freight quote** — recalculate shipping for exact CJ variant IDs, quantities, destination country and customer postal code. Select a current returned logistics method, not a hardcoded guessed method.
-6. **CJ order creation and supplier payment** — call CJ's order API only after payment has been verified and the store order has been locked against duplicate processing.
-7. **Tracking** — receive CJ logistics updates, persist them idempotently, then send tracking links/status messages to customers.
+This store uses CJ's standard dropshipping order API, not CJ's separate private-inventory API.
 
-## CJ API behaviour verified against current CJ API v2.0 documentation
+### 1. Freight quote
 
-### Creating a standard dropshipping order
+- Endpoint: POST /logistic/freightCalculate.
+- Required: startCountryCode, endCountryCode and product variant IDs/quantities.
+- Optional: delivery ZIP/postal code, house number and other fields.
+- The response contains available logisticName values, sample costs and transit-time ranges.
+- The server must use the actual origin country currently holding the selected variant. It must not assume China if a selected warehouse is in another country.
+- At checkout, always calculate freight again for the actual postal code; the catalogue quotes are only research samples.
 
-Endpoint: `POST /shopping/order/createOrderV2`
+Official CJ docs: https://developers.cjdropshipping.com/en/api/api2/api/logistic.html
 
-- `payType=2`: create the order and pay from the CJ account balance through the order flow.
-- `payType=3`: create the order without initiating payment, then call the balance-payment endpoint separately if/when payment is approved.
-- `isSandbox=1`: simulated order/payment only. CJ explicitly states sandbox orders do not create real charges, real logistics or fulfilment.
-- The `logisticName` should be a method returned by the current freight calculation for that exact order.
-- Products are sent as CJ variant IDs (`vid`), quantities and stable store line-item IDs.
-- Use a unique store `orderNumber`. CJ's response includes the CJ order ID, order number, product amount, postage amount and order status.
+### 2. Create and confirm the normal dropshipping order
 
-CJ references:
-- Create Order V2: https://developers.cjdropshipping.com/en/api/api2/api/shopping.html
-- Freight calculation: https://developers.cjdropshipping.com/en/api/api2/api/logistic.html
-- Balance payment: https://developers.cjdropshipping.com/en/api/api2/api/shopping.html
+- Endpoint: POST /shopping/order/createOrder.
+- Required fields include orderNumber, customer shipping fields, fromCountryCode, the exact logisticName, and a products list.
+- Each product row uses the CJ vid, integer quantity, and shippingName.
+- isSandbox=1 creates a simulated sandbox order. The standard order-create API does not take the payType field shown in the private-inventory API.
+- New orders start as CREATED; call PATCH /shopping/order/confirmOrder with the returned order ID to confirm it. The documented status then becomes UNPAID.
 
-The helper `lib/cj-api.js` implements:
-- exact-variant freight calculation including an optional postal code;
-- real order creation locked behind `LIVE_FULFILLMENT_ENABLED=true`, `CJ_SANDBOX=false`, a verified payment and an idempotency confirmation;
-- a separate sandbox order helper using `isSandbox=1`.
+Official CJ docs: https://developers.cjdropshipping.com/en/api/api2/api/shopping_new.html
 
-### CJ tracking webhook
+### 3. Pay the normal dropshipping order from CJ balance
 
-CJ webhook requirements in the current documentation:
-- public HTTPS callback, POST JSON;
-- request header `sign` is Base64(HMAC-SHA256(secret = the API account's openId, message = raw JSON request body));
-- use the `messageId` as a deduplication key;
-- persist a validated event durably before acknowledging it;
-- return HTTP 200 within 3 seconds. CJ states failed pushes are not resent, so webhook handling must be reliable and idempotent.
+- Endpoint: POST /shopping/pay/payBalanceV2.
+- For a standard dropshipping order, pass shipmentOrderId and omit orderType. The current CJ documentation says the default (no orderType) is the normal dropshipping-order balance-payment flow.
+- The separate private-inventory flow uses orderType=9; do not mix that with this store's normal dropshipping flow.
+- CJ wallet balance must be sufficient for the full supplier cost and postage.
+- Payment must be a one-time, durably locked action. If a request times out with an uncertain result, reconcile the CJ order/payment status before retrying.
 
-`lib/cj-webhook.js` contains raw-body signature verification. The actual callback route is deliberately not registered until a persistent database is connected and the event processing has been tested.
+Official CJ docs: https://developers.cjdropshipping.com/en/api/api2/api/shopping.html
 
-CJ webhook reference: https://developers.cjdropshipping.com/en/api/api2/api/webhook.html
+### 4. Sandbox testing
 
-## Security and duplicate-order controls
+- Create an order using isSandbox=1.
+- Call POST /shopping/sandbox/simulatePay with the sandbox order ID to simulate payment.
+- Use POST /shopping/sandbox/updateTrackNumber to put a test tracking value on that sandbox order and test PLAYFORM's tracking update handling.
+- CJ documents that sandbox actions do not create real charges, shipping labels, logistics or fulfillment. They test the software path, not actual delivery.
 
-- Never put CJ or payment-provider secrets in HTML, browser JavaScript, GitHub commits or public environment variables.
-- Only the server can call CJ. Never trust item prices, postage or payment status submitted by the browser.
-- Verify payment-provider webhook signatures before fulfilment.
-- Store unique payment event IDs and unique store order numbers before calling CJ; retries must not create duplicate supplier orders.
-- Keep live fulfilment disabled until the payment provider, database, CJ credentials and final postal-code freight are configured and sandbox tests pass.
-- Store only necessary customer data. Never log full address/phone data, card details or credentials.
-- If payment status or supplier creation is uncertain, stop for reconciliation; do not blindly retry a supplier payment.
-- CJ wallet balance must be sufficient for item cost and postage. Customer payouts and CJ supplier charges are separate cash flows.
+Official CJ docs: https://developers.cjdropshipping.com/en/api/api2/api/shopping_new.html
 
-## Current implementation boundary
+## CJ webhook validation
 
-Implemented on the build branch:
-- `lib/cj-api.js`: CJ freight helper, guarded live-order helper, sandbox-order helper.
-- `lib/cj-webhook.js`: CJ HMAC signature verification.
-- `api/health.js`: safe pre-launch readiness endpoint.
-- `database/schema.sql`: draft order and webhook-event schema.
-- `.env.example`: server-only environment variable names and safe default flags.
+The current CJ webhook documentation requires:
+- Public HTTPS callback.
+- Read the raw JSON request body before parsing it.
+- Verify the sign header as Base64(HMAC-SHA256(secret = the API account's openId, message = raw request body)).
+- Use messageId as an idempotency key; a message may be delivered more than once.
+- Return HTTP 200 within three seconds. CJ says failed pushes are not resent and continuous failures can cause automatic closure.
 
-Not yet implemented/configured:
-- payment checkout and verified payment webhook;
-- provisioned production database and migrations;
-- CJ webhook callback route plus customer email notifications;
-- live Vercel GitHub connection (the Vercel account currently reports no GitHub Login Connection);
-- CJ sandbox round-trip using a real API credential;
-- production supplier order flow.
+The helper lib/cj-webhook.js implements raw-body signature verification, but a durable callback route still needs to be added and tested with a database.
 
-Do not enable live fulfilment until all of the above are complete and an adult account owner has reviewed the final financial and account setup.
+Official CJ docs: https://developers.cjdropshipping.com/en/api/api2/api/webhook.html
+
+## What the repository currently implements
+
+- lib/cj-api.js: freight quote helper; guarded standard dropshipping order creation and confirmation; separate balance-payment helper; sandbox create/simulate-pay/test-tracking helpers.
+- lib/cj-webhook.js: CJ HMAC signature verification helper.
+- api/health.js: reports readiness without exposing secrets.
+- database/schema.sql: PostgreSQL order and webhook-event table draft.
+- .env.example: required server-only variable names; live fulfilment defaults off; sandbox defaults on.
+
+## Still required before real orders
+
+- Create/connect a persistent database and deploy its schema.
+- Build the hosted checkout session endpoint and signed payment webhook.
+- Add a CJ webhook route and durable idempotent processing.
+- Add customer email/tracking notifications.
+- Add order reconciliation logic for timeouts, stock failures and refunds.
+- Configure CJ API credentials as Vercel server-only secrets.
+- Run the full CJ sandbox create → confirm → simulate-pay → test-tracking flow.
+- Test actual postal-code freight and check the CJ wallet funding requirement.
+- Have an adult account owner complete payment-provider verification and approve the financial setup.
+- Keep LIVE_FULFILLMENT_ENABLED=false until all checks pass and an adult approves the switch.
+
+No payment account has been configured, no real order has been created, and no CJ balance has been charged.
