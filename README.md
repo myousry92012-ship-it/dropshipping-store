@@ -55,3 +55,13 @@ Freight estimates are generic China-to-Canada examples, not guaranteed prices fo
 Checkout and live fulfilment remain disabled. The health endpoint currently reports no CJ credentials, no payment credentials and no database. The next financial-account stage needs a legal guardian/account owner; see `docs/PARENT_REVIEW.md` before setting up payments. Stripe's first payout delay and the separate CJ-wallet supplier charge mean zero-upfront same-day fulfilment is not assured.
 
 The working branch remains `playform-prelaunch-build`; pull request #1 is still draft and unmerged into `main`. Do not merge or enable live fulfilment without a separate adult review and explicit approval.
+
+
+## Safe automation demonstration
+
+- Open `automation-demo.html` to run the server-side test workflow.
+- `POST /api/demo/workflow` supports the successful-order, duplicate-event, invalid-signature and supplier-payment-failure scenarios.
+- The demo is isolated from real Stripe, CJ, payment, email and carrier systems.
+- Run the built-in Node test suite with `npm test`.
+
+The demonstration shows the order sequence and the fail-closed behaviour, but is not a live third-party sandbox integration. Real Stripe test mode and CJ sandbox testing remain a separate adult-account setup step.
