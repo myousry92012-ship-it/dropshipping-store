@@ -3,81 +3,159 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Useful accessories for gaming, tech, room, kitchen, car and travel.">
-  <title>PLAYFORM — Upgrade your setup</title>
+  <meta name="description" content="PLAYFORM — useful accessories for gaming, tech, room, kitchen, car and travel.">
+  <meta name="theme-color" content="#f4f3ed">
+  <title>PLAYFORM — Everyday upgrades, better picks</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="storefront.css">
 </head>
-<body>
-  <div class="announcement">USEFUL ACCESSORIES — SIX CATEGORIES, CAREFULLY CHECKED</div>
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="PLAYFORM home"><span class="brand-mark">P</span> PLAYFORM<span class="brand-dot">.</span></a>
-    <nav class="page-nav" aria-label="Main navigation"><a class="active" href="index.html">Home</a><a href="shop.html">Shop</a><a href="automation-demo.html">Automation</a><a href="about.html">About</a><a href="faq.html">FAQ</a></nav>
-    <a class="header-cta" href="contact.html">Contact <span>↗</span></a>
+<body class="storefront">
+  <div class="announcement">PLAYFORM / EVERYDAY UPGRADES, BETTER PICKS</div>
+  <header class="site-header store-header">
+    <a class="brand" href="#home" aria-label="PLAYFORM home"><span class="brand-mark">P</span> PLAYFORM<span class="brand-dot">.</span></a>
+    <nav class="page-nav" aria-label="Main navigation">
+      <a class="active" href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#about">About</a>
+    </nav>
+    <button class="cart-trigger" id="open-cart" type="button" aria-label="Open shopping cart">
+      <span class="cart-trigger-label">Cart</span><span class="cart-count" id="cart-count">0</span>
+    </button>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> GAMING · TECH · ROOM · KITCHEN · CAR · TRAVEL</p>
+  <main id="home">
+    <section class="store-hero">
+      <div class="store-hero-copy">
+        <p class="eyebrow"><span></span> THE PLAYFORM EDIT / 001</p>
         <h1>Everyday upgrades.<br><em>Better picks.</em></h1>
-        <p class="hero-description">Useful upgrades for gaming, tech, room, kitchen, car and travel. A tighter collection of everyday accessories, researched before anything is sold.</p>
-        <a class="primary-button" href="shop.html">Explore the edit <span>↘</span></a>
-        <div class="hero-note"><span class="note-line"></span> CHECK THE PRODUCT. CHECK THE NUMBERS.</div>
+        <p class="store-hero-lead">Useful finds for your setup, your space and the little things that make everyday life easier.</p>
+        <div class="store-hero-actions">
+          <a class="primary-button" href="#shop">Explore the collection <span>↘</span></a>
+          <a class="quiet-link" href="#how-it-works">See how ordering works</a>
+        </div>
+        <div class="store-hero-proof">
+          <div><strong>06</strong><span>Categories</span></div>
+          <div><strong>24</strong><span>Preview picks</span></div>
+          <div><strong>01</strong><span>Simple cart</span></div>
+        </div>
       </div>
-      <div class="hero-art" aria-label="Abstract gaming setup illustration">
-        <div class="art-glow"></div><div class="art-grid"></div>
-        <div class="monitor"><div class="monitor-screen"><div class="screen-orbit"></div><div class="screen-word">PLAY<br>YOUR<br>WAY<span>.</span></div><div class="screen-scan"></div></div><div class="monitor-neck"></div><div class="monitor-base"></div></div>
-        <div class="desk"></div><div class="keyboard"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="art-tag tag-top">01 / THE SETUP</div><div class="art-tag tag-bottom">FOCUS MODE: ON</div>
+      <div class="store-hero-art" aria-label="Featured PLAYFORM product collection">
+        <div class="hero-art-backdrop"></div>
+        <div class="hero-art-small hero-art-top"><span>THE EVERYDAY EDIT</span><strong>01 / 06</strong></div>
+        <div class="hero-product hero-product-main"><img src="https://cf.cjdropshipping.com/1619570240083.jpg" alt="Extended gaming desk mat"></div>
+        <div class="hero-product hero-product-small"><img src="https://cf.cjdropshipping.com/7e0677c5-b808-4c2a-8cef-4acbe67f3b15.jpg" alt="Motion-sensor room lights"></div>
+        <div class="hero-art-caption"><span>PLAYFORM SELECTION</span><strong>Small details.<br>Better everyday.</strong></div>
+        <div class="hero-art-stamp">PF<span> / 01</span></div>
       </div>
     </section>
 
-    <section class="ticker" aria-label="Store values"><span>LESS CLUTTER</span><b>✳</b><span>MORE FOCUS</span><b>✳</b><span>SMARTER SETUPS</span><b>✳</b><span>LESS CLUTTER</span></section>
-
-    <section class="collection section-wrap" id="collection">
-      <div class="section-heading"><div><p class="eyebrow">THE FIRST EDIT / 001</p><h2>Useful finds.<br><em>Better decisions.</em></h2></div><p class="section-intro">A first research catalogue across gaming, phone and tech, room, kitchen, car, and travel. Every candidate is checked for real delivered cost before it can be offered.</p></div>
-      <div class="product-grid">
-        <article class="product-card">
-          <div class="product-visual supplier-art"><img src="https://cf.cjdropshipping.com/45737c0a-4da2-4e73-88ef-c6c1c8f7de57.jpg" alt="Phone screen cleaning kit"><span class="visual-label">PHONE &amp; TECH</span></div>
-          <div class="product-info"><div><p class="product-type">PHONE &amp; TECH</p><h3>Everyday tech accessories</h3></div><span class="status">RESEARCH</span></div>
-          <p class="product-copy">Desk stands, cleaning tools and compact accessories. Compatibility and delivered cost still need checking.</p>
-        </article>
-        <article class="product-card">
-          <div class="product-visual supplier-art"><img src="https://cf.cjdropshipping.com/7e0677c5-b808-4c2a-8cef-4acbe67f3b15.jpg" alt="Motion sensor night lights"><span class="visual-label">ROOM</span></div>
-          <div class="product-info"><div><p class="product-type">ROOM ACCESSORIES</p><h3>Lighting and room upgrades</h3></div><span class="status">RESEARCH</span></div>
-          <p class="product-copy">Night lights and practical room accessories, checked for stock, battery shipping and safety requirements.</p>
-        </article>
-        <article class="product-card">
-          <div class="product-visual supplier-art"><img src="https://oss-cf.cjdropshipping.com/product/2026/01/13/09/5b89e174-6052-4a40-ab06-5dd23e01d266.jpg" alt="Cactus sink strainer"><span class="visual-label">KITCHEN</span></div>
-          <div class="product-info"><div><p class="product-type">KITCHEN ACCESSORIES</p><h3>Simple kitchen tools</h3></div><span class="status">RESEARCH</span></div>
-          <p class="product-copy">Low-cost kitchen organisers, still being checked against exact fit, quality and shipping cost.</p>
-        </article>
-        <article class="product-card">
-          <div class="product-visual supplier-art"><img src="https://cf.cjdropshipping.com/fb136fb2-fe5b-41c5-9983-bf38046de66b.jpg" alt="USB ambient car LED strip"><span class="visual-label">CAR</span></div>
-          <div class="product-info"><div><p class="product-type">CAR ACCESSORIES</p><h3>Interior light accents</h3></div><span class="status">RESEARCH</span></div>
-          <p class="product-copy">Interior light strips are being checked for power, installation, adhesive quality and safe use.</p>
-        </article>
-        <article class="product-card">
-          <div class="product-visual supplier-art"><img src="https://cf.cjdropshipping.com/7a103773-12bf-4bc5-8b8d-505a5532d23e.jpg" alt="Travel packing cube set"><span class="visual-label">OUTDOOR &amp; TRAVEL</span></div>
-          <div class="product-info"><div><p class="product-type">OUTDOOR &amp; TRAVEL</p><h3>Travel organisation</h3></div><span class="status">RESEARCH</span></div>
-          <p class="product-copy">Packing and travel organisers selected for useful features and sensible delivery costs.</p>
-        </article>
-        <article class="product-card">
-          <div class="product-visual supplier-art"><img src="https://cf.cjdropshipping.com/1619570240083.jpg" alt="Extended gaming desk mat"><span class="visual-label">GAMING</span></div>
-          <div class="product-info"><div><p class="product-type">GAMING ACCESSORIES</p><h3>Setup essentials</h3></div><span class="status">RESEARCH</span></div>
-          <p class="product-copy">Desk and gaming accessories, compared against Canadian prices before anything is approved.</p>
-        </article>
-      </div>
-      <p class="disclaimer">Pre-launch research page. These are product candidates, not confirmed offers for sale. Prices, stock, exact delivery routes and product compliance must be rechecked. No orders or payments are being accepted.</p>
-      <div style="margin-top:24px"><a class="primary-button" href="shop.html">View all 24 research candidates <span>↗</span></a></div>
+    <section class="store-promise" aria-label="Store information">
+      <div><span class="promise-icon">✳</span><strong>Useful by design</strong><small>Practical everyday accessories</small></div>
+      <div><span class="promise-icon">↗</span><strong>Clear product details</strong><small>Variants and delivery estimates shown</small></div>
+      <div><span class="promise-icon">◌</span><strong>Preview cart</strong><small>No payment or order is submitted</small></div>
     </section>
 
-    <section class="about" id="about"><div class="about-inner"><p class="eyebrow">NOT MORE STUFF. BETTER PICKS.</p><h2>Only keep what<br><em>earns its place.</em></h2><p>We're building this collection carefully: checking the real delivered cost, product quality, compatibility and whether people actually want it before anything goes on sale.</p><a href="#collection" class="text-link">See the research catalogue <span>↗</span></a></div><div class="about-number">PF<span> / 01</span></div></section>
+    <section class="store-category-section" aria-labelledby="category-heading">
+      <div class="store-section-heading">
+        <div><p class="eyebrow">BROWSE BY CATEGORY</p><h2 id="category-heading">Find your <em>next upgrade.</em></h2></div>
+        <p>From your desk to your daily drive, explore the collection by what you need.</p>
+      </div>
+      <div class="category-tiles">
+        <button class="category-tile" type="button" data-category-jump="Gaming"><span class="category-tile-number">01</span><span class="category-tile-icon">⌘</span><strong>Gaming</strong><small>Setup essentials</small><span class="category-tile-arrow">↗</span></button>
+        <button class="category-tile" type="button" data-category-jump="Phone & Tech"><span class="category-tile-number">02</span><span class="category-tile-icon">▣</span><strong>Phone &amp; Tech</strong><small>Everyday tech</small><span class="category-tile-arrow">↗</span></button>
+        <button class="category-tile" type="button" data-category-jump="Room"><span class="category-tile-number">03</span><span class="category-tile-icon">⌂</span><strong>Room</strong><small>Make it yours</small><span class="category-tile-arrow">↗</span></button>
+        <button class="category-tile" type="button" data-category-jump="Kitchen"><span class="category-tile-number">04</span><span class="category-tile-icon">◇</span><strong>Kitchen</strong><small>Little helpers</small><span class="category-tile-arrow">↗</span></button>
+        <button class="category-tile" type="button" data-category-jump="Car"><span class="category-tile-number">05</span><span class="category-tile-icon">⌁</span><strong>Car</strong><small>On the move</small><span class="category-tile-arrow">↗</span></button>
+        <button class="category-tile" type="button" data-category-jump="Outdoor & Travel"><span class="category-tile-number">06</span><span class="category-tile-icon">↗</span><strong>Outdoor &amp; Travel</strong><small>Ready to go</small><span class="category-tile-arrow">↗</span></button>
+      </div>
+    </section>
+
+    <section class="store-shop-section" id="shop" aria-labelledby="shop-heading">
+      <div class="store-section-heading shop-heading">
+        <div><p class="eyebrow">THE COLLECTION / 001</p><h2 id="shop-heading">Good finds.<br><em>One easy cart.</em></h2></div>
+        <p>Explore the current PLAYFORM preview collection. Add items to the cart or use Buy Now to jump straight to your cart.</p>
+      </div>
+      <div class="preview-banner">
+        <span class="preview-banner-mark">i</span>
+        <div><strong>PLAYFORM PRE-LAUNCH PREVIEW</strong><p>Every product and price is still under review. Cart actions are interactive demos only — no payment details, customer orders or supplier purchases are taken.</p></div>
+      </div>
+      <div class="store-toolbar">
+        <div class="store-filter-list" id="store-filters" aria-label="Filter products">
+          <button class="store-filter active" type="button" data-filter="all" aria-pressed="true">All items <span id="all-count">24</span></button>
+          <button class="store-filter" type="button" data-filter="Gaming" aria-pressed="false">Gaming</button>
+          <button class="store-filter" type="button" data-filter="Phone & Tech" aria-pressed="false">Phone &amp; Tech</button>
+          <button class="store-filter" type="button" data-filter="Room" aria-pressed="false">Room</button>
+          <button class="store-filter" type="button" data-filter="Kitchen" aria-pressed="false">Kitchen</button>
+          <button class="store-filter" type="button" data-filter="Car" aria-pressed="false">Car</button>
+          <button class="store-filter" type="button" data-filter="Outdoor & Travel" aria-pressed="false">Outdoor &amp; Travel</button>
+        </div>
+        <label class="store-search"><span aria-hidden="true">⌕</span><input id="product-search" type="search" placeholder="Search the collection..." autocomplete="off"><kbd>⌕</kbd></label>
+      </div>
+      <div class="store-result-line"><span id="result-count">Showing all items</span><span>PRE-LAUNCH / PROPOSED PRICES IN CAD</span></div>
+      <div class="store-product-grid" id="store-product-grid" aria-live="polite">
+        <div class="store-loading">Preparing the PLAYFORM collection…</div>
+      </div>
+      <div class="store-end-note"><span>✳</span><p><strong>Still choosing the right products.</strong> Items stay in preview until their exact quality, supplier stock, delivery cost and product requirements have been checked.</p></div>
+    </section>
+
+    <section class="order-story" id="how-it-works">
+      <div class="order-story-heading">
+        <div><p class="eyebrow">A SIMPLE ORDER JOURNEY</p><h2>From your cart<br><em>to your doorstep.</em></h2></div>
+        <div class="order-story-status"><span></span><strong>Planned workflow</strong><small>Not connected to live payments or suppliers yet</small></div>
+      </div>
+      <div class="order-steps">
+        <article><span>01</span><div class="order-step-icon">▤</div><h3>You build your cart</h3><p>Choose what you like, check the item details and review the order total.</p></article>
+        <article><span>02</span><div class="order-step-icon">✓</div><h3>Payment is verified</h3><p>A payment provider confirms the payment before any fulfilment starts.</p></article>
+        <article><span>03</span><div class="order-step-icon">↗</div><h3>Supplier fulfils it</h3><p>The order is sent to the supplier and the shipping status is requested.</p></article>
+        <article><span>04</span><div class="order-step-icon">⌁</div><h3>Tracking is shared</h3><p>Once tracking is available, an update can be sent to the customer.</p></article>
+      </div>
+      <p class="order-story-footnote">This is the intended order process, not a claim that these live services are connected. Real checkout stays disabled until the products, adult-owned payment account, supplier account and full test flow are approved.</p>
+    </section>
+
+    <section class="store-about" id="about">
+      <div><p class="eyebrow">THE PLAYFORM POINT OF VIEW</p><h2>Less random stuff.<br><em>Better everyday.</em></h2></div>
+      <div class="store-about-copy"><p>PLAYFORM is being built around useful accessories for the places you spend your time — your setup, your room, your kitchen, your car and everywhere you go.</p><p>We would rather check a product properly than rush it onto the store. The goal is a collection that makes sense, with clear details and no surprises.</p><a href="#shop" class="text-link">Explore the collection <span>↗</span></a></div>
+    </section>
   </main>
-  <footer><a class="brand" href="index.html"><span class="brand-mark">P</span> PLAYFORM<span class="brand-dot">.</span></a><p>Independent setup essentials. In the making.</p><span>© <span id="year"></span> PLAYFORM · <a href="contact.html">Contact</a></span></footer>
+
+  <footer class="store-footer">
+    <a class="brand" href="#home"><span class="brand-mark">P</span> PLAYFORM<span class="brand-dot">.</span></a>
+    <p>Everyday upgrades. Better picks.</p>
+    <span>© <span id="year"></span> PLAYFORM · <a href="#about">About</a></span>
+  </footer>
+
+  <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title" aria-modal="true" role="dialog" hidden>
+    <div class="cart-drawer-header"><div><p class="eyebrow">YOUR SELECTION</p><h2 id="cart-title">Your cart <span id="cart-header-count">(0)</span></h2></div><button class="icon-button" id="close-cart" type="button" aria-label="Close cart">×</button></div>
+    <div class="cart-preview-alert"><strong>PREVIEW CART</strong><span>Items and totals are demonstrations. Nothing is reserved or ordered.</span></div>
+    <div class="cart-items" id="cart-items"><div class="cart-empty"><span>◇</span><h3>Your cart is waiting.</h3><p>Find something useful in the collection and add it here.</p><button type="button" class="text-link" id="continue-shopping">Continue shopping ↗</button></div></div>
+    <div class="cart-drawer-footer">
+      <div class="cart-subtotal"><span>Proposed subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
+      <p class="cart-total-note">Shipping, taxes and final pricing are not calculated in this preview.</p>
+      <button class="order-now-button" id="order-now" type="button" disabled>Order Now <span>↗</span></button>
+      <p class="cart-stop-note">The next step is shown for demonstration only. Live checkout is not enabled.</p>
+    </div>
+  </aside>
+
+  <div class="checkout-backdrop" id="checkout-backdrop" hidden>
+    <section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+      <button class="icon-button checkout-close" id="close-checkout" type="button" aria-label="Close message">×</button>
+      <span class="checkout-modal-icon">✓</span>
+      <p class="eyebrow">FINAL PREVIEW STEP</p>
+      <h2 id="checkout-title">You're at the end<br>of the demo.</h2>
+      <p>Your cart is ready to review, but PLAYFORM checkout has not been activated. No card details are requested, no payment is taken and no supplier order is sent.</p>
+      <div class="checkout-next-steps"><strong>Before real orders can open:</strong><span>Products need final approval and quality checks.</span><span>A parent/guardian must review and own any required payment accounts.</span><span>Payment, supplier and tracking steps must pass end-to-end tests.</span></div>
+      <button class="primary-button checkout-done" id="done-checkout" type="button">Back to my cart <span>↗</span></button>
+    </section>
+  </div>
+
+  <div class="store-toast" id="store-toast" role="status" aria-live="polite"></div>
+  <script src="products.js"></script>
+  <script src="storefront.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
