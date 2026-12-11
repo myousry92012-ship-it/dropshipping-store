@@ -26,9 +26,9 @@ The aim is not to list random products just to fill each category. Replace weak 
 ## Review copy and code branch
 
 - GitHub branch: playform-prelaunch-build
-- Review site: https://playform-prelaunch-bksrfa3fk-myousry92012-4492s-projects.vercel.app/
-- Catalogue: https://playform-prelaunch-bksrfa3fk-myousry92012-4492s-projects.vercel.app/shop.html
-- Health check: https://playform-prelaunch-bksrfa3fk-myousry92012-4492s-projects.vercel.app/api/health
+- Review site: https://playform-prelaunch-myousry92012-4492s-projects.vercel.app/
+- Catalogue: https://playform-prelaunch-myousry92012-4492s-projects.vercel.app/shop.html
+- Health check: https://playform-prelaunch-myousry92012-4492s-projects.vercel.app/api/health
 
 The review copy is a separate Vercel project, not the current GitHub Pages website. The Vercel account has no GitHub Login Connection, so this deployment is a snapshot and will not auto-update from GitHub. The existing main branch and GitHub Pages site were not replaced.
 
@@ -64,3 +64,14 @@ The pre-parent work has reached its safe stopping point. An eligible adult/legal
 - Each scenario calls the server-side `/api/demo/workflow` function and renders the returned trace.
 - The repository test suite is `npm test`; six tests passed locally on December 11, 2026.
 - The demo performs no external Stripe/CJ calls, does not store orders, send email or move money. It is for demonstrating workflow logic and failure controls. Real Stripe test checkout and CJ sandbox testing remain pending adult account credentials and a persistent database.
+
+
+## Latest staging and CI verification
+
+- Staging preview: https://playform-prelaunch-myousry92012-4492s-projects.vercel.app/
+- Automation demo: https://playform-prelaunch-myousry92012-4492s-projects.vercel.app/automation-demo.html
+- Read-only smoke-test API: https://playform-prelaunch-myousry92012-4492s-projects.vercel.app/api/demo/workflow?scenario=success
+- The staging page and health endpoint returned HTTP 200.
+- All four read-only server demo scenarios returned HTTP 200 with the expected final states.
+- GitHub Actions workflow `PLAYFORM quality checks` completed successfully for commit `ebe4f255e0322b284f73600af6ec5210d9f677fe`: all six unit tests and all three JavaScript syntax checks passed.
+- The latest browser buttons now call the verified GET demo endpoint; the refreshed staging snapshot is being published separately from the GitHub branch.
