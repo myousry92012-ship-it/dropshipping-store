@@ -18,7 +18,7 @@ Sources:
 - Bank of Canada USD/CAD daily rates: https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/
 - Stripe Canada pricing: https://stripe.com/en-ca/payments/pricing
 
-## 18 research candidates
+## Original 18 research candidates
 
 | Category | Product / selected variant | CJ item (USD) | Sample freight (USD) | Est. landed (CAD) | Proposed price (CAD) | Est. contribution* | Status |
 |---|---|---:|---:|---:|---:|---:|---|
@@ -43,7 +43,7 @@ Sources:
 
 *Contribution is after only the estimated landed cost and illustrative domestic card fee. It is not net profit.
 
-### Status totals
+### Initial 18 status totals
 - **12 hold:** further supplier, quality, stock, compliance or competitor checks required.
 - **6 reject:** poor delivered value, serious review concerns, ambiguous variant data or uncompetitive price.
 - **0 approved for sale:** no candidate has passed all launch gates.
@@ -93,6 +93,86 @@ Sources: https://www.canadiantire.ca/en/cat/home/lighting/night-lights-DC0001117
 - Oil sprayer selected silver single variant showed 744 US units, but the sample US-to-Canada route returned no methods; the China-origin quote remains the only usable sample.
 - A Canada warehouse count shown for a different SKU/variant must not be confused with inventory for the selected variant. Always check exact VID.
 
+## Six replacement candidates researched on December 11, 2026
+
+These six additions bring the catalogue to 24 candidates. They are all marked **hold**. None is approved for sale.
+
+| Category | Product / selected variant | CJ item (USD) | Sample freight (USD) | Est. landed (CAD) | Proposed price (CAD) | Est. contribution* |
+|---|---|---:|---:|---:|---:|---:|
+| Gaming | Luminous joystick thumbstick caps, Style F | $0.09 | $3.77 | $5.55 | $11.99 | $5.79 |
+| Room | Silicone rabbit touch night light, ordinary lying-bunny version | $5.31 | $7.07 | $17.80 | $29.99 | $11.02 |
+| Kitchen | Silicone pot-edge utensil rest, green 3-pack | $1.74 | $4.74 | $9.32 | $16.99 | $6.88 |
+| Kitchen | Faucet-mounted sink storage rack, upgraded black right-side version | $2.21 | $6.74 | $12.87 | $19.99 | $6.24 |
+| Car | Seat-gap filler strips, black 2-pack | $1.85 | $5.31 | $10.29 | $19.99 | $8.82 |
+| Car | Magnetic front windshield snow cover, 1 piece | $3.57 | $6.78 | $14.88 | $24.99 | $9.08 |
+
+*Contribution subtracts only estimated supplier item + sample freight (converted to CAD) and the illustrative Stripe domestic-card fee (2.9% + CA$0.30). It excludes tax, customs/duties, refunds, replacements, chargebacks, ads, support, currency conversion spreads and other costs. It is not net profit. The USD/CAD rate used is the Bank of Canada December 10, 2026 rate of 1.4378; December 11's published daily rate was not yet available in the lookup when this report was prepared. All shipping routes are generic China-to-Canada sample quotes, not postal-code guarantees.
+
+### Gaming — joystick thumbstick caps (hold)
+- CJ product ID: `FA9F5E7E-1A61-41DC-B9DA-801B92C141CE`; chosen VID: `07643531-35ED-4161-AEE5-3A3949E1C6BE`; SKU: `CJXFSPYX00420-Style F`.
+- Selected supplier price US$0.09, packed variant weight 22 g. Sample route: CJPacket JYSP Sensitive, 7–15 days, US$3.77 total freight.
+- No CJ buyer reviews or useful description were available. Exact Style F showed 18 CJ-owned plus 20,000 factory units in China; no Canadian stock was shown.
+- The title mentions a luminous/mushroom-style thumb cap, but style, glow behaviour, compatible controller models and the number of pieces in the pack need confirmation before any claim or listing.
+- Walmart Canada examples for Nintendo Switch thumb-grips were around CA$7.99–13.99, with one listed alternative at CA$4.20. Proposed price CA$11.99 is tentative and leaves only about CA$5.79 in the simplified contribution model.
+- Supplier: https://www.cjdropshipping.com/product/luminous-handle-button-mushroom-head-cover-two-colors-p-FA9F5E7E-1A61-41DC-B9DA-801B92C141CE.html
+- Market references: https://www.walmart.ca/en/c/kp/nintendo-switch-joystick-caps ; https://www.walmart.ca/en/ip/1-Set-Joystick-Grip-Caps-Silicone-Assorted-Color-Compatible-With-Switch-Controller/4B9WYQPNV8PH
+
+### Room — silicone rabbit touch night light (hold)
+- CJ product ID: `1770035341261541376`; chosen VID: `1770035341332844544`; SKU: `CJYD199189901AZ`; ordinary lying-bunny version.
+- Supplier US$5.31, 250 g. Sample route: CJPacket JYSP Sensitive, 7–15 days, US$7.07 freight.
+- Six CJ reviews were visible, all 5-star, dated April 2024. Exact variant showed 2 CJ-owned plus 13,090 factory units in China and 44 CJ-owned units in the US; no Canadian stock was shown. US-to-Canada freight was not established, so the cost model uses the China route.
+- It is a battery product. Confirm battery type/capacity, charge port, runtime, light modes and Canadian shipping acceptance. Only six older reviews are not enough to clear quality.
+- Walmart/Best Buy Canada silicone bunny/night-light examples ranged roughly CA$19.99–47.99. A Canadian specialist listing showed CA$19 but was marked out of stock. Proposed CA$29.99 must be tested against those alternatives.
+- Supplier: https://www.cjdropshipping.com/product/cute-led-night-light-touch-sensor-cartoon-kids-nightlights-big-face-rabbit-silicone-night-light-christmas-gift-bedside-lamp-home-decor-p-1770035341261541376.html
+- Market references: https://www.bestbuy.ca/en-ca/shop/home-living/bunny-lamps ; https://canordi.com/en/products/veilleuse-lapin-en-silicone-tactile-couleurs-changeantes-rechargeable
+
+### Kitchen — silicone pot-edge utensil rest, 3-pack (hold)
+- CJ product ID: `1767745182079913984`; chosen VID: `1786963498635894784`; SKU: `CJYD198735503CX`; green 3-piece variant.
+- Supplier US$1.74, 99 g. Sample route: CJPacket JYSP Sensitive, 7–15 days, US$4.74 freight.
+- Five CJ reviews were available: four 5-star and one 1-star report that an item was missing from the package (April 2024). Selected VID showed 13,197 factory units in China but no CJ-owned inventory.
+- Confirm the exact three-piece pack contents, the selected green colour, silicone composition and heat resistance.
+- A PADERNO silicone spoon-rest single was listed by Canadian Tire at CA$7.96. This is not exactly the same product format, so the three-piece pack needs clear value over a basic single spoon rest.
+- Supplier: https://www.cjdropshipping.com/product/multifunctional-spatula-holder-silicone-anti-overflow-spoon-holder-cooking-pot-anti-scalding-clip-kitchen-gadgets-p-1767745182079913984.html
+- Market reference: https://www.canadiantire.ca/en/pdp/paderno-non-slip-silicone-spoon-rest-1422285p.html
+
+### Kitchen — faucet-mounted sink storage rack (hold)
+- CJ product ID: `2407020239431617500`; selected VID: `2407020239431618200`; SKU: `CJYD207339604DW`; upgraded black, right-side version.
+- Supplier US$2.21, 264 g. The item is tagged OVERSIZE. Sample CJPacket Ordinary route: 8–12 days, US$6.74 freight.
+- Eleven CJ reviews were visible: eight 5-star, one 4-star and two 3-star. Two lower reviews mention that the rack was smaller than expected. The selected VID showed 16 CJ-owned plus 11,280 factory units in China; no Canadian inventory was shown.
+- Confirm the faucet-rod diameter, right-side orientation, rack dimensions and load capacity. Do not claim universal fit without exact measurements.
+- Walmart Canada had similar faucet-mounted aluminum racks around CA$7.83–9.12, with seller shipping in some listings around CA$6.99–9.35. This creates price pressure; proposed CA$19.99 is provisional.
+- Supplier: https://www.cjdropshipping.com/product/kitchen-space-aluminum-sink-faucet-storage-rack-dishwasher-vegetable-sink-supplies-household-drain-basket-bathroom-accessories-p-2407020239431617500.html
+- Market references: https://www.walmart.ca/en/ip/Faucet-Storage-Rack-Over-Sink-Organizer-with-Drip-Tray-and-Hooks-No-Drill-Aluminum-Caddy-for-Kitchen-and-Bathroom-1-Pack/15WHSPC9P0G3 ; https://www.walmart.ca/en/ip/Kitchen-Sink-Organizer-Rack-Faucet-Mount-Storage-Shelf-No-Punching-Hollowed-Out-Draining-Rack-Multipurpose-Over-Caddy-Sponge-Brush-Soap-Bathroom-Organizat/7LFYA0MY38KH
+
+### Car — seat-gap filler strips, black 2-pack (hold)
+- CJ product ID: `1402082115910242304`; chosen VID: `1402082117290168320`; SKU: `CJQC116418701AZ`; black 2-piece variant.
+- Supplier US$1.85, packed weight 144 g. Sample route: CJPacket JYSP Sensitive, 7–15 days, US$5.31 freight.
+- No CJ buyer reviews were available. Exact variant showed 36 CJ-owned plus 34,622 factory units in China.
+- Supplier copy describes leather filling strips for the middle-seat gap. Check actual installation position, seat movement, airbag clearance, length and compatibility before listing.
+- Walmart Canada 2-piece car-seat gap fillers were listed around CA$16.89–20.65. Proposed CA$19.99 is near the top of that range; the selected product needs accurate fit information and strong photos.
+- Supplier: https://www.cjdropshipping.com/product/modified-seat-gap-rod-seat-gap-filling-strip-p-1402082115910242304.html
+- Market references: https://www.walmart.ca/en/c/kp/car-seat-gap-filler ; https://www.walmart.ca/en/ip/Car-Seat-Gap-Filler-Universal-Fit-Black-2-Pack-15-in/1WDW7MHBIBDV
+
+### Car — magnetic front windshield snow cover (hold)
+- CJ product ID: `4A61C545-27BA-46BF-934A-43C70451E7AF`; chosen VID: `FE8D3E1C-D427-47A8-BB11-B4158E78E57C`; SKU: `CJQCWBQC00145-Front Cover-1pc`.
+- Supplier US$3.57, 230 g. Sample route: CJPacket JYSP Sensitive, 7–15 days, US$6.78 freight.
+- One CJ review was visible (5-star, October 2020). Exact front-cover variant showed 3 CJ-owned plus 13,218 factory units in China. No Canadian inventory was shown.
+- Supplier text says six magnetic strips and an applicable windshield width below 160 cm. Confirm material, actual cover size, magnetic attachment surfaces, door-closing installation and vehicle fit. Avoid promising universal compatibility.
+- Walmart Canada magnetic windshield-cover examples ranged around CA$14.48–31.67, with a higher listing at CA$52.60. Proposed CA$24.99 sits within the range but quality and fit are unproven.
+- Supplier: https://www.cjdropshipping.com/product/car-snow-cover-p-4A61C545-27BA-46BF-934A-43C70451E7AF.html
+- Market references: https://www.walmart.ca/en/ip/Magnetic-Car-Windshield-Cover-Snow-All-Season-Front-and-Rear-Protection-Blocks-Sun-Frost-Ice-Dust-Leaves-Hook-Strap-Installation/69J32E2B349W ; https://www.walmart.ca/en/ip/Car-Windshield-Cover-for-Snow-and-Ice-Magnetic-Front-Windscreen-Frost-and-Freeze-Protecting-Cover/61IJXDM8CQ9V
+
+### Excluded replacement ideas
+- Four-pack headrest hooks were excluded: Canadian Tire listed its AutoTrends 4-pack at CA$6.99, while the selected CJ 4-pack's estimated landed cost was already about CA$7.26 before card fees.
+- The magnetic car phone mount remains rejected because supplier reviews repeatedly report missing mounting parts, weak magnets and adhesive failure.
+- The older car storage organizer remains rejected because the variant labels were ambiguous.
+- The sink-faucet rack is kept only as a hold candidate despite price pressure; the final checkout quote and competitor set must justify any sale price.
+
+## Current project totals (24 candidates)
+- **18 hold:** six new alternatives plus the original candidates that still need more checks.
+- **6 reject:** weak margin, serious review concerns, unclear variants or low competitive value.
+- **0 approved for sale:** no item has passed every quality, stock, compliance and exact-delivery check.
+
 ## Final decision
 
-Keep all 18 products as a **research catalogue**, not an active shop. The current results do not justify opening checkout or promising delivery. Replace rejected items with stronger alternatives before launch, then recalculate exact postal-code freight and check the exact SKU inventory immediately before listing.
+Keep all 24 products in the **research catalogue**, not an active shop. Nothing is approved for sale yet. Before any listing, recalculate exact postal-code freight, recheck exact-variant stock, verify product quality/compliance, confirm returns/refund handling and compare the live delivered price again.
