@@ -1,8 +1,8 @@
 # PLAYFORM — Parent review
 
-## What has been built
+## What the project currently contains
 
-PLAYFORM is a pre-launch online retail project. The existing website is being upgraded into an 18-product research catalogue across six categories:
+PLAYFORM is a pre-launch online retail project and responsive storefront. Its research catalogue has 18 candidates across six categories:
 - Gaming
 - Phone & Tech
 - Room
@@ -10,36 +10,53 @@ PLAYFORM is a pre-launch online retail project. The existing website is being up
 - Car
 - Outdoor & Travel
 
-The project uses the existing GitHub website and free-tier tools. No inventory has been purchased, no samples have been ordered, and no customer orders or payments are being accepted.
+The existing GitHub Pages site has not been replaced. The new work is on a separate Git branch called `playform-prelaunch-build`, so the original `main` site remains unchanged until the changes are reviewed and merged.
 
-## What the research says
+No samples or inventory have been purchased. The research and website work uses free tools. The site does not accept orders or payments.
 
-Each product has a supplier variant, current CJ item price, an indicative China-to-Canada freight estimate, a proposed Canadian price and an estimated contribution after an illustrative card processing fee. The list includes items to keep, products requiring more checks, and products rejected because shipping or competition makes them unattractive.
+## What the supplier research found
 
-The first promising candidates are:
-- Gaming cleaning kit
-- 360° metal phone stand
-- Motion-sensor night lights (2-pack)
-- Foldable magnetic car phone mount
+The first 18 items have CJ product/variant IDs, item prices, sample freight quotes to Canada, proposed CAD prices and an illustrative contribution estimate after an online domestic-card fee.
 
-They are still candidates, not final approved products. Quality, real postal-code shipping, exact stock, compliance and refund handling have to be checked before sale.
+The review/stock audit currently marks:
+- **12 products on hold** for more checks.
+- **6 rejected** due to weak value, serious product feedback, unclear variants or poor price competitiveness.
+- **0 approved for sale** yet.
 
-## How automatic fulfilment is intended to work
+Important findings:
+- Some product freight costs are as high as or higher than the supplier item cost.
+- The phone stand has only six CJ reviews and one quality complaint.
+- The motion-sensor light has 121 reviews, mostly positive, but the selected variant showed China factory stock only.
+- The car magnetic mount has multiple one-star complaints about missing parts and weak magnets/adhesive.
+- The oil sprayer has a newer report of breakage and is more expensive landed than several Canadian retail alternatives.
+- The galaxy projector and small pasta measurer do not look competitive once delivery is included.
 
-1. A customer pays through a hosted payment provider.
-2. The provider sends a signed payment-confirmation event to PLAYFORM's backend.
-3. The backend checks that the event is genuine and has not already been processed.
-4. PLAYFORM calculates current freight for the selected variant and destination, then creates the supplier order through CJ.
-5. CJ is paid from the CJ wallet; the wallet needs enough available money to cover the supplier order and shipping.
-6. CJ sends status/tracking updates; PLAYFORM passes tracking to the customer.
+This is why the catalogue is marked **research only**. The product pool needs replacements and more verification before any items are offered.
 
-The goal is to avoid manually copying every customer's order into CJ. The automation will not be switched on until it has passed sandbox tests.
+## Planned automatic order flow
 
-## Parent decisions needed at the final stage
+1. Customer checks out through an adult-owned hosted payment provider.
+2. Payment provider sends a signed payment-confirmation webhook.
+3. PLAYFORM verifies and records the payment event in its database, preventing duplicate fulfilment.
+4. Backend calculates live shipping for the customer's exact address and selected CJ variants.
+5. Backend submits the order to CJ using the chosen shipping route.
+6. CJ supplier cost and shipping are paid from the CJ account balance.
+7. CJ tracking updates are stored and shared with the customer.
 
-- Which adult will legally own and manage the payment-provider/business accounts.
-- Which payment provider/account arrangement is appropriate.
-- Who will fund and manage the CJ wallet float. Customer payments do not necessarily become withdrawable before CJ requires the supplier payment.
-- Whether to proceed after reviewing costs, delivery times, taxes, returns/refunds and any account rules.
+The repository now has a CJ API helper, a CJ webhook-signature verifier, a health/readiness endpoint and a draft database schema. It does **not** yet accept payments, process customer orders or send live supplier orders.
 
-No money needs to be spent to review this research catalogue. The current site remains pre-launch and cannot accept orders.
+## What must happen before launch
+
+- Replace weak or rejected candidates with stronger products and recheck exact variants/reviews.
+- Confirm final destination shipping prices for Canada, including Newfoundland postal codes, before publishing delivery promises.
+- Verify product compliance, returns/refunds and all business obligations.
+- Connect a persistent order database.
+- Finish and sandbox-test the payment and CJ webhook flow.
+- Decide which adult will legally own and manage the payment/business accounts.
+- Agree how much money must be kept available in the CJ wallet to cover supplier orders before customer payouts become withdrawable.
+
+## Parent involvement
+
+A parent or guardian is needed at the final financial-account stage, not to review this research. They would need to own/manage any payment account that requires an adult, review the cash-flow risk, and approve any transition to real customer orders. Until then, checkout and real fulfilment remain disabled.
+
+No money is required to inspect this project and the research report.
