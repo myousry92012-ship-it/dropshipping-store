@@ -36,13 +36,13 @@ The CJ wallet needs sufficient balance for supplier cost and shipping. Customer 
 
 ## When parent involvement is needed
 
-Parent/guardian involvement is reserved for the final financial setup:
-- the legally eligible adult must own/administer payment accounts where the provider requires an adult;
+Parent/guardian involvement is reserved for the financial-account stage, which is now the next handoff:
+- before payment/supplier credentials and end-to-end sandbox testing, the legally eligible adult must own/administer payment accounts where the provider requires an adult;
 - review the store's tax, refund, privacy and consumer obligations;
-- approve the CJ wallet funding and the amount of working balance at risk;
-- approve activation of real payments and live supplier ordering after sandbox tests pass.
+- approve or reject the CJ wallet funding and the amount of working balance at risk;
+- after sandbox tests and product checks pass, separately approve or reject activation of real payments and live supplier ordering.
 
-No parent payment-account setup is needed to review the research catalogue. Keep checkout disabled until all pre-payment work is complete.
+A parent does not need to set up payment accounts merely to inspect the research catalogue. However, an adult is required now before connecting financial accounts or proceeding to the full payment/supplier sandbox tests. Keep checkout disabled.
 
 
 ## Final handoff gate — adult account owner required
