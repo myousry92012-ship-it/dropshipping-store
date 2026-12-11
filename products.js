@@ -97,7 +97,7 @@ window.PLAYFORM_PRODUCTS = [
     "risk": "Contains cleaning liquid classification. Verify exact refills, how to replenish it and whether the cleaner is safe for screens.",
     "note": "Low supplier cost, but shipping makes a single unit less attractive. Consider a bundle rather than selling alone.",
     "image": "https://cf.cjdropshipping.com/45737c0a-4da2-4e73-88ef-c6c1c8f7de57.jpg",
-    "supplierUrl": "https://www.cjdropshipping.com/product/mobile-phone-screen-cleaner-artifact-storage-integrated-mobile-phone-portable-computer-screen-cleaner-set-p-138728874945136.html"
+    "supplierUrl": "https://www.cjdropshipping.com/product/mobile-phone-screen-cleaner-artifact-storage-integrated-mobile-phone-portable-computer-screen-cleaner-set-p-1387288749452431360.html"
   },
   {
     "id": "tech-thermal-printer",
