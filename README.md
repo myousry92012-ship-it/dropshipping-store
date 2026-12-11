@@ -1,6 +1,6 @@
 # PLAYFORM — pre-launch storefront and product research
 
-A responsive storefront for a small Canadian e-commerce project. The current branch adds an 18-item supplier research catalogue across Gaming, Phone & Tech, Room, Kitchen, Car, and Outdoor & Travel.
+A responsive storefront for a small Canadian e-commerce project. The current branch adds an 24-item supplier research catalogue across Gaming, Phone & Tech, Room, Kitchen, Car, and Outdoor & Travel.
 
 ## Run locally
 Open `index.html` with VS Code Live Server or another local static web server.
