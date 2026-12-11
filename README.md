@@ -48,9 +48,9 @@ Freight estimates are generic China-to-Canada examples, not guaranteed prices fo
 
 - Research catalogue: 24 candidates; 18 hold, 6 reject, 0 approved for sale. No product has been sample-tested.
 - A follow-up six-category Canada-warehouse query did not return a usable Canadian-stock match. Additional discovery listings were excluded where variant data, review evidence or landed economics were weak.
-- Current staging preview: https://playform-prelaunch-bksrfa3fk-myousry92012-4492s-projects.vercel.app/
-- Research catalogue: https://playform-prelaunch-bksrfa3fk-myousry92012-4492s-projects.vercel.app/shop.html
-- Health check: https://playform-prelaunch-bksrfa3fk-myousry92012-4492s-projects.vercel.app/api/health
+- Current staging preview: https://playform-prelaunch-myousry92012-4492s-projects.vercel.app/
+- Research catalogue: https://playform-prelaunch-myousry92012-4492s-projects.vercel.app/shop.html
+- Health check: https://playform-prelaunch-myousry92012-4492s-projects.vercel.app/api/health
 
 Checkout and live fulfilment remain disabled. The health endpoint currently reports no CJ credentials, no payment credentials and no database. The next financial-account stage needs a legal guardian/account owner; see `docs/PARENT_REVIEW.md` before setting up payments. Stripe's first payout delay and the separate CJ-wallet supplier charge mean zero-upfront same-day fulfilment is not assured.
 
@@ -65,3 +65,14 @@ The working branch remains `playform-prelaunch-build`; pull request #1 is still 
 - Run the built-in Node test suite with `npm test`.
 
 The demonstration shows the order sequence and the fail-closed behaviour, but is not a live third-party sandbox integration. Real Stripe test mode and CJ sandbox testing remain a separate adult-account setup step.
+
+
+## Verified staging automation demo
+
+- Parent demo: https://playform-prelaunch-myousry92012-4492s-projects.vercel.app/automation-demo.html
+- Demo API smoke test: https://playform-prelaunch-myousry92012-4492s-projects.vercel.app/api/demo/workflow?scenario=success
+- Health: https://playform-prelaunch-myousry92012-4492s-projects.vercel.app/api/health
+- GitHub Actions quality check: successful (6 unit tests and JavaScript syntax checks).
+- Server demo smoke scenarios verified on staging: success, duplicate event, invalid signature, and supplier-payment failure.
+
+The four demo scenarios are synthetic and do not connect to Stripe or CJ. The separate provider sandbox still requires an adult to connect the test credentials and a persistent database.
