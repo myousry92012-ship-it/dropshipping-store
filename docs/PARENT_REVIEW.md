@@ -103,3 +103,28 @@ Not ready for launch:
 5. Connect server-side credentials and database. Never put secrets in browser JavaScript or GitHub.
 6. Complete hosted checkout, signed webhook, idempotent database writes, CJ sandbox tests, tracking updates and notification tests.
 7. Adult reviews the results and explicitly approves any live activation. Until that separate approval, keep checkout and live fulfilment disabled.
+
+
+## Demonstrate the automation before connecting accounts
+
+Open the staging website and choose **Automation demo** in the navigation, or go directly to `/automation-demo.html`.
+
+Ask the parent to run all four buttons:
+1. **Run successful order** — shows the full simulated path from payment verification to tracking notification.
+2. **Test duplicate webhook** — shows why repeated payment-provider notifications must not create two supplier orders.
+3. **Test invalid payment signature** — demonstrates that an untrusted payment event is rejected before fulfilment.
+4. **Test supplier payment failure** — demonstrates that a supplier-payment problem stops dispatch/tracking notification and is flagged for reconciliation.
+
+The page returns a server-side trace and a JSON response. The Node test suite is run with `npm test`.
+
+**Be clear when demonstrating:** these are executable server-side simulations, not actual Stripe or CJ account transactions. They do not collect card information, contact CJ, spend money, create real shipping labels or send email. That allows the workflow and its safety behaviour to be shown before any payment credentials or supplier-account access are connected.
+
+## What is needed for real provider sandbox testing
+
+The next integration stage uses test credentials only:
+- Stripe restricted to a test-mode secret key and a test webhook signing secret.
+- CJ API access token with all supplier order creation explicitly set to `isSandbox=1`.
+- A persistent PostgreSQL connection for durable order/event idempotency.
+- Email test/preview mode for customer notification checks.
+
+Do not add live Stripe keys, switch CJ to live order mode, add real products to checkout, or enable `LIVE_FULFILLMENT_ENABLED` as part of a parent demonstration. The store currently has zero approved products.
