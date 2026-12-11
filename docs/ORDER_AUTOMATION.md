@@ -89,3 +89,31 @@ Official CJ docs: https://developers.cjdropshipping.com/en/api/api2/api/webhook.
 - Keep LIVE_FULFILLMENT_ENABLED=false until all checks pass and an adult approves the switch.
 
 No payment account has been configured, no real order has been created, and no CJ balance has been charged.
+
+
+## Current implementation boundary — December 11, 2026
+
+The repository currently contains the guarded CJ freight/order/payment helpers, CJ webhook signature verification and a draft PostgreSQL schema. It does **not** yet contain a hosted Stripe Checkout route, a verified Stripe payment-webhook route, a live database connection, a customer order persistence workflow, an email sender or an end-to-end tested fulfilment orchestrator. The public health endpoint reports checkout disabled, and no secrets are configured.
+
+Do not describe the order flow as fully automated until the following are all built and tested:
+- Server-side product allow-list with approved variants and fixed CAD amounts (never accept product title or price from the browser).
+- Hosted Stripe Checkout Session creation from server-defined items.
+- Raw-body Stripe signature verification, checking the paid status, amount, currency and order metadata against a server-side order record.
+- Durable unique event IDs and transactional order locks in PostgreSQL.
+- Exact destination-postal-code CJ freight calculation and current inventory recheck.
+- Create/confirm supplier order; store the CJ order ID before attempting the one-time CJ balance payment.
+- Reconcile ambiguous timeouts before any retry; never risk duplicate supplier orders or charges.
+- CJ tracking webhook/status sync and customer emails.
+- Sandbox test suite covering duplicate payment events, unpaid sessions, wrong amount/currency, out-of-stock variants, shipping quote changes, CJ create/confirm/payment failures and duplicate tracking events.
+
+Stripe's Checkout documentation instructs integrations to create a Checkout Session on a server endpoint and to use asynchronous payment events/webhooks to trigger fulfilment instead of trusting the browser's success-page redirect. Official example: https://docs.stripe.com/payments/existing-customers?platform=web&ui=stripe-hosted
+
+## Adult-owned account stage
+
+Stripe requires a legal guardian to assume account ownership for an under-18 account before it can accept charges or transfer funds. The first Canadian payout is generally delayed by 7 business days; subsequent payouts are generally 3 business days, subject to account eligibility. This means the supplier wallet may have to be funded before the first customer payout becomes available.
+
+Official references:
+- https://support.stripe.com/questions/age-requirement-to-create-a-stripe-account
+- https://support.stripe.com/questions/default-payout-speeds-in-europe-and-canada
+
+The CJ wallet requirement, payout delay and a realistic working-capital plan must be approved by the adult before live orders. Keep `LIVE_FULFILLMENT_ENABLED=false` and `CJ_SANDBOX=true` until the end-to-end sandbox path passes and the adult separately approves launch.
