@@ -43,3 +43,63 @@ Parent/guardian involvement is reserved for the final financial setup:
 - approve activation of real payments and live supplier ordering after sandbox tests pass.
 
 No parent payment-account setup is needed to review the research catalogue. Keep checkout disabled until all pre-payment work is complete.
+
+
+## Final handoff gate — adult account owner required
+
+The next stage is not simply adding a card form to the website. It involves a legally eligible adult taking responsibility for payment accounts, supplier funding and business administration.
+
+### Payment account ownership
+
+Stripe's current policy says a user under 18 needs a legal guardian to assume the Stripe account owner role before the account can accept charges or transfer funds to a bank account. The adult must complete Stripe's identity/verification steps themselves and own/manage the account as required. Do not use false birth dates or try to bypass account checks.
+
+Official Stripe age policy: https://support.stripe.com/questions/age-requirement-to-create-a-stripe-account
+
+### First-payout and CJ wallet cash-flow risk
+
+Stripe says the first payout in Canada is delayed by 7 business days in many cases; after that the normal payout timing is generally 3 business days. Verification, risk review or the account's own schedule may make it longer.
+
+Official Stripe payout timing: https://support.stripe.com/questions/default-payout-speeds-in-europe-and-canada
+
+CJ's normal dropshipping order must be paid from the CJ wallet separately from the customer's card payment. Therefore:
+- A customer payment does not mean the money is immediately available to pay CJ.
+- The adult must decide whether to maintain a working balance in CJ, use a deliberately delayed order/fulfilment policy, or not launch until payout timing and supplier payment timing can be reconciled.
+- A true zero-cash, same-day automated fulfilment promise cannot be made on the current setup.
+- Do not accept customer orders until there is a funded, approved cash-flow plan and an adult accepts the maximum amount that could be at risk.
+
+### Canadian tax and operating obligations
+
+CRA's current guidance says most businesses are small suppliers while taxable supplies do not exceed CA$30,000 over four consecutive calendar quarters; exceeding CA$30,000 in a single calendar quarter can trigger registration and charging GST/HST on the sale that crosses the threshold. The rules have additional details and exceptions, so the adult should confirm the actual seller, associated-person revenue, registration date and obligations with CRA or an accountant before launch.
+
+Official CRA guidance: https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/when-register-charge.html
+
+The adult should also review provincial/federal business registration, privacy, consumer-protection, shipping, returns/refunds and record-keeping obligations before taking orders.
+
+### What is and is not ready
+
+Ready for adult review:
+- Research catalogue and customer-facing pre-launch site.
+- Draft CJ API create/confirm/pay helpers with live fulfilment disabled by default.
+- CJ webhook signature verification helper.
+- Database schema draft.
+- Written automated order/tracking workflow and cash-flow risk summary.
+
+Not ready for launch:
+- No product has passed all approval gates; all 24 remain research-only (18 hold, 6 reject).
+- No sample has been physically inspected.
+- No exact customer-postal-code freight quote or final tax-inclusive pricing has been approved.
+- No hosted checkout endpoint or verified payment webhook is connected.
+- No live database is provisioned or schema deployed.
+- No CJ or payment-provider API credentials are configured.
+- End-to-end CJ sandbox tests and real email/tracking notifications are not complete.
+- No live order has been created and no money has been charged.
+
+### Adult setup sequence
+
+1. Adult decides whether they are willing to be the actual account owner and responsible operator. If not, the store stays a demo.
+2. Adult reviews business/tax, privacy, refund/return and consumer obligations and confirms the permitted business structure.
+3. Adult reviews the cash-flow model and explicitly accepts or rejects the working-capital amount needed for CJ wallet charges and payout delays.
+4. Only then, adult sets up/owns the eligible payment account and supplier account if required by their terms, and controls the credentials.
+5. Connect server-side credentials and database. Never put secrets in browser JavaScript or GitHub.
+6. Complete hosted checkout, signed webhook, idempotent database writes, CJ sandbox tests, tracking updates and notification tests.
+7. Adult reviews the results and explicitly approves any live activation. Until that separate approval, keep checkout and live fulfilment disabled.
