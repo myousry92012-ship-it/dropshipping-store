@@ -117,3 +117,22 @@ Official references:
 - https://support.stripe.com/questions/default-payout-speeds-in-europe-and-canada
 
 The CJ wallet requirement, payout delay and a realistic working-capital plan must be approved by the adult before live orders. Keep `LIVE_FULFILLMENT_ENABLED=false` and `CJ_SANDBOX=true` until the end-to-end sandbox path passes and the adult separately approves launch.
+
+
+## Parent-facing automation demo — added December 11, 2026
+
+Open `/automation-demo.html` on the staging site. It calls the server-side `POST /api/demo/workflow` endpoint and displays an event-by-event trace.
+
+Available scenarios:
+- Successful simulated order: synthetic payment event → signature verification → event-ID de-duplication → sample stock check → sample freight estimate → simulated CJ order creation and confirmation → simulated CJ wallet-payment step → sample tracking reference → notification preview.
+- Duplicate payment event: replays the same event ID inside the same test run and shows that the second delivery is ignored.
+- Invalid payment signature: rejects the payment event and skips supplier-order creation.
+- Supplier-payment failure: stops after the simulated supplier order is confirmed, flags the order for reconciliation, and does not prepare a dispatch notification.
+
+The endpoint uses Node's HMAC functions to sign and verify its own synthetic demo event. It does not call Stripe, CJdropshipping, a bank, an email provider or a carrier. It does not store an order in a database. All amounts, inventory, freight, supplier IDs and tracking references displayed in this page are test fixtures only.
+
+Run automated unit tests from the repository root with `npm test`. The tests cover signature verification, successful flow, duplicate event, invalid signature, supplier payment failure and invalid scenario input.
+
+### Important boundary
+
+This is a genuine executable server-side workflow demonstration, but it is **not** a live or third-party sandbox integration. Real Stripe test checkout and CJ sandbox calls still require the adult-owned credentials, a connected Postgres database and a separate integration test suite. The test demo is designed to prove the sequence and safety gates without asking the parent to risk money or place a real supplier order.
