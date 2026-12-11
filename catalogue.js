@@ -5,7 +5,7 @@
   const cardFixedFee = 0.30;
   const money = (value) => new Intl.NumberFormat("en-CA", {style:"currency",currency:"CAD"}).format(value);
   const safe = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const labels = {shortlist:"Shortlist",hold:"Needs more checks",reject:"Do not list yet"};
+  const labels = {shortlist:"Shortlist",hold:"Needs more checks",reject:"Not moving forward"};
   const grid=document.getElementById("product-grid");
   const count=document.getElementById("catalogue-count");
   const summary=document.getElementById("status-summary");
@@ -17,20 +17,21 @@
       const fee=p.targetPriceCAD*cardFeeRate+cardFixedFee;
       const contribution=p.targetPriceCAD-landed-fee;
       const percent=contribution/p.targetPriceCAD*100;
+      const detailUrl="product.html?id="+encodeURIComponent(p.id);
       return `<article class="catalogue-card status-${safe(p.status)}">
-        <a class="catalogue-image" href="${safe(p.supplierUrl)}" target="_blank" rel="noopener noreferrer">
+        <a class="catalogue-image" href="${detailUrl}" aria-label="View ${safe(p.name)} details">
           <img src="${safe(p.image)}" alt="${safe(p.name)}" loading="lazy">
           <span class="catalogue-status">${safe(labels[p.status])}</span>
         </a>
-        <div class="catalogue-meta"><span>${safe(p.category)}</span><span>${safe(p.shippingDays)}</span></div>
-        <h2>${safe(p.name)}</h2><p class="catalogue-variant">${safe(p.variant)}</p>
+        <div class="catalogue-meta"><span>${safe(p.category)}</span><span>${safe(p.shippingDays)} estimated</span></div>
+        <h2><a class="catalogue-product-title" href="${detailUrl}">${safe(p.name)}</a></h2><p class="catalogue-variant">${safe(p.variant)}</p>
         <div class="catalogue-prices">
           <div><span>Proposed price</span><strong>${money(p.targetPriceCAD)}</strong></div>
           <div><span>Estimated landed cost</span><strong>${money(landed)}</strong></div>
         </div>
         <p class="catalogue-contribution">Approx. ${money(contribution)} after estimated domestic card fee (${percent.toFixed(0)}%)</p>
         <p class="catalogue-risk">${safe(p.risk)}</p>
-        <div class="catalogue-links"><a href="${safe(p.supplierUrl)}" target="_blank" rel="noopener noreferrer">Supplier listing ↗</a><span>Product ID: ${safe(p.pid)}</span></div>
+        <div class="catalogue-links"><a href="${detailUrl}">View product details →</a><span>Research ID: ${safe(p.id)}</span></div>
       </article>`;
     }).join("");
     if(count)count.textContent=`${visible.length} of ${products.length} products`;
