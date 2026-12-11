@@ -9,6 +9,7 @@ module.exports = async function handler(_request, response) {
   response.status(200).json({
     ok: true,
     storeMode: "prelaunch",
+    automationDemoEnabled: true,
     checkoutEnabled: false,
     connections: {
       cjCredentialsConfigured: hasCJ,
