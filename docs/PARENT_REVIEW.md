@@ -1,62 +1,45 @@
 # PLAYFORM — Parent review
 
-## What the project currently contains
+## Project summary
 
-PLAYFORM is a pre-launch online retail project and responsive storefront. Its research catalogue has 18 candidates across six categories:
-- Gaming
-- Phone & Tech
-- Room
-- Kitchen
-- Car
-- Outdoor & Travel
+PLAYFORM is a pre-launch Canadian ecommerce project. The current code branch contains a storefront refresh and research catalogue with 18 possible supplier products across Gaming, Phone & Tech, Room, Kitchen, Car, and Outdoor & Travel.
 
-The existing GitHub Pages site has not been replaced. The new work is on a separate Git branch called `playform-prelaunch-build`, so the original `main` site remains unchanged until the changes are reviewed and merged.
+The main GitHub Pages website has not been changed. The work is on a separate GitHub branch called playform-prelaunch-build and a separate Vercel review project.
 
-No samples or inventory have been purchased. The research and website work uses free tools. The site does not accept orders or payments.
+No samples or inventory have been purchased. The website does not accept orders or payments.
 
-## What the supplier research found
+## What supplier research found
 
-The first 18 items have CJ product/variant IDs, item prices, sample freight quotes to Canada, proposed CAD prices and an illustrative contribution estimate after an online domestic-card fee.
+- 18 product variants researched with CJ supplier costs, weights, variant IDs and sample shipping estimates to Canada.
+- 12 products are on hold for further quality, stock, compliance, shipping or competitor checks.
+- 6 are rejected because of low-value shipping economics, weak reviews, unclear variant data or poor price competitiveness.
+- 0 products are approved for sale.
 
-The review/stock audit currently marks:
-- **12 products on hold** for more checks.
-- **6 rejected** due to weak value, serious product feedback, unclear variants or poor price competitiveness.
-- **0 approved for sale** yet.
+The research report is docs/PRODUCT_RESEARCH.md. The step-by-step state is docs/PROJECT_STATUS.md.
 
-Important findings:
-- Some product freight costs are as high as or higher than the supplier item cost.
-- The phone stand has only six CJ reviews and one quality complaint.
-- The motion-sensor light has 121 reviews, mostly positive, but the selected variant showed China factory stock only.
-- The car magnetic mount has multiple one-star complaints about missing parts and weak magnets/adhesive.
-- The oil sprayer has a newer report of breakage and is more expensive landed than several Canadian retail alternatives.
-- The galaxy projector and small pasta measurer do not look competitive once delivery is included.
+## Intended automation
 
-This is why the catalogue is marked **research only**. The product pool needs replacements and more verification before any items are offered.
+1. Customer pays through a hosted payment provider.
+2. PLAYFORM verifies the payment provider's signed webhook and stores the event once.
+3. Server recalculates freight for the exact CJ variant and destination postal code.
+4. Server creates and confirms a normal CJ dropshipping order.
+5. Server pays the CJ order using the CJ wallet balance, once only.
+6. CJ status/tracking updates are stored and sent to the customer.
 
-## Planned automatic order flow
+The API foundation exists in code, but no payment provider or database is connected, no API key is configured, and no real supplier order has been placed.
 
-1. Customer checks out through an adult-owned hosted payment provider.
-2. Payment provider sends a signed payment-confirmation webhook.
-3. PLAYFORM verifies and records the payment event in its database, preventing duplicate fulfilment.
-4. Backend calculates live shipping for the customer's exact address and selected CJ variants.
-5. Backend submits the order to CJ using the chosen shipping route.
-6. CJ supplier cost and shipping are paid from the CJ account balance.
-7. CJ tracking updates are stored and shared with the customer.
+## Costs and cash-flow risk
 
-The repository now has a CJ API helper, a CJ webhook-signature verifier, a health/readiness endpoint and a draft database schema. It does **not** yet accept payments, process customer orders or send live supplier orders.
+The catalogue's contribution figures are planning estimates, not net profit. Taxes, customs/duties, refunds, returns, replacements, advertising, chargebacks and customer support are not included.
 
-## What must happen before launch
+The CJ wallet needs sufficient balance for supplier cost and shipping. Customer card payments may not become withdrawable before CJ requires the supplier payment. The project therefore still needs a realistic cash-flow plan before accepting orders.
 
-- Replace weak or rejected candidates with stronger products and recheck exact variants/reviews.
-- Confirm final destination shipping prices for Canada, including Newfoundland postal codes, before publishing delivery promises.
-- Verify product compliance, returns/refunds and all business obligations.
-- Connect a persistent order database.
-- Finish and sandbox-test the payment and CJ webhook flow.
-- Decide which adult will legally own and manage the payment/business accounts.
-- Agree how much money must be kept available in the CJ wallet to cover supplier orders before customer payouts become withdrawable.
+## When parent involvement is needed
 
-## Parent involvement
+Parent/guardian involvement is reserved for the final financial setup:
+- the legally eligible adult must own/administer payment accounts where the provider requires an adult;
+- review the store's tax, refund, privacy and consumer obligations;
+- approve the CJ wallet funding and the amount of working balance at risk;
+- approve activation of real payments and live supplier ordering after sandbox tests pass.
 
-A parent or guardian is needed at the final financial-account stage, not to review this research. They would need to own/manage any payment account that requires an adult, review the cash-flow risk, and approve any transition to real customer orders. Until then, checkout and real fulfilment remain disabled.
-
-No money is required to inspect this project and the research report.
+No parent payment-account setup is needed to review the research catalogue. Keep checkout disabled until all pre-payment work is complete.
