@@ -1,78 +1,50 @@
-# PLAYFORM — pre-launch storefront and product research
+# PLAYFORM — unified pre-launch storefront
 
-A responsive storefront for a small Canadian e-commerce project. The current branch adds a 24-item supplier research catalogue across Gaming, Phone & Tech, Room, Kitchen, Car, and Outdoor & Travel.
+PLAYFORM is a one-page storefront prototype for a Canadian e-commerce project. The home page brings together the brand introduction, all six categories, the 24-item research catalogue, preview cart and planned order journey.
+
+## Open the website
+
+- Main storefront: https://playform-prelaunch-myousry92012-4492s-projects.vercel.app/
+- The Shop navigation scrolls to the catalogue on the same page.
+- The cart includes working Add to Cart, Buy Now, quantity, remove-item and subtotal interactions.
+- The Order Now button ends at a preview-only checkout notice. It does not collect payment or create an order.
+
+## Important pre-launch status
+
+- Catalogue contains 24 research candidates: 18 on hold, 6 rejected/parked, 0 approved for sale.
+- All product cards and cart actions are interactive demonstrations only.
+- Proposed retail prices and shipping windows are estimates, not live offers.
+- No samples or inventory have been purchased.
+- Checkout, payment processing, customer order acceptance and live supplier fulfilment remain disabled.
+- The home page shows the intended order journey, but it is not a live Stripe/CJ connection.
 
 ## Run locally
-Open `index.html` with VS Code Live Server or another local static web server.
 
-## Current launch status
-- Research catalogue only; it is not an operating store.
-- No checkout, card collection, payment processing or live orders.
-- Product cards show proposed prices and estimated landed costs for planning only.
-- Supplier photos/specs/stock and delivery routes must be rechecked before any product is offered.
-- No samples or inventory have been purchased.
+Open `index.html` with VS Code Live Server or another local static web server. The storefront loads product data from `products.js`, styling from `styles.css` and `storefront.css`, and cart interactions from `storefront.js`.
 
-## Research and cost files
+## Research and automation files
+
 - `products.js`: supplier product IDs, variant IDs, sample shipping estimates, proposed prices and review status.
-- `docs/PRODUCT_RESEARCH.md`: Canadian freight and pricing calculations.
+- `docs/PRODUCT_RESEARCH.md`: Canadian freight and pricing research.
 - `docs/ORDER_AUTOMATION.md`: intended automated order and tracking workflow.
-- `docs/PARENT_REVIEW.md`: parent-facing project summary and final-stage decisions.
+- `docs/PARENT_REVIEW.md`: parent-facing project summary and account/cash-flow decisions.
+- `api/health.js`: readiness endpoint.
+- `api/demo/workflow.js` and `lib/demo-workflow.js`: isolated server-side automation simulation.
+- `lib/cj-api.js` and `lib/cj-webhook.js`: server-side CJ helper foundation; not connected to live accounts.
 
-## Backend foundation
-The `api/health.js` endpoint reports readiness without exposing secrets. `lib/cj-api.js` contains server-only CJ API helpers for freight calculations and guarded order creation. Live supplier ordering is deliberately locked behind server environment flags and is not called by the public site.
+## Before real checkout can be opened
 
-Database schema draft: `database/schema.sql`.
+1. Approve products only after exact variant, quality, supplier stock, Canadian freight and product compliance checks.
+2. Recheck pricing, taxes, refunds/returns, payment fees and customer support requirements.
+3. Have a legal guardian/account owner review and create any required payment and supplier accounts.
+4. Connect a persistent database and verify payment webhook signatures and duplicate-event handling.
+5. Test supplier order creation, supplier-balance payment, tracking and customer notifications in provider sandbox environments.
+6. Keep live payment and fulfilment disabled until end-to-end tests pass and the adult account owner explicitly approves activation.
 
-## Environment variables
-See `.env.example`. Secrets must be stored in Vercel server-side environment variables only. Never put CJ or payment-provider secrets in browser JavaScript or commit a populated `.env` file.
+Secrets must be stored in server-side environment variables only. Never put CJ or payment-provider secrets in browser JavaScript or commit a populated `.env` file.
 
-For development and pre-launch testing:
-- `LIVE_FULFILLMENT_ENABLED=false`
-- `CJ_SANDBOX=true`
+## Test checks
 
-Keep these settings until payment and order flows have passed sandbox tests and an adult account owner has reviewed the final activation.
+Run the built-in Node test suite with `npm test`. GitHub Actions also checks the storefront and automation JavaScript syntax.
 
-## Important cost assumptions
-Freight estimates are generic China-to-Canada examples, not guaranteed prices for every postal code. Final freight, stock, compliance, tax, returns and payment costs must be checked before launch. The contribution estimate in the catalogue is not net profit.
-
-## Before launch
-1. Approve only products with verified quality, variant mapping, stock and exact destination freight.
-2. Recheck prices, competitor offers, payment fees, taxes and returns/refunds.
-3. Set up a hosted payment provider with the legally required adult account owner.
-4. Fund and test the CJ wallet flow in sandbox; understand that CJ supplier charges are separate from customer payouts.
-5. Connect the database, webhook signatures and tracking notifications.
-6. Enable real orders only after end-to-end tests and adult approval.
-
-
-## Current pre-launch handoff (December 11, 2026)
-
-- Research catalogue: 24 candidates; 18 hold, 6 reject, 0 approved for sale. No product has been sample-tested.
-- A follow-up six-category Canada-warehouse query did not return a usable Canadian-stock match. Additional discovery listings were excluded where variant data, review evidence or landed economics were weak.
-- Current staging preview: https://playform-prelaunch-myousry92012-4492s-projects.vercel.app/
-- Research catalogue: https://playform-prelaunch-myousry92012-4492s-projects.vercel.app/shop.html
-- Health check: https://playform-prelaunch-myousry92012-4492s-projects.vercel.app/api/health
-
-Checkout and live fulfilment remain disabled. The health endpoint currently reports no CJ credentials, no payment credentials and no database. The next financial-account stage needs a legal guardian/account owner; see `docs/PARENT_REVIEW.md` before setting up payments. Stripe's first payout delay and the separate CJ-wallet supplier charge mean zero-upfront same-day fulfilment is not assured.
-
-The working branch remains `playform-prelaunch-build`; pull request #1 is still draft and unmerged into `main`. Do not merge or enable live fulfilment without a separate adult review and explicit approval.
-
-
-## Safe automation demonstration
-
-- Open `automation-demo.html` to run the server-side test workflow.
-- `POST /api/demo/workflow` supports the successful-order, duplicate-event, invalid-signature and supplier-payment-failure scenarios.
-- The demo is isolated from real Stripe, CJ, payment, email and carrier systems.
-- Run the built-in Node test suite with `npm test`.
-
-The demonstration shows the order sequence and the fail-closed behaviour, but is not a live third-party sandbox integration. Real Stripe test mode and CJ sandbox testing remain a separate adult-account setup step.
-
-
-## Verified staging automation demo
-
-- Parent demo: https://playform-prelaunch-myousry92012-4492s-projects.vercel.app/automation-demo.html
-- Demo API smoke test: https://playform-prelaunch-myousry92012-4492s-projects.vercel.app/api/demo/workflow?scenario=success
-- Health: https://playform-prelaunch-myousry92012-4492s-projects.vercel.app/api/health
-- GitHub Actions quality check: successful (6 unit tests and JavaScript syntax checks).
-- Server demo smoke scenarios verified on staging: success, duplicate event, invalid signature, and supplier-payment failure.
-
-The four demo scenarios are synthetic and do not connect to Stripe or CJ. The separate provider sandbox still requires an adult to connect the test credentials and a persistent database.
+The working branch remains `playform-prelaunch-build`; pull request #1 is draft and unmerged into `main`.
