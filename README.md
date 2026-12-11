@@ -42,3 +42,16 @@ Freight estimates are generic China-to-Canada examples, not guaranteed prices fo
 4. Fund and test the CJ wallet flow in sandbox; understand that CJ supplier charges are separate from customer payouts.
 5. Connect the database, webhook signatures and tracking notifications.
 6. Enable real orders only after end-to-end tests and adult approval.
+
+
+## Current pre-launch handoff (December 11, 2026)
+
+- Research catalogue: 24 candidates; 18 hold, 6 reject, 0 approved for sale. No product has been sample-tested.
+- A follow-up six-category Canada-warehouse query did not return a usable Canadian-stock match. Additional discovery listings were excluded where variant data, review evidence or landed economics were weak.
+- Current staging preview: https://playform-prelaunch-bksrfa3fk-myousry92012-4492s-projects.vercel.app/
+- Research catalogue: https://playform-prelaunch-bksrfa3fk-myousry92012-4492s-projects.vercel.app/shop.html
+- Health check: https://playform-prelaunch-bksrfa3fk-myousry92012-4492s-projects.vercel.app/api/health
+
+Checkout and live fulfilment remain disabled. The health endpoint currently reports no CJ credentials, no payment credentials and no database. The next financial-account stage needs a legal guardian/account owner; see `docs/PARENT_REVIEW.md` before setting up payments. Stripe's first payout delay and the separate CJ-wallet supplier charge mean zero-upfront same-day fulfilment is not assured.
+
+The working branch remains `playform-prelaunch-build`; pull request #1 is still draft and unmerged into `main`. Do not merge or enable live fulfilment without a separate adult review and explicit approval.
