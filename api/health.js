@@ -5,6 +5,9 @@ export default function handler(req, res) {
   sendJson(res, 200, {
     app: "PLAYFORM",
     status: "safe_setup",
+    stage: "pre_stripe",
+    checkoutImplemented: false,
+    supplierOrderPlacementImplemented: false,
     configured: {
       supabase: Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_ANON_KEY && process.env.SUPABASE_SERVICE_ROLE_KEY),
       chatbot: Boolean(process.env.OPENAI_API_KEY),
