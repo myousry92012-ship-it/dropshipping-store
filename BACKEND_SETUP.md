@@ -84,3 +84,8 @@ On the Vercel Preview URL:
 ## 5. What is not finished yet
 
 This is a secure foundation, not a complete production store. The following still need parent-owned configuration and separate implementation/testing: product import and variant sync, real checkout, Stripe test-mode checkout and verified webhook handling, CJ order creation and payment workflow, tracking sync, customer email notifications, refunds, tax/shipping rules, and an audited release process. No customer orders or money movement are enabled by this branch.
+
+
+## 6. Storefront preview cart added
+
+The shop now has product detail pages, Add to Cart and Buy Now-to-cart actions, a browser-local cart with quantity controls, and a visible cart summary. This is deliberately a non-purchasing preview: it stores only product IDs and quantities in the visitor's browser. It does not collect names, addresses or payment details, create an order, contact CJ, or accept money. Product ideas remain unapproved until exact variants, quality, stock, landed cost and delivery are verified. Do not describe these items as available for sale.
