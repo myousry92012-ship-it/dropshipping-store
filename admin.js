@@ -63,11 +63,15 @@ async function loadProducts() {
         option.selected = status === product.status;
         select.appendChild(option);
       }
+      const edit = document.createElement("button");
+      edit.type = "button";
+      edit.textContent = "Edit details";
+      edit.dataset.productEdit = product.id;
       const update = document.createElement("button");
       update.type = "button";
       update.textContent = "Save status";
       update.dataset.productSave = product.id;
-      card.append(heading, meta, cost, select, update);
+      card.append(heading, meta, cost, edit, select, update);
       root.appendChild(card);
     }
     if (!root.children.length) root.textContent = "No database products yet. Add a verified CJ candidate as a draft.";
@@ -223,14 +227,56 @@ $("product-form").addEventListener("submit", async (event) => {
     shipping_checked_at: dateToIso($("product-shipping-date").value)
   };
   try {
-    const result = await api("/api/admin/products", { method: "POST", body: JSON.stringify(payload) });
+    const id = $("product-id").value;
+    const result = id
+      ? await api("/api/admin/products", { method: "PATCH", body: JSON.stringify({ ...payload, id }) })
+      : await api("/api/admin/products", { method: "POST", body: JSON.stringify(payload) });
     message("product-message", result.message);
-    $("product-form").reset();
-    $("product-category").value = "Gaming / desk";
+    resetProductForm();
     await loadProducts();
   } catch (error) { message("product-message", error.message); }
 });
+function resetProductForm() {
+  $("product-form").reset();
+  $("product-id").value = "";
+  $("product-category").value = "Gaming / desk";
+  $("save-product-button").textContent = "Save product as draft";
+  $("cancel-product-edit").classList.add("hidden");
+}
+function dateForInput(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toISOString().slice(0, 10);
+}
+$("cancel-product-edit").addEventListener("click", resetProductForm);
 $("products-list").addEventListener("click", async (event) => {
+  const editButton = event.target.closest("[data-product-edit]");
+  if (editButton) {
+    try {
+      const result = await api("/api/admin/products");
+      const product = result.products.find((item) => item.id === editButton.dataset.productEdit);
+      if (!product) throw new Error("Product no longer exists. Refresh and try again.");
+      $("product-id").value = product.id;
+      $("product-title").value = product.title || "";
+      $("product-category").value = product.category || "Gaming / desk";
+      $("product-cj-id").value = product.supplier_product_id || "";
+      $("product-sku").value = product.supplier_sku || "";
+      $("product-image").value = product.image_url || "";
+      $("product-price").value = product.retail_price_cad ?? "";
+      $("product-cost").value = product.supplier_cost_usd ?? "";
+      $("product-shipping-cost").value = product.shipping_cost_usd ?? "";
+      $("product-stock-date").value = dateForInput(product.stock_checked_at);
+      $("product-shipping-date").value = dateForInput(product.shipping_checked_at);
+      $("product-stock-verified").checked = Boolean(product.stock_verified);
+      $("product-description").value = product.description || "";
+      $("save-product-button").textContent = "Save product changes";
+      $("cancel-product-edit").classList.remove("hidden");
+      $("product-form").scrollIntoView({ behavior: "smooth", block: "start" });
+      message("product-message", "Editing " + product.title + ". Saving keeps its current publication status.");
+    } catch (error) { message("product-message", error.message); }
+    return;
+  }
   const button = event.target.closest("[data-product-save]");
   if (!button) return;
   const id = button.dataset.productSave;
