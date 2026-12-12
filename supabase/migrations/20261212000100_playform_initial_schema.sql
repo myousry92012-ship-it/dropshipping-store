@@ -354,3 +354,14 @@ with check (public.has_role(auth.uid(), 'owner_admin'));
 
 -- Do not create a default admin. A parent/owner must sign up first, then promote
 -- that exact auth user manually in SQL Editor (instructions in BACKEND_SETUP.md).
+
+
+-- Explicit SQL privileges complement RLS. RLS alone does not grant access.
+grant select on public.products, public.product_variants to anon, authenticated;
+grant insert, update, delete on public.products, public.product_variants to authenticated;
+
+grant select on public.orders, public.order_items, public.shipments, public.support_tickets, public.chat_messages to authenticated;
+grant insert on public.support_tickets to authenticated;
+
+revoke all on function public.has_role(uuid, text) from public;
+grant execute on function public.has_role(uuid, text) to authenticated;
