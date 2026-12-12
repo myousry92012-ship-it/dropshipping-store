@@ -21,7 +21,15 @@ export function getAuthClient() {
 }
 
 export function getServiceClient() {
-  return createClient(required("SUPABASE_URL"), required("SUPABASE_SERVICE_ROLE_KEY"), {
+  // Prefer the current Supabase secret API key (sb_secret_...). The legacy
+  // service_role JWT remains accepted for existing projects during migration.
+  const secretKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!secretKey) {
+    const error = new Error("Missing server environment variable: SUPABASE_SECRET_KEY");
+    error.status = 503;
+    throw error;
+  }
+  return createClient(required("SUPABASE_URL"), secretKey, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
   });
 }
