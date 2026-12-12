@@ -48,7 +48,7 @@ Preview environment variables already present on the `playform-safe-backend` bra
 - \`SUPABASE_ANON_KEY\`
 - \`SUPABASE_SERVICE_ROLE_KEY\`
 
-The public anon key is designed to be used in a browser with RLS. The service-role key bypasses RLS and must exist only as a Vercel server environment variable. Never commit it, put it in HTML/JS, or paste it into chat.
+The configured `SUPABASE_ANON_KEY` contains the public/publishable key and is suitable for browser clients with RLS. The parent should add `SUPABASE_SECRET_KEY` using Supabase's new secret key (`sb_secret_...`) to Vercel Preview. The code also accepts the legacy `SUPABASE_SERVICE_ROLE_KEY`. A secret key bypasses RLS and must exist only as a Vercel server environment variable; never commit it, put it in HTML/JS, or paste it into chat.
 
 Leave these unset until the relevant integration is separately reviewed and built:
 
