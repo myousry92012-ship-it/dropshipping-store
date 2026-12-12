@@ -97,16 +97,23 @@ export async function cjGet(path, params = {}) {
 }
 
 export function summarizeCjProducts(data) {
-  const rows = Array.isArray(data) ? data : (data?.content || data?.list || data?.products || []);
+  let rows = [];
+  if (Array.isArray(data)) {
+    rows = data;
+  } else if (Array.isArray(data?.content)) {
+    rows = data.content.flatMap((group) => Array.isArray(group?.productList) ? group.productList : []);
+  } else {
+    rows = data?.list || data?.products || [];
+  }
   return rows.slice(0, 30).map((item) => ({
-    pid: String(item.pid || item.id || ""),
-    name: String(item.productNameEn || item.nameEn || item.productName || "CJ product").slice(0, 180),
-    sku: String(item.productSku || item.sku || ""),
-    image: String(item.productImage || item.bigImage || item.image || ""),
-    supplierCostUsd: Number(item.sellPrice ?? item.sellprice ?? item.nowPrice ?? 0) || null,
-    category: String(item.categoryName || ""),
-    verifiedWarehouse: Number(item.verifiedWarehouse ?? 0) || 0,
-    isFreeShipping: Boolean(item.isFreeShipping ?? item.addMarkStatus === 1),
-    listedCount: Number(item.listedNum ?? item.listedNum ?? 0) || 0
+    pid: String(item.id || item.pid || ""),
+    name: String(item.nameEn || item.productNameEn || item.productName || "CJ product").slice(0, 180),
+    sku: String(item.sku || item.productSku || ""),
+    image: String(item.bigImage || item.productImage || item.image || ""),
+    supplierCostUsd: Number(item.sellPrice ?? item.nowPrice ?? item.discountPrice ?? 0) || null,
+    category: String(item.threeCategoryName || item.categoryName || ""),
+    verifiedInventory: Number(item.totalVerifiedInventory ?? item.warehouseInventoryNum ?? 0) || 0,
+    isFreeShipping: Boolean(item.addMarkStatus === 1 || item.isFreeShipping === true),
+    listedCount: Number(item.listedNum ?? 0) || 0
   }));
 }
