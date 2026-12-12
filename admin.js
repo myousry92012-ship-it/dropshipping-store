@@ -30,72 +30,145 @@ async function api(path, options = {}) {
   if (!response.ok) throw new Error(payload.error || "Request failed.");
   return payload;
 }
-function addTextList(container, items, emptyText, getLine) {
-  container.replaceChildren();
-  if (!items?.length) { container.textContent = emptyText; return; }
-  for (const item of items) {
-    const p = document.createElement("p");
-    p.textContent = getLine(item);
-    container.appendChild(p);
+function addCell(row, value) {
+  const td = document.createElement("td");
+  td.textContent = String(value ?? "—");
+  row.appendChild(td);
+  return td;
+}
+async function loadProducts() {
+  try {
+    const result = await api("/api/admin/products");
+    const root = $("products-list");
+    root.replaceChildren();
+    for (const product of result.products || []) {
+      const card = document.createElement("article");
+      card.className = "panel";
+      const heading = document.createElement("h3");
+      heading.textContent = product.title;
+      const meta = document.createElement("p");
+      meta.className = "muted";
+      meta.textContent = "Status: " + product.status + " · SKU: " + (product.supplier_sku || "not set");
+      const cost = document.createElement("p");
+      cost.className = "muted";
+      cost.textContent = "Supplier USD: " + (product.supplier_cost_usd ?? "—") +
+        " · Retail CAD: " + (product.retail_price_cad ?? "—") +
+        " · Stock verified: " + (product.stock_verified ? "yes" : "no");
+      const select = document.createElement("select");
+      select.dataset.productStatus = product.id;
+      for (const status of ["draft","review","active","paused","retired"]) {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status.replace("_", " ");
+        option.selected = status === product.status;
+        select.appendChild(option);
+      }
+      const update = document.createElement("button");
+      update.type = "button";
+      update.textContent = "Save status";
+      update.dataset.productSave = product.id;
+      card.append(heading, meta, cost, select, update);
+      root.appendChild(card);
+    }
+    if (!root.children.length) root.textContent = "No database products yet. Add a verified CJ candidate as a draft.";
+  } catch (error) { message("product-message", error.message); }
+}
+async function renderOverview(data) {
+  const c = data.controls;
+  const paused = c.emergency_stop || !c.new_orders_enabled;
+  $("system-status").textContent = paused ? "STOPPED / ORDERS DISABLED" : "ORDERS ENABLED";
+  $("system-status").className = "status " + (paused ? "stopped" : "running");
+  $("control-details").textContent =
+    "Payments: " + (c.payments_enabled ? "ON" : "OFF") +
+    " · Supplier auto-pay: " + (c.auto_supplier_payment_enabled ? "ON" : "OFF") +
+    " · Chatbot: " + c.chatbot_mode +
+    " · Parent approval: " + (c.parent_approval_confirmed ? "confirmed" : "not confirmed") +
+    " · Manual review: " + (c.require_manual_review ? "required" : "not required");
+  $("orders-count").textContent = String(data.orders?.length || 0);
+  $("alerts-count").textContent = String(data.alerts?.length || 0);
+  $("logs-count").textContent = String(data.automationLogs?.length || 0);
+
+  const ticketsBody = $("tickets-body");
+  ticketsBody.replaceChildren();
+  for (const ticket of data.supportTickets || []) {
+    const tr = document.createElement("tr");
+    addCell(tr, ticket.id);
+    addCell(tr, ticket.category);
+    addCell(tr, ticket.status);
+    addCell(tr, (ticket.subject || "") + " — " + (ticket.message || ""));
+    addCell(tr, safeDate(ticket.created_at));
+    const action = document.createElement("td");
+    const select = document.createElement("select");
+    select.dataset.ticketStatus = ticket.id;
+    for (const status of ["open","needs_review","in_progress","waiting_customer","resolved","closed"]) {
+      const option = document.createElement("option");
+      option.value = status;
+      option.textContent = status.replaceAll("_", " ");
+      option.selected = status === ticket.status;
+      select.appendChild(option);
+    }
+    const button = document.createElement("button");
+    button.type = "button"; button.textContent = "Update"; button.dataset.ticketSave = ticket.id;
+    action.append(select, button);
+    tr.appendChild(action);
+    ticketsBody.appendChild(tr);
   }
+  if (!ticketsBody.children.length) {
+    const tr = document.createElement("tr"), td = document.createElement("td");
+    td.colSpan = 6; td.textContent = "No open support tickets."; tr.appendChild(td); ticketsBody.appendChild(tr);
+  }
+
+  const ordersBody = $("orders-body");
+  ordersBody.replaceChildren();
+  for (const order of data.orders || []) {
+    const tr = document.createElement("tr");
+    addCell(tr, order.order_number || order.id);
+    addCell(tr, order.status);
+    addCell(tr, Number(order.grand_total || 0).toFixed(2) + " " + order.currency);
+    addCell(tr, safeDate(order.created_at));
+    ordersBody.appendChild(tr);
+  }
+  if (!ordersBody.children.length) {
+    const tr = document.createElement("tr"), td = document.createElement("td");
+    td.colSpan = 4; td.textContent = "No orders yet."; tr.appendChild(td); ordersBody.appendChild(tr);
+  }
+
+  const alertsBody = $("alerts-body");
+  alertsBody.replaceChildren();
+  for (const alert of data.alerts || []) {
+    const item = document.createElement("div");
+    item.className = "topline";
+    const text = document.createElement("p");
+    text.textContent = "[" + alert.severity + "] " + alert.message + " · " + safeDate(alert.created_at);
+    const button = document.createElement("button");
+    button.type = "button"; button.textContent = "Acknowledge"; button.dataset.alertAck = alert.id;
+    item.append(text, button);
+    alertsBody.appendChild(item);
+  }
+  if (!alertsBody.children.length) alertsBody.textContent = "No open alerts.";
+
+  const logsBody = $("logs-body");
+  logsBody.replaceChildren();
+  for (const log of data.automationLogs || []) {
+    const line = document.createElement("p");
+    line.textContent = "[" + log.severity + "] " + log.event_type + ": " + log.message + " · " + safeDate(log.created_at);
+    logsBody.appendChild(line);
+  }
+  if (!logsBody.children.length) logsBody.textContent = "No automation activity yet.";
 }
 async function loadOverview() {
   try {
     const data = await api("/api/admin/overview");
-    const c = data.controls;
-    const paused = c.emergency_stop || !c.new_orders_enabled;
-    $("system-status").textContent = paused ? "STOPPED / ORDERS DISABLED" : "ORDERS ENABLED";
-    $("system-status").className = "status " + (paused ? "stopped" : "running");
-    $("control-details").textContent =
-      "Payments: " + (c.payments_enabled ? "ON" : "OFF") +
-      " · Supplier auto-pay: " + (c.auto_supplier_payment_enabled ? "ON" : "OFF") +
-      " · Chatbot: " + c.chatbot_mode +
-      " · Parent approval: " + (c.parent_approval_confirmed ? "confirmed" : "not confirmed") +
-      " · Manual review: " + (c.require_manual_review ? "required" : "not required");
-    $("orders-count").textContent = String(data.orders?.length || 0);
-    $("alerts-count").textContent = String(data.alerts?.length || 0);
-    $("logs-count").textContent = String(data.automationLogs?.length || 0);
-    const ticketsBody = $("tickets-body");
-    ticketsBody.replaceChildren();
-    for (const ticket of data.supportTickets || []) {
-      const tr = document.createElement("tr");
-      for (const value of [ticket.id, ticket.category, ticket.status, (ticket.subject || "") + " — " + (ticket.message || ""), safeDate(ticket.created_at)]) {
-        const td = document.createElement("td");
-        td.textContent = String(value ?? "—");
-        tr.appendChild(td);
-      }
-      ticketsBody.appendChild(tr);
-    }
-    if (!ticketsBody.children.length) {
-      const tr = document.createElement("tr"), td = document.createElement("td");
-      td.colSpan = 5; td.textContent = "No open support tickets."; tr.appendChild(td); ticketsBody.appendChild(tr);
-    }
-
-    const body = $("orders-body");
-    body.replaceChildren();
-    for (const order of data.orders || []) {
-      const tr = document.createElement("tr");
-      for (const value of [
-        order.order_number || order.id,
-        order.status,
-        Number(order.grand_total || 0).toFixed(2) + " " + order.currency,
-        safeDate(order.created_at)
-      ]) {
-        const td = document.createElement("td");
-        td.textContent = String(value ?? "—");
-        tr.appendChild(td);
-      }
-      body.appendChild(tr);
-    }
-    if (!body.children.length) {
-      const tr = document.createElement("tr"), td = document.createElement("td");
-      td.colSpan = 4; td.textContent = "No orders yet."; tr.appendChild(td); body.appendChild(tr);
-    }
-    addTextList($("alerts-body"), data.alerts, "No open alerts.", item => "[" + item.severity + "] " + item.message + " · " + safeDate(item.created_at));
-    addTextList($("logs-body"), data.automationLogs, "No automation activity yet.", item => "[" + item.severity + "] " + item.event_type + ": " + item.message + " · " + safeDate(item.created_at));
+    await renderOverview(data);
+    await loadProducts();
   } catch (error) {
     message("action-message", error.message);
   }
+}
+function dateToIso(value) {
+  if (!value) return null;
+  const date = new Date(value + "T12:00:00");
+  return Number.isNaN(date.getTime()) ? null : date.toISOString();
 }
 $("login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -132,6 +205,141 @@ $("emergency-stop").addEventListener("click", async () => {
     message("action-message", error.message);
   }
 });
+$("product-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  message("product-message", "Saving draft…");
+  const payload = {
+    title: $("product-title").value.trim(),
+    category: $("product-category").value.trim(),
+    description: $("product-description").value.trim(),
+    supplier_product_id: $("product-cj-id").value.trim() || null,
+    supplier_sku: $("product-sku").value.trim() || null,
+    image_url: $("product-image").value.trim() || null,
+    supplier_cost_usd: $("product-cost").value || null,
+    shipping_cost_usd: $("product-shipping-cost").value || null,
+    retail_price_cad: $("product-price").value || null,
+    stock_verified: $("product-stock-verified").checked,
+    stock_checked_at: dateToIso($("product-stock-date").value),
+    shipping_checked_at: dateToIso($("product-shipping-date").value)
+  };
+  try {
+    const result = await api("/api/admin/products", { method: "POST", body: JSON.stringify(payload) });
+    message("product-message", result.message);
+    $("product-form").reset();
+    $("product-category").value = "Gaming / desk";
+    await loadProducts();
+  } catch (error) { message("product-message", error.message); }
+});
+$("products-list").addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-product-save]");
+  if (!button) return;
+  const id = button.dataset.productSave;
+  const status = document.querySelector('[data-product-status="' + id + '"]')?.value;
+  const parentApprove = status === "active" && window.confirm("Confirm you have personally verified the exact SKU, sample quality, stock, Canadian shipping, retail price and product compliance?");
+  if (status === "active" && !parentApprove) return;
+  try {
+    const result = await api("/api/admin/products", {
+      method: "PATCH", body: JSON.stringify({ id, status, parentApprove })
+    });
+    message("product-message", result.message);
+    await loadProducts();
+  } catch (error) {
+    message("product-message", error.message);
+    await loadProducts();
+  }
+});
+$("cj-search-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  message("cj-message", "Searching CJ catalogue…");
+  $("cj-results").replaceChildren();
+  $("cj-detail").textContent = "";
+  try {
+    const keyword = encodeURIComponent($("cj-keyword").value.trim());
+    const country = encodeURIComponent($("cj-country").value);
+    const result = await api("/api/admin/cj/search?keyword=" + keyword + "&countryCode=" + country);
+    message("cj-message", result.products.length + " supplier results. These are not approved for sale.");
+    for (const product of result.products) {
+      const card = document.createElement("article");
+      card.className = "panel";
+      if (product.image && /^https:\/\//i.test(product.image)) {
+        const image = document.createElement("img");
+        image.src = product.image; image.alt = ""; image.loading = "lazy";
+        image.style.cssText = "width:100%;max-height:150px;object-fit:contain;background:#fff;border-radius:8px";
+        card.appendChild(image);
+      }
+      const name = document.createElement("strong"); name.textContent = product.name;
+      const meta = document.createElement("p"); meta.className = "muted";
+      meta.textContent = "CJ PID: " + product.pid + " · SKU: " + (product.sku || "not returned") +
+        " · Supplier price: " + (product.supplierCostUsd ?? "—") + " USD";
+      const details = document.createElement("button");
+      details.type = "button"; details.textContent = "Inspect variants / inventory";
+      details.dataset.cjDetail = product.pid;
+      const save = document.createElement("button");
+      save.type = "button"; save.textContent = "Save as draft";
+      save.dataset.cjImport = product.pid;
+      save.dataset.name = product.name;
+      save.dataset.sku = product.sku || "";
+      save.dataset.image = product.image || "";
+      save.dataset.cost = product.supplierCostUsd ?? "";
+      card.append(name, meta, details, save);
+      $("cj-results").appendChild(card);
+    }
+  } catch (error) { message("cj-message", error.message); }
+});
+$("cj-results").addEventListener("click", async (event) => {
+  const inspect = event.target.closest("[data-cj-detail]");
+  const save = event.target.closest("[data-cj-import]");
+  if (inspect) {
+    message("cj-message", "Checking CJ product details and warehouse stock…");
+    try {
+      const result = await api("/api/admin/cj/detail?pid=" + encodeURIComponent(inspect.dataset.cjDetail));
+      $("cj-detail").textContent = JSON.stringify(result, null, 2);
+      message("cj-message", "Detail and inventory snapshot loaded. Verify the selected variant, not just product-level stock.");
+    } catch (error) { message("cj-message", error.message); }
+  }
+  if (save) {
+    try {
+      const result = await api("/api/admin/products", {
+        method: "POST",
+        body: JSON.stringify({
+          title: save.dataset.name,
+          category: "Gaming / desk",
+          supplier_product_id: save.dataset.cjImport,
+          supplier_sku: save.dataset.sku,
+          image_url: save.dataset.image,
+          supplier_cost_usd: save.dataset.cost || null,
+          description: "Imported from the CJ catalogue for parent/owner review. Exact variant, sample quality, verified stock and Canadian shipping must be confirmed before publication."
+        })
+      });
+      message("product-message", result.message);
+      await loadProducts();
+    } catch (error) { message("product-message", error.message); }
+  }
+});
+$("tickets-body").addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-ticket-save]");
+  if (!button) return;
+  const id = button.dataset.ticketSave;
+  const status = document.querySelector('[data-ticket-status="' + id + '"]')?.value;
+  const reply = window.prompt("Optional reply to send into the customer's support history (leave blank to only update status):") || "";
+  try {
+    await api("/api/admin/tickets", {
+      method: "PATCH", body: JSON.stringify({ id, status, reply })
+    });
+    message("action-message", "Support ticket updated.");
+    await loadOverview();
+  } catch (error) { message("action-message", error.message); }
+});
+$("alerts-body").addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-alert-ack]");
+  if (!button) return;
+  try {
+    await api("/api/admin/alerts", {
+      method: "PATCH", body: JSON.stringify({ id: button.dataset.alertAck })
+    });
+    await loadOverview();
+  } catch (error) { message("action-message", error.message); }
+});
 $("signout").addEventListener("click", async () => {
   await supabase.auth.signOut();
   showDashboard(false);
@@ -149,7 +357,8 @@ $("signout").addEventListener("click", async () => {
     if (data.session) {
       const profile = await supabase.from("profiles").select("role").eq("id", data.session.user.id).single();
       if (!profile.error && profile.data?.role === "owner_admin") {
-        showDashboard(true); await loadOverview();
+        showDashboard(true);
+        await loadOverview();
       } else {
         await supabase.auth.signOut();
         message("login-message", "This account is not an approved parent/owner admin.");
