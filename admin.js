@@ -302,7 +302,7 @@ $("cj-search-form").addEventListener("submit", async (event) => {
   try {
     const keyword = encodeURIComponent($("cj-keyword").value.trim());
     const country = encodeURIComponent($("cj-country").value);
-    const result = await api("/api/admin/cj/search?keyword=" + keyword + "&countryCode=" + country);
+    const result = await api("/api/admin/cj?action=search&keyword=" + keyword + "&countryCode=" + country);
     message("cj-message", result.products.length + " supplier results. These are not approved for sale.");
     for (const product of result.products) {
       const card = document.createElement("article");
@@ -338,7 +338,7 @@ $("cj-results").addEventListener("click", async (event) => {
   if (inspect) {
     message("cj-message", "Checking CJ product details and warehouse stock…");
     try {
-      const result = await api("/api/admin/cj/detail?pid=" + encodeURIComponent(inspect.dataset.cjDetail));
+      const result = await api("/api/admin/cj?action=detail&pid=" + encodeURIComponent(inspect.dataset.cjDetail));
       $("cj-detail").textContent = JSON.stringify(result, null, 2);
       message("cj-message", "Detail and inventory snapshot loaded. Verify the selected variant, not just product-level stock.");
     } catch (error) { message("cj-message", error.message); }
