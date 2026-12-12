@@ -16,6 +16,10 @@ function renderPublished() {
   const products = getPublishedProducts();
   if (!products.length) return;
   grid.replaceChildren();
+  const countNumber = document.querySelector(".shop-count strong");
+  const countLabel = document.querySelector(".shop-count span");
+  if (countNumber) countNumber.textContent = String(products.length).padStart(2, "0");
+  if (countLabel) countLabel.textContent = products.length === 1 ? "APPROVED PRODUCT" : "APPROVED PRODUCTS";
   for (const product of products) {
     const card = document.createElement("article");
     card.className = "clean-product-card";
