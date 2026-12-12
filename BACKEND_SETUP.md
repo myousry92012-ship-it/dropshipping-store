@@ -89,3 +89,28 @@ This is a secure foundation, not a complete production store. The following stil
 ## 6. Storefront preview cart added
 
 The shop now has product detail pages, Add to Cart and Buy Now-to-cart actions, a browser-local cart with quantity controls, and a visible cart summary. This is deliberately a non-purchasing preview: it stores only product IDs and quantities in the visitor's browser. It does not collect names, addresses or payment details, create an order, contact CJ, or accept money. Product ideas remain unapproved until exact variants, quality, stock, landed cost and delivery are verified. Do not describe these items as available for sale.
+
+
+## 7. Pre-Stripe implementation checkpoint
+
+This branch now includes:
+- A browser-local preview cart, product detail pages and a customer account / own-order history page.
+- An approved product catalogue API. Public storefront products are shown only after owner approval, positive CAD retail price, verified stock, and stock/shipping checks no older than 24 hours.
+- Parent-only product draft management and status controls. Publishing is blocked unless the exact CJ SKU, price, recent stock and shipping checks are supplied and the parent explicitly confirms review.
+- Read-only CJ catalogue search, product detail and inventory inspection from the server. This requires the parent's CJ API key in Vercel Preview only. It does not place supplier orders, create supplier payment links or spend CJ balance.
+- Customer support message history and ticket creation, including a human-review fallback if the AI key is not configured. Refunds, returns, address changes and order edits remain human-handled.
+- Admin ticket status/reply controls, alert acknowledgement and emergency-stop controls.
+
+## 8. Stripe stop line
+
+The code intentionally stops before Stripe:
+- No checkout session endpoint, Stripe SDK, webhook or card/payment form exists.
+- No customer order creation or payment capture exists.
+- No CJ fulfilment order submission, CJ cart confirmation, supplier payment or automatic refund exists.
+- No secrets for Stripe or CJ are needed for the current local cart demo. The CJ search needs a separate server-side CJ API key from the parent before it can be tested.
+
+After the parent has reviewed the product catalogue, privacy/consumer terms, taxes, refunds, shipping and legal requirements, the next separate phase is Stripe test-mode checkout and signed webhook verification. Live payments and live supplier fulfilment must remain off until the parent approves that phase.
+
+## 9. Production handoff
+
+All code work is on `playform-safe-backend` and remains in Draft PR #2; `main` is not changed. After parent review and Preview smoke tests, merge that same PR into `main` to carry the code to the real website—there is no need to re-create the code. Production deployment still needs its own reviewed environment-variable set, Supabase Site URL / redirect URLs and the domain checked. Do not paste secrets into GitHub or chat; the parent should enter them directly into the correct Vercel environment.
