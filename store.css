@@ -73,3 +73,35 @@
 @media(max-width:800px){.cart-layout{grid-template-columns:1fr}.cart-summary{position:static}.cart-line{grid-template-columns:100px minmax(0,1fr)}.cart-line-art{height:100px}.cart-line-controls{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between}.site-header{gap:8px}.site-header nav{gap:12px}}
 @media(max-width:600px){.site-header{padding:0 4%;height:auto;min-height:70px;flex-wrap:wrap}.site-header nav{order:3;width:100%;justify-content:center;padding:0 0 12px}.header-cta{display:none}.cart-nav{font-size:10px}.clean-shop-grid{grid-template-columns:1fr 1fr;gap:13px}.clean-product-card>h2{font-size:16px}.card-actions{align-items:flex-start;flex-direction:column}.card-actions .store-button{width:100%}.buy-now-link{margin-top:8px}.cart-page{padding:42px 5% 65px}.cart-heading{align-items:start;flex-direction:column}.cart-line{gap:10px;padding:10px}.cart-line-art{height:88px}.cart-line-info h2{font-size:14px}.cart-line-controls{grid-column:1 / -1}.product-detail-art{height:280px}.shop-count{display:none}}
 @media(max-width:390px){.clean-shop-grid{grid-template-columns:1fr}}
+
+
+/* Approved product image rendering */
+.published-image img,.product-detail-art img,.cart-line-art img{width:100%;height:100%;object-fit:contain;background:#fff}
+.product-retail-price,.published-price{font:700 18px var(--display);margin:13px 0;color:var(--ink)}
+.account-nav{display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;white-space:nowrap;color:var(--ink);padding:9px 10px;border-radius:30px}
+.account-nav:hover{background:#e8e9df}
+.account-page{max-width:1100px;margin:0 auto;padding:58px 6.5% 85px}
+.account-panel{background:#e9eadf;padding:30px;margin-bottom:24px}
+.account-panel[hidden]{display:none}
+.account-panel h1{font:600 clamp(40px,6vw,66px)/.98 var(--display);letter-spacing:-.08em;margin:0 0 14px}
+.account-panel>p:not(.eyebrow){font-size:12px;color:#73766c;line-height:1.8}
+.account-panel form{max-width:580px;margin-top:24px}
+.account-panel label{display:block;font-size:11px;font-weight:700;margin:13px 0 5px}
+.account-panel input{width:100%;padding:12px;border:1px solid #c9cbbf;background:#f9f9f4;color:var(--ink);border-radius:3px}
+.account-actions,.account-heading>div:last-child{display:flex;gap:10px;flex-wrap:wrap}
+.account-message{min-height:20px;color:#667b29!important}
+.account-heading{display:flex;justify-content:space-between;gap:20px;align-items:start;flex-wrap:wrap}
+.account-heading h1{margin-bottom:4px}
+.account-heading #account-email-label{font-size:11px;color:#73766c}
+.account-order-list{display:grid;gap:14px;margin-top:24px}
+.account-order-card,.account-empty{padding:20px;background:#f3f2ec;border:1px solid var(--line)}
+.account-order-top{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+.account-order-top strong{font:600 17px var(--display)}
+.account-status{font-size:9px;text-transform:uppercase;letter-spacing:.12em;background:#e4edc7;padding:7px 9px;font-weight:700}
+.account-order-card .muted{font-size:10px;color:#777a72}
+.account-order-item{font-size:11px;color:#55594f;border-top:1px solid var(--line);padding-top:8px}
+.account-order-total{font-size:12px;font-weight:700}
+.account-help{border-top:1px solid var(--line);margin-top:28px;padding-top:20px}
+.account-help p{font-size:12px;color:#73766c}
+.cart-line-total{margin-top:8px;font-size:11px;color:var(--ink)}
+@media(max-width:600px){.account-page{padding:40px 5% 60px}.account-panel{padding:20px}.account-nav{font-size:10px;padding:8px 5px}.account-heading{display:block}.account-heading>div:last-child{margin-top:12px}}
