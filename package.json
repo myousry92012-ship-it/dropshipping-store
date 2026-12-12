@@ -1,0 +1,14 @@
+{
+  "name": "playform-store",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check api/health.js && node --check api/public-config.js && node --check api/system-status.js && node --check api/chat.js && node --check api/admin/overview.js && node --check api/admin/emergency-stop.js && node --check api/_lib/order-guards.js && node --check admin.js && node --check support.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  }
+}

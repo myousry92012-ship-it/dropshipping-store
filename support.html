@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PLAYFORM Support</title>
+  <meta name="robots" content="noindex,nofollow">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#0b0d10;color:#f3f5f7;font:15px/1.5 system-ui,sans-serif}
+    main{max-width:760px;margin:0 auto;padding:30px 18px 60px}h1{font-size:30px;margin:6px 0}h2{font-size:18px;margin:0 0 12px}
+    .panel{background:#15191f;border:1px solid #29313b;border-radius:16px;padding:20px;margin:16px 0}
+    input,textarea,button{width:100%;font:inherit;border-radius:10px;padding:12px;border:1px solid #29313b;margin:6px 0 12px}
+    input,textarea{background:#0e1116;color:white}textarea{min-height:100px;resize:vertical}button{cursor:pointer;background:#e8b84a;color:#17130a;font-weight:700;border:0}
+    .muted{color:#9ca8b7}.msg{white-space:pre-wrap;padding:12px;background:#202630;border-radius:10px;margin:8px 0}.reply{border:1px solid #384454}.hidden{display:none!important}.brand{color:#e8b84a;letter-spacing:2px;font-weight:800}
+  </style>
+</head>
+<body><main>
+  <div class="brand">PLAYFORM / SUPPORT</div><h1>How can we help?</h1>
+  <p class="muted">Sign in to see your own recent order information and send a support message. The assistant cannot issue refunds, change orders, or move money.</p>
+  <section id="auth-panel" class="panel">
+    <h2>Customer sign-in</h2>
+    <form id="auth-form">
+      <label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required minlength="8">
+      <button id="auth-submit" type="submit">Sign in</button>
+    </form>
+    <button id="signup" type="button">Create customer account</button>
+    <p id="auth-message" class="muted" role="status"></p>
+  </section>
+  <section id="chat-panel" class="panel hidden">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center"><h2>Support chat</h2><button id="logout" type="button" style="width:auto">Sign out</button></div>
+    <div id="messages" aria-live="polite"><p class="muted">Ask about your order or store support.</p></div>
+    <form id="chat-form"><label for="message">Message</label><textarea id="message" maxlength="800" required placeholder="How can we help?"></textarea><button type="submit">Send message</button></form>
+    <p id="chat-message" class="muted" role="status"></p>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="support.js" type="module"></script>
+</body></html>
