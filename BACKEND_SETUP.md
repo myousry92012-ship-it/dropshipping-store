@@ -42,7 +42,7 @@ A matching Vercel project was not visible to the connected Vercel account at the
 - Deploy \`playform-safe-backend\` as a Preview deployment first.
 - Do not promote this branch to Production.
 
-Add the following environment variables to the **Preview** environment only to start:
+Preview environment variables already present on the `playform-safe-backend` branch: `SUPABASE_URL` and `SUPABASE_ANON_KEY`. A parent/owner must add the following server-only key directly in Vercel before database-backed server APIs can work:
 
 - \`SUPABASE_URL\`
 - \`SUPABASE_ANON_KEY\`
@@ -83,7 +83,7 @@ On the Vercel Preview URL:
 
 ## 5. What is not finished yet
 
-This is a secure foundation, not a complete production store. The following still need parent-owned configuration and separate implementation/testing: product import and variant sync, real checkout, Stripe test-mode checkout and verified webhook handling, CJ order creation and payment workflow, tracking sync, customer email notifications, refunds, tax/shipping rules, and an audited release process. No customer orders or money movement are enabled by this branch.
+This is a pre-Stripe implementation, not a production store. The customer storefront/cart, draft catalogue tools, secure parent dashboard, support tickets/history, account/order-history page, safe controls and read-only CJ catalogue inspection are implemented in code. Remaining parent-owned work includes the Supabase migration and owner account setup, Preview service-role key, optional CJ/OpenAI keys, final product sample/variant/pricing/shipping checks, legal/privacy/returns review, and live Stripe checkout plus verified webhook handling. No customer order creation, card payment or supplier order/payment is implemented in this phase.
 
 
 ## 6. Storefront preview cart added
