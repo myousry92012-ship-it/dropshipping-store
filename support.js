@@ -1,15 +1,42 @@
 const $ = (id) => document.getElementById(id);
 let supabase = null;
+
 function setText(id, text) { $(id).textContent = text || ""; }
 function showChat(yes) {
   $("auth-panel").classList.toggle("hidden", yes);
   $("chat-panel").classList.toggle("hidden", !yes);
 }
-function addBubble(text, who) {
+function addBubble(text, who, timestamp) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "message-wrap";
   const div = document.createElement("div");
   div.className = "msg " + (who === "assistant" ? "reply" : "");
   div.textContent = text;
-  $("messages").appendChild(div);
+  wrapper.appendChild(div);
+  if (timestamp) {
+    const time = document.createElement("small");
+    const parsed = new Date(timestamp);
+    time.textContent = Number.isNaN(parsed.getTime()) ? "" : parsed.toLocaleString();
+    wrapper.appendChild(time);
+  }
+  $("messages").appendChild(wrapper);
+}
+async function getToken() {
+  const { data } = await supabase.auth.getSession();
+  if (!data.session?.access_token) throw new Error("Please sign in again.");
+  return data.session.access_token;
+}
+async function loadHistory() {
+  $("messages").replaceChildren();
+  const token = await getToken();
+  const response = await fetch("/api/chat", { headers: { Authorization: "Bearer " + token } });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(payload.error || "Could not load your support history.");
+  if (!payload.messages?.length) {
+    addBubble("Welcome to PLAYFORM support. Send a message and the support team will review it.", "assistant");
+    return;
+  }
+  for (const item of payload.messages) addBubble(item.body, item.sender_role, item.created_at);
 }
 $("auth-form").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -21,6 +48,7 @@ $("auth-form").addEventListener("submit", async (event) => {
     if (error) throw error;
     showChat(true);
     setText("auth-message", "");
+    await loadHistory();
   } catch (error) { setText("auth-message", error.message || "Sign in failed."); }
 });
 $("signup").addEventListener("click", async () => {
@@ -36,30 +64,35 @@ $("signup").addEventListener("click", async () => {
   } catch (error) { setText("auth-message", error.message || "Account creation failed."); }
 });
 $("logout").addEventListener("click", async () => {
-  await supabase.auth.signOut(); showChat(false);
+  await supabase.auth.signOut();
+  showChat(false);
 });
 $("chat-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const message = $("message").value.trim();
   if (!message) return;
-  addBubble(message, "customer");
+  $("send-message").disabled = true;
   $("message").value = "";
-  setText("chat-message", "Sending…");
+  setText("chat-message", "Sending to the support queue…");
   try {
-    const { data } = await supabase.auth.getSession();
-    const token = data.session?.access_token;
-    if (!token) throw new Error("Please sign in again.");
+    const token = await getToken();
     const response = await fetch("/api/chat", {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
       body: JSON.stringify({ message })
     });
-    const payload = await response.json();
+    const payload = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(payload.error || "Support assistant unavailable.");
-    addBubble(payload.reply, "assistant");
-    if (payload.ticketOpened) addBubble("A support request has been sent for human review. No refund or order change has been made.", "assistant");
-    setText("chat-message", "");
-  } catch (error) { setText("chat-message", error.message || "Could not send message."); }
+    await loadHistory();
+    setText("chat-message", payload.aiEnabled
+      ? "Your support request was saved. The assistant is using verified order context only."
+      : "Your support request was saved for a human to review.");
+  } catch (error) {
+    setText("chat-message", error.message || "Could not send message.");
+    $("message").value = message;
+  } finally {
+    $("send-message").disabled = false;
+  }
 });
 (async function init() {
   try {
@@ -71,6 +104,9 @@ $("chat-form").addEventListener("submit", async (event) => {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
     });
     const { data } = await supabase.auth.getSession();
-    if (data.session) showChat(true);
+    if (data.session) {
+      showChat(true);
+      await loadHistory();
+    }
   } catch (error) { setText("auth-message", error.message || "Support setup is incomplete."); }
 })();
