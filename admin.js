@@ -55,6 +55,21 @@ async function loadOverview() {
     $("orders-count").textContent = String(data.orders?.length || 0);
     $("alerts-count").textContent = String(data.alerts?.length || 0);
     $("logs-count").textContent = String(data.automationLogs?.length || 0);
+    const ticketsBody = $("tickets-body");
+    ticketsBody.replaceChildren();
+    for (const ticket of data.supportTickets || []) {
+      const tr = document.createElement("tr");
+      for (const value of [ticket.id, ticket.category, ticket.status, (ticket.subject || "") + " — " + (ticket.message || ""), safeDate(ticket.created_at)]) {
+        const td = document.createElement("td");
+        td.textContent = String(value ?? "—");
+        tr.appendChild(td);
+      }
+      ticketsBody.appendChild(tr);
+    }
+    if (!ticketsBody.children.length) {
+      const tr = document.createElement("tr"), td = document.createElement("td");
+      td.colSpan = 5; td.textContent = "No open support tickets."; tr.appendChild(td); ticketsBody.appendChild(tr);
+    }
 
     const body = $("orders-body");
     body.replaceChildren();
