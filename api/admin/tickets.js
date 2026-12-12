@@ -11,6 +11,7 @@ export default async function handler(req, res) {
     const id = String(body.id || "").trim();
     const status = String(body.status || "").trim();
     if (!id || !STATUSES.includes(status)) return sendJson(res, 400, { error: "A ticket ID and valid status are required." });
+
     const { data: ticket, error: ticketError } = await service.from("support_tickets")
       .update({ status, updated_at: new Date().toISOString() })
       .eq("id", id).select("id,customer_id,category,status,subject").single();
@@ -19,7 +20,10 @@ export default async function handler(req, res) {
     const reply = String(body.reply || "").trim().slice(0, 3000);
     if (reply) {
       const { error: messageError } = await service.from("chat_messages").insert({
-        customer_id: ticket.customer_id, sender_role: "assistant", body: reply
+        customer_id: ticket.customer_id,
+        sender_role: "assistant",
+        body: reply,
+        ticket_id: id
       });
       if (messageError) throw messageError;
     }
