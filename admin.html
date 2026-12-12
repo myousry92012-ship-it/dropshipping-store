@@ -65,6 +65,7 @@
       <h2>Product catalogue</h2>
       <p class="muted">New products are saved as drafts. Only a parent/owner can approve publishing after checking the exact variant, sample quality, stock, delivered cost and returns.</p>
       <form id="product-form">
+        <input id="product-id" type="hidden">
         <div class="grid">
           <div><label for="product-title">Product name</label><input id="product-title" maxlength="180" required></div>
           <div><label for="product-category">Category</label><input id="product-category" maxlength="80" value="Gaming / desk"></div>
@@ -79,7 +80,8 @@
         </div>
         <label><input id="product-stock-verified" type="checkbox" style="width:auto"> Exact variant stock has been verified</label>
         <label for="product-description">Customer-facing description</label><textarea id="product-description" maxlength="5000" rows="3"></textarea>
-        <button class="primary" type="submit">Save product as draft</button>
+        <button id="save-product-button" class="primary" type="submit">Save product as draft</button>
+        <button id="cancel-product-edit" type="button" class="hidden">Cancel edit</button>
       </form>
       <div id="product-message" class="message" role="status"></div>
       <div id="products-list" class="grid"></div>
