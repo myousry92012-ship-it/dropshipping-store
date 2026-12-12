@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PLAYFORM Admin</title>
+  <meta name="robots" content="noindex,nofollow">
+  <style>
+    :root{color-scheme:dark;--bg:#0b0d10;--panel:#15191f;--line:#29313b;--muted:#9ca8b7;--text:#f3f5f7;--accent:#e8b84a;--danger:#ff6262;--ok:#7dd6a3}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui, sans-serif}
+    main{max-width:1100px;margin:0 auto;padding:32px 18px 64px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px}
+    h1,h2{margin:0;font-family:system-ui,sans-serif}h1{font-size:30px;letter-spacing:-1px}h2{font-size:18px;margin-bottom:12px}
+    p{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0}
+    input,button{font:inherit;border-radius:10px;padding:12px 14px;border:1px solid var(--line)}input{width:100%;background:#0e1116;color:var(--text);margin:5px 0 12px}
+    button{cursor:pointer;background:#252c35;color:var(--text);font-weight:650}button:disabled{opacity:.45;cursor:not-allowed}
+    .primary{background:var(--accent);color:#17130a;border:0}.danger{background:#4b1d24;color:#fff;border-color:#7b323b}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.metric{font-size:24px;font-weight:750}.muted{color:var(--muted)}.status{font-weight:750}.stopped{color:var(--danger)}.running{color:var(--ok)}
+    .hidden{display:none!important}.message{min-height:24px;color:var(--accent);white-space:pre-wrap}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:580px}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}th{color:var(--muted)}
+    .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:2px;color:var(--accent)}
+  </style>
+</head>
+<body>
+<main>
+  <header><div><div class="brand">PLAYFORM / CONTROL ROOM</div><h1>Store operations</h1></div><button id="signout" class="hidden">Sign out</button></header>
+  <section id="login-panel" class="panel">
+    <h2>Parent / owner sign-in</h2>
+    <p>This dashboard is restricted to an account that your parent/owner has explicitly approved as an administrator.</p>
+    <form id="login-form">
+      <label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+    <div id="login-message" class="message" role="status"></div>
+  </section>
+  <section id="dashboard" class="hidden">
+    <div class="panel">
+      <div class="topline"><h2>Safety status</h2><button id="refresh">Refresh</button></div>
+      <div id="system-status" class="status stopped">Loading controls…</div>
+      <p id="control-details" class="muted"></p>
+      <button id="emergency-stop" class="danger">ACTIVATE EMERGENCY STOP</button>
+      <p class="muted">Emergency stop blocks new orders, payments and supplier auto-pay, and switches the chatbot to read-only mode. It does not cancel or alter existing orders.</p>
+      <div id="action-message" class="message" role="status"></div>
+    </div>
+    <div class="grid">
+      <div class="panel"><div class="muted">Recent orders loaded</div><div id="orders-count" class="metric">—</div></div>
+      <div class="panel"><div class="muted">Unacknowledged alerts</div><div id="alerts-count" class="metric">—</div></div>
+      <div class="panel"><div class="muted">Automation log entries</div><div id="logs-count" class="metric">—</div></div>
+    </div>
+    <div class="panel"><h2>Recent orders</h2><div class="scroll"><table><thead><tr><th>Order</th><th>Status</th><th>Total</th><th>Created</th></tr></thead><tbody id="orders-body"><tr><td colspan="4">No order data loaded.</td></tr></tbody></table></div></div>
+    <div class="panel"><h2>Open alerts</h2><div id="alerts-body" class="muted">No alerts loaded.</div></div>
+    <div class="panel"><h2>Automation log</h2><div id="logs-body" class="muted">No log entries loaded.</div></div>
+  </section>
+  <p class="muted">Pre-launch control panel. Payments and supplier auto-pay remain disabled until parent/owner review and a separate tested implementation.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="admin.js" type="module"></script>
+</body>
+</html>
