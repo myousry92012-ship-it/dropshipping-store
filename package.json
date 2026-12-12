@@ -3,10 +3,12 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "test": "node --test",
-    "check": "node --check api/health.js && node --check api/public-config.js && node --check api/system-status.js && node --check api/chat.js && node --check api/admin/overview.js && node --check api/admin/emergency-stop.js && node --check api/_lib/order-guards.js && node --check admin.js && node --check support.js"
+    "check": "node --check api/health.js && node --check api/public-config.js && node --check api/system-status.js && node --check api/chat.js && node --check api/admin/overview.js && node --check api/admin/emergency-stop.js && node --check api/_lib/order-guards.js && node --check admin.js && node --check support.js && node --check store.js && node --check cart-page.js && node --check product-page.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1"
