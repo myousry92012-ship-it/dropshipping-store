@@ -52,3 +52,13 @@ test("manual review policy prevents automatic approval", () => {
 test("fresh, verified, within-limit order can pass only after all gates are enabled", () => {
   assert.equal(checkOrderSafeguards(valid).decision, "APPROVED");
 });
+
+
+test("malformed timestamps require review", () => {
+  assert.equal(checkOrderSafeguards({ ...valid, stockCheckedAt: "not-a-date" }).decision, "NEEDS_REVIEW");
+});
+
+test("future shipping timestamps require review", () => {
+  const future = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+  assert.equal(checkOrderSafeguards({ ...valid, shippingCheckedAt: future }).decision, "NEEDS_REVIEW");
+});
