@@ -105,3 +105,8 @@
 .account-help p{font-size:12px;color:#73766c}
 .cart-line-total{margin-top:8px;font-size:11px;color:var(--ink)}
 @media(max-width:600px){.account-page{padding:40px 5% 60px}.account-panel{padding:20px}.account-nav{font-size:10px;padding:8px 5px}.account-heading{display:block}.account-heading>div:last-child{margin-top:12px}}
+
+.policy-title{font:600 clamp(42px,6vw,68px)/.98 var(--display);letter-spacing:-.08em;margin:0 0 22px}
+.policy-draft{background:#f2e9d4;border-left:3px solid #b18a3a;padding:16px 18px;color:#5f522f;font-size:12px;line-height:1.8;margin:24px 0 38px}
+.page-content h2{margin-top:32px}
+.page-content p{max-width:800px}
