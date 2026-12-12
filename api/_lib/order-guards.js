@@ -14,11 +14,19 @@ export function checkOrderSafeguards({ controls, supplierTotalCad, retailTotalCa
     reasons.push("Supplier total exceeds the configured per-order limit.");
   }
 
-  if (!stockVerified || !stockCheckedAt) reasons.push("Stock is not verified.");
-  if (!shippingCheckedAt) reasons.push("Shipping cost has not been checked.");
   const maxAge = 24 * 60 * 60 * 1000;
-  if (stockCheckedAt && now - Date.parse(stockCheckedAt) > maxAge) reasons.push("Stock check is older than 24 hours.");
-  if (shippingCheckedAt && now - Date.parse(shippingCheckedAt) > maxAge) reasons.push("Shipping quote is older than 24 hours.");
+  const age = (value) => {
+    if (typeof value !== "string" || !value.trim()) return Infinity;
+    const parsed = Date.parse(value);
+    if (!Number.isFinite(parsed) || parsed > now) return Infinity;
+    return now - parsed;
+  };
+  if (stockVerified !== true || age(stockCheckedAt) > maxAge) {
+    reasons.push("Stock is not verified or the stock check is missing, invalid or older than 24 hours.");
+  }
+  if (age(shippingCheckedAt) > maxAge) {
+    reasons.push("Shipping quote is missing, invalid or older than 24 hours.");
+  }
 
   const minimumMargin = Number(controls.minimum_margin_percent ?? 35);
   const margin = Number.isFinite(retailTotalCad) && retailTotalCad > 0 && Number.isFinite(supplierTotalCad)
