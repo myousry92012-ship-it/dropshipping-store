@@ -17,20 +17,20 @@ Do not change these defaults just to make a test pass.
 
 ## Emergency stop
 
-The parent/owner administrator can use the red button in \`/admin.html\`. It requires a confirmation and calls the server-side admin endpoint. The endpoint sets all of the following in one control update:
+The parent/owner administrator can use the red button in `/admin.html`. It requires confirmation and calls the server-side admin endpoint. The endpoint sets all of the following in one control update:
 
-1. \`emergency_stop = true\`
-2. \`new_orders_enabled = false\`
-3. \`payments_enabled = false\`
-4. \`auto_supplier_payment_enabled = false\`
-5. \`chatbot_mode = 'read_only'\`
-6. \`require_manual_review = true\`
+1. `emergency_stop = true`
+2. `new_orders_enabled = false`
+3. `payments_enabled = false`
+4. `auto_supplier_payment_enabled = false`
+5. `chatbot_mode = 'read_only'`
+6. `require_manual_review = true`
 
 It also attempts to write a critical alert and an audit record.
 
 ### Important limitation
 
-There is currently no live checkout, payment worker, scheduled fulfilment job, or CJ order worker in this branch. The emergency-stop endpoint changes the central safety flags; it cannot cancel an existing supplier order, reverse a payment, or stop a separate service that does not check those flags. Every future money-moving or supplier-side worker must read the current \`store_controls\` row immediately before each side effect and fail closed if the row cannot be read or if the stop is on.
+There is currently no live checkout, payment worker, scheduled fulfilment job, or CJ order worker in this branch. The emergency-stop endpoint changes the central safety flags; it cannot cancel an existing supplier order, reverse a payment, or stop a separate service that does not check those flags. Every future money-moving or supplier-side worker must read the current `store_controls` row immediately before each side effect and fail closed if the row cannot be read or if the stop is on.
 
 The stop does not cancel or edit existing customer orders. Existing orders must be reviewed one by one by the parent/owner and handled using the payment processor/supplier's supported process.
 
@@ -60,7 +60,7 @@ There is deliberately no one-click "resume" endpoint in this prototype. A parent
 
 ## Order gate policy
 
-The shared guard in \`api/_lib/order-guards.js\` is designed to require:
+The shared guard in `api/_lib/order-guards.js` is designed to require:
 
 - Controls exist and are readable.
 - Emergency stop is off.
@@ -72,18 +72,20 @@ The shared guard in \`api/_lib/order-guards.js\` is designed to require:
 - Calculated gross margin meets the parent's minimum.
 - Manual review is completed whenever the policy requires it.
 
-Current status: the guard has unit tests but is not yet connected to a checkout/order-processing endpoint. Therefore there is no automated order approval in this branch.
+Current status: the guard has unit tests but is not connected to a checkout/order-processing endpoint. Therefore there is no automated order approval in this branch.
 
 ## Chatbot boundaries
 
 - Authenticated customer only; the server verifies the Supabase access token.
 - Customer context is restricted to that user's own five latest orders.
 - No cross-customer search, unrestricted database tools, payment credentials, supplier costs or admin controls.
-- The bot can explain verified order records and open support tickets.
+- The support chat saves customer messages and creates a human-review ticket.
+- If `OPENAI_API_KEY` is configured, the server can generate a restricted AI reply using only the customer's own recent order context.
+- If the AI key is missing or the AI service fails, the route saves the support request and returns a clear human-review fallback; it does not pretend that AI handled the request.
 - Refund, return, damaged-item, wrong-item and shipping complaints are routed for human review.
 - It cannot issue a refund, cancel/edit an order, change a delivery address, create a CJ order, pay a supplier or claim an action completed when it has not.
-- If AI configuration is missing or the API fails, the endpoint returns an error; it must not invent a response.
+- Never ask customers for card numbers or passwords.
 
 ## Release requirements
 
-A production release is blocked until the parent/owner has reviewed and tested authentication, RLS, logs, monitoring, privacy policy, customer terms, refunds/returns, tax treatment, product compliance, supplier delivery and chargeback handling. Test with dummy accounts and sandbox payment methods only. Live funds and supplier orders require separate explicit parent approval.
+A production release is blocked until the parent/owner has reviewed and tested authentication, row-level security, logs, monitoring, privacy policy, customer terms, refunds/returns, tax treatment, product compliance, supplier delivery and chargeback handling. Use dummy accounts and sandbox services only. Live funds and supplier orders require separate explicit parent approval.
