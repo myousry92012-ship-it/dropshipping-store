@@ -19,3 +19,10 @@ Open `index.html` in a browser, or use the VS Code Live Server extension.
 
 ## Brand note
 PLAYFORM is a temporary working name and can be changed after checking name and domain availability.
+
+
+## Pre-Stripe implementation
+
+The `playform-safe-backend` branch contains the customer shop/product/cart preview, customer accounts and own-order history, parent admin catalogue tools, support tickets/history, emergency-stop controls, Supabase schema and read-only CJ catalogue search. All product ideas remain research-only until a parent approves the exact variant and verifies stock, shipping, price and sample quality.
+
+The checkout deliberately stops before Stripe. No customer orders, card payments, CJ supplier orders or supplier payments can be created by this version. See `BACKEND_SETUP.md` for the Preview setup and production handoff.
