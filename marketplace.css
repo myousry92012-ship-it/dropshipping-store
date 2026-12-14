@@ -203,7 +203,8 @@ footer:not(.market-footer) .brand-mark{background:#fff;color:#17191d}
   .market-header{grid-template-columns:155px minmax(220px,1fr) auto;gap:12px}
   .market-header .brand{font-size:20px}
   .home-department-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .market-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}\n  .research-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .market-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .research-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:800px){
   .market-header{grid-template-columns:auto 1fr auto;gap:10px;padding:9px 3%;min-height:62px}
@@ -217,7 +218,8 @@ footer:not(.market-footer) .brand-mark{background:#fff;color:#17191d}
   .home-intro-note{display:none}
   .home-department-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .research-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .market-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}\n  .research-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .market-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .research-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .shop-layout{grid-template-columns:1fr}
   .shop-sidebar{position:static;max-height:0;overflow:hidden;padding:0;border:0}
   .shop-sidebar.is-open{max-height:70vh;overflow:auto;padding:14px;border:1px solid var(--market-line)}
