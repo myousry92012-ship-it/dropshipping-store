@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PLAYFORM AI Control Centre</title>
+  <meta name="robots" content="noindex,nofollow">
+  <style>
+    :root{color-scheme:dark;--bg:#0b0d10;--panel:#15191f;--line:#29313b;--muted:#9ca8b7;--text:#f3f5f7;--accent:#e8b84a;--ok:#7dd6a3;--warn:#f2c66d}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 system-ui,sans-serif}
+    main{max-width:1150px;margin:auto;padding:30px 18px 70px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px;flex-wrap:wrap}
+    h1,h2,h3{margin:0}h1{font-size:29px;letter-spacing:-1px}h2{font-size:18px;margin-bottom:12px}h3{font-size:15px}
+    a{color:var(--accent);text-decoration:none}.brand{font-weight:800;letter-spacing:2px;color:var(--accent);font-size:12px}
+    p{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:19px;margin:15px 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.metric{font-size:23px;font-weight:800}
+    label{display:block;font-weight:650;margin:8px 0 4px}input,select,textarea,button{font:inherit;border-radius:9px;padding:11px 13px;border:1px solid var(--line)}
+    input,select,textarea{width:100%;background:#0e1116;color:var(--text);margin:4px 0 10px}textarea{min-height:100px;resize:vertical}
+    button{background:#252c35;color:var(--text);font-weight:700;cursor:pointer}.primary{background:var(--accent);color:#17130a;border:0}
+    .hidden{display:none!important}.muted{color:var(--muted)}.message{min-height:24px;color:var(--accent);white-space:pre-wrap}
+    .status{font-weight:800}.ok{color:var(--ok)}.warn{color:var(--warn)}.scroll{overflow:auto}
+    table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:top}th{color:var(--muted)}
+    .pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:3px 8px;font-size:11px;color:var(--muted)}
+    .notice{border-left:3px solid var(--warn);padding:10px 13px;background:#211d13;color:#e8d6a9;font-size:12px}
+    @media(max-width:600px){main{padding:20px 12px 50px}h1{font-size:24px}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div><div class="brand">PLAYFORM / AI OPERATIONS</div><h1>AI Control Centre</h1></div>
+    <nav><a href="/admin.html">← Store control room</a> <button id="signout" class="hidden" type="button">Sign out</button></nav>
+  </header>
+
+  <section id="login-panel" class="panel">
+    <h2>Parent / owner sign-in</h2>
+    <p>This page is restricted to the approved owner administrator.</p>
+    <form id="login-form">
+      <label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+    <div id="login-message" class="message" role="status"></div>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="notice">Preview foundation only: tasks can be queued for review, but the Manager Agent and specialist execution workers are not active yet. Creating a task does not call an AI model or perform an external action.</div>
+    <div class="grid">
+      <article class="panel"><div class="muted">AI model runs</div><div id="ai-status" class="metric">—</div><p id="ai-status-note" class="muted">Loading controls…</p></article>
+      <article class="panel"><div class="muted">Manual task queue</div><div id="manual-status" class="metric">—</div><p class="muted">Owner-created research and draft tasks.</p></article>
+      <article class="panel"><div class="muted">Pending approvals</div><div id="approval-count" class="metric">—</div><p class="muted">Actions waiting for an owner decision.</p></article>
+    </div>
+
+    <section class="panel">
+      <h2>Create a task</h2>
+      <p class="muted">Do not include customer personal information, passwords, API keys or payment details. All tasks require review.</p>
+      <form id="task-form">
+        <div class="grid">
+          <div><label for="task-type">Specialist</label>
+            <select id="task-type" required>
+              <option value="product_research">Product Research Agent</option>
+              <option value="social_media">Social Media Agent</option>
+              <option value="website_update">Website Updater Agent</option>
+              <option value="customer_support">Customer Support Agent</option>
+              <option value="competitor_research">Competitor Intelligence Agent</option>
+              <option value="trend_research">Trend Intelligence Agent</option>
+              <option value="order_monitor">Order & Fulfilment Monitor</option>
+              <option value="inventory_pricing">Inventory & Pricing Agent</option>
+              <option value="seo_audit">SEO Agent</option>
+              <option value="business_analysis">Business Analyst</option>
+              <option value="security_review">Security & Quality Agent</option>
+              <option value="manager_report">Manager Agent</option>
+            </select>
+          </div>
+          <div><label for="task-priority">Priority</label>
+            <select id="task-priority"><option value="normal">Normal</option><option value="low">Low</option><option value="high">High</option></select>
+          </div>
+        </div>
+        <label for="task-prompt">Instructions</label>
+        <textarea id="task-prompt" minlength="8" maxlength="1200" placeholder="Describe the research or draft you want..." required></textarea>
+        <label for="task-context">Extra context (optional)</label>
+        <textarea id="task-context" maxlength="1200" placeholder="Only non-sensitive business context..."></textarea>
+        <button class="primary" type="submit">Add to task queue</button>
+      </form>
+      <div id="task-message" class="message" role="status"></div>
+    </section>
+
+    <section class="panel"><h2>Task queue</h2><div class="scroll"><table><thead><tr><th>Task</th><th>Agent</th><th>Priority</th><th>Status</th><th>Created</th><th>Summary</th></tr></thead><tbody id="tasks-body"><tr><td colspan="6">No tasks loaded.</td></tr></tbody></table></div></section>
+    <section class="panel"><h2>Recent agent runs</h2><div class="scroll"><table><thead><tr><th>Agent</th><th>Status</th><th>Model</th><th>Started</th><th>Result</th></tr></thead><tbody id="runs-body"><tr><td colspan="5">No agent runs yet.</td></tr></tbody></table></div></section>
+    <section class="panel"><h2>Pending approvals</h2><div class="scroll"><table><thead><tr><th>Action</th><th>Risk</th><th>Reason</th><th>Requested</th></tr></thead><tbody id="approvals-body"><tr><td colspan="4">No pending approvals.</td></tr></tbody></table></div><p class="muted">Approval execution is not implemented yet. This panel is currently a read-only queue.</p></section>
+    <div id="refresh-message" class="message" role="status"></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/ai-control.js" type="module"></script>
+</body>
+</html>
