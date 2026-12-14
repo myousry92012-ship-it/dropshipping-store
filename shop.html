@@ -1,78 +1,10 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore the first PLAYFORM gaming and desk accessory collection.">
-  <title>Shop — PLAYFORM</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="store.css">
-</head>
-<body>
-  <div class="announcement">PLAYFORM PRE-LAUNCH PREVIEW · CHECKOUT IS CURRENTLY OFF</div>
-  <header class="site-header">
-    <a class="brand" href="index.html"><span class="brand-mark">P</span> PLAYFORM<span class="brand-dot">.</span></a>
-    <nav class="page-nav" aria-label="Main navigation">
-      <a href="index.html">Home</a><a class="active" href="shop.html">Shop</a><a href="about.html">About</a><a href="faq.html">FAQ</a>
-    </nav>
-    <a class="account-nav" href="account.html">My account</a>
-    <a class="cart-nav" href="cart.html">Cart <span data-cart-count>0</span></a>
-    <a class="header-cta" href="contact.html">Contact <span>↗</span></a>
-  </header>
-  <main>
-    <section class="shop-intro">
-      <div><p class="eyebrow">PLAYFORM / SHOP</p><h1>Find something<br><em>for your space.</em></h1>
-        <p class="shop-lead">Explore the first ideas for cleaner, smarter gaming and desk setups. Add ideas to your preview cart while we verify the real products.</p></div>
-      <div class="shop-count"><strong>06</strong><span>PRODUCT IDEAS</span></div>
-    </section>
-    <section class="shop-main">
-      <div class="shop-toolbar"><div><span class="shop-toolbar-title" id="shop-heading">All products</span><span class="shop-toolbar-sub" id="shop-count">6 ideas</span></div><span class="shop-sort-label">FIRST COLLECTION / 001</span></div>
-      <div class="shop-category-links" aria-label="Filter products by category">
-        <button class="category-filter active" type="button" data-filter="all" aria-pressed="true">All</button>
-        <button class="category-filter" type="button" data-filter="kitchen" aria-pressed="false">Home</button>
-        <button class="category-filter" type="button" data-filter="phone" aria-pressed="false">Phone</button>
-        <button class="category-filter" type="button" data-filter="room" aria-pressed="false">Room</button>
-        <button class="category-filter" type="button" data-filter="gaming" aria-pressed="false">Gaming / Desk</button>
-      </div>
-      <div class="shop-grid clean-shop-grid" id="product-grid">
-        <article class="clean-product-card" data-category="gaming">
-          <a class="clean-product-image controller-visual" href="product.html?id=controller-cover" aria-label="View controller covers"><span class="clean-product-number">01</span><div class="controller"><div class="controller-top"><span class="stick left"></span><span class="dpad">✣</span><span class="stick right"></span><span class="buttons">＋<br>●</span></div><div class="controller-grip"></div></div><span class="clean-image-caption">GAMING ACCESSORIES</span></a>
-          <div class="clean-product-meta"><span>GAMING ACCESSORIES</span><span class="status">IN RESEARCH</span></div><h2>Controller covers</h2><p>Protective covers designed to add grip and personal style to a compatible controller.</p><p class="price-pending">Retail price being researched</p>
-          <div class="card-actions"><a class="clean-details-link" href="product.html?id=controller-cover">View details ↗</a><button class="store-button" data-add-to-cart="controller-cover">Add to cart</button></div><button class="buy-now-link" data-buy-now="controller-cover">Buy now</button>
-        </article>
-        <article class="clean-product-card" data-category="gaming">
-          <a class="clean-product-image desk-visual" href="product.html?id=desk-mat" aria-label="View desk mats"><span class="clean-product-number">02</span><div class="deskmat"><div class="mat-lines"></div><span>YOUR<br>SPACE.</span></div><span class="clean-image-caption">GAMING / DESK</span></a>
-          <div class="clean-product-meta"><span>GAMING / DESK</span><span class="status">IN RESEARCH</span></div><h2>Desk mats</h2><p>A large surface for your keyboard, mouse and other desk essentials.</p><p class="price-pending">Retail price being researched</p>
-          <div class="card-actions"><a class="clean-details-link" href="product.html?id=desk-mat">View details ↗</a><button class="store-button" data-add-to-cart="desk-mat">Add to cart</button></div><button class="buy-now-link" data-buy-now="desk-mat">Buy now</button>
-        </article>
-        <article class="clean-product-card" data-category="gaming">
-          <a class="clean-product-image cable-visual" href="product.html?id=cable-organizer" aria-label="View magnetic cable organizers"><span class="clean-product-number">03</span><div class="cable-loop"></div><div class="cable-tip"></div><span class="clean-image-caption">DESK ORGANIZATION</span></a>
-          <div class="clean-product-meta"><span>GAMING / DESK</span><span class="status idea-status">SAMPLE CANDIDATE</span></div><h2>Magnetic cable organizers</h2><p>Small cable clips intended to keep charging and desk cables neat and easy to reach.</p><p class="price-pending">Retail price being researched</p>
-          <div class="card-actions"><a class="clean-details-link" href="product.html?id=cable-organizer">View details ↗</a><button class="store-button" data-add-to-cart="cable-organizer">Add to cart</button></div><button class="buy-now-link" data-buy-now="cable-organizer">Buy now</button>
-        </article>
-        <article class="clean-product-card" data-category="phone">
-          <div class="clean-product-image concept-visual phone-visual"><span class="clean-product-number">04</span><span class="concept-symbol">▯</span><span class="clean-image-caption">PHONE ACCESSORIES</span></div>
-          <div class="clean-product-meta"><span>PHONE ACCESSORIES</span><span class="status">IN RESEARCH</span></div><h2>Adjustable phone stand</h2><p>A compact stand concept for keeping a phone upright on a desk or table.</p><p class="price-pending">Retail price being researched</p>
-          <div class="card-actions"><a class="clean-details-link" href="product.html?id=phone-stand">View details ↗</a><button class="store-button" data-add-to-cart="phone-stand">Add to cart</button></div><button class="buy-now-link" data-buy-now="phone-stand">Buy now</button>
-        </article>
-        <article class="clean-product-card" data-category="room">
-          <div class="clean-product-image concept-visual room-visual"><span class="clean-product-number">05</span><span class="concept-symbol">✧</span><span class="clean-image-caption">ROOM ACCESSORIES</span></div>
-          <div class="clean-product-meta"><span>ROOM ACCESSORIES</span><span class="status">SAFETY REVIEW</span></div><h2>Acrylic LED night light</h2><p>A small room-lighting concept for a desk or bedroom.</p><p class="price-pending">Retail price being researched</p>
-          <div class="card-actions"><a class="clean-details-link" href="product.html?id=led-night-light">View details ↗</a><button class="store-button" data-add-to-cart="led-night-light">Add to cart</button></div><button class="buy-now-link" data-buy-now="led-night-light">Buy now</button>
-        </article>
-        <article class="clean-product-card" data-category="kitchen">
-          <div class="clean-product-image concept-visual kitchen-visual"><span class="clean-product-number">06</span><span class="concept-symbol">⌂</span><span class="clean-image-caption">HOME ORGANIZATION</span></div>
-          <div class="clean-product-meta"><span>HOME ORGANIZATION</span><span class="status">IN RESEARCH</span></div><h2>Kitchen storage organizer</h2><p>A storage concept intended to help organize everyday kitchen items.</p><p class="price-pending">Retail price being researched</p>
-          <div class="card-actions"><a class="clean-details-link" href="product.html?id=kitchen-organizer">View details ↗</a><button class="store-button" data-add-to-cart="kitchen-organizer">Add to cart</button></div><button class="buy-now-link" data-buy-now="kitchen-organizer">Buy now</button>
-        </article>
-      </div>
-      <div class="shop-notice"><span class="shop-notice-icon">i</span><p><strong>Preview cart only.</strong> These ideas have not been approved for sale. Prices, stock, exact variants and delivery are not confirmed. The cart saves items in this browser only; it does not collect customer details, create orders or accept payments.</p></div>
-    </section>
-  </main>
-  <footer><a class="brand" href="index.html"><span class="brand-mark">P</span> PLAYFORM<span class="brand-dot">.</span></a><p>Useful finds for everyday spaces.</p><span>© <span id="year"></span> PLAYFORM · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="returns.html">Returns</a> · <a href="contact.html">Contact</a></span></footer>
-  <script src="script.js"></script><script type="module" src="store.js"></script><script type="module" src="shop-page.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Explore 100 PLAYFORM shopping categories across gaming, computing, mobile, home, fitness, travel and more."><meta name="theme-color" content="#151b16"><title>Shop all categories — PLAYFORM</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="store.css"><link rel="stylesheet" href="marketplace.css"></head>
+<body><div class="announcement">PLAYFORM MARKETPLACE · 100 CATEGORIES TO EXPLORE</div>
+<header class="market-header"><a class="brand" href="index.html"><span class="brand-mark">P</span> PLAYFORM<span class="brand-dot">.</span></a><form class="market-search" action="shop.html" method="get" role="search"><input id="shop-search" name="q" type="search" placeholder="Search the marketplace…" aria-label="Search the marketplace"><button type="submit">Search ↗</button></form><div class="market-actions"><a class="account-nav" href="account.html">Account</a><a class="cart-nav" href="cart.html">Cart <span data-cart-count>0</span></a></div></header>
+<nav class="market-subnav" aria-label="Popular departments"><a href="index.html">Home</a><a href="#category-groups">All departments</a><a href="shop.html?department=gaming">Gaming</a><a href="shop.html?department=computing">Computing</a><a href="shop.html?department=mobile">Mobile</a><a href="shop.html?department=home-living">Home</a><a href="shop.html?department=creator">Creator gear</a></nav>
+<main class="market-main"><section class="market-page-intro"><p class="market-eyebrow">PLAYFORM / SHOP</p><h1>Find exactly what<br>you’re looking for.</h1><p>Browse ten departments and one hundred categories. Search the verified catalogue, or ask the PLAYFORM assistant to help narrow it down.</p></section>
+<div class="shop-layout" id="category-groups"><aside class="shop-sidebar"><h2>Departments & categories</h2><div id="shop-category-groups"></div></aside><section class="shop-results" aria-label="Product results"><div class="shop-toolbar"><div><span class="shop-toolbar-title" id="shop-heading">All products</span><span class="shop-toolbar-sub" id="shop-count">Loading catalogue…</span></div><span class="shop-sort-label">VERIFIED LISTINGS ONLY</span></div><div class="shop-controls"><input id="catalogue-search" type="search" placeholder="Search by product name or feature…" aria-label="Filter products"><select id="catalogue-sort" aria-label="Sort products"><option value="relevance">Recommended</option><option value="name">Name A–Z</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></div><div class="shop-catalogue-grid" id="product-grid"><div class="shop-empty"><h2>Loading products…</h2><p>Checking the approved catalogue.</p></div></div></section></div>
+<section class="market-section"><div class="catalogue-empty"><span class="empty-symbol">✳</span><div><strong>Why are some categories empty?</strong><p>PLAYFORM is building a wide catalogue, but it will not pretend an unverified supplier listing is ready to sell. The Product Research Agent checks supplier details, exact variants, verified inventory, Canadian delivery and pricing before a parent/owner can approve a listing.</p></div></div></section>
+</main><footer class="market-footer"><a class="brand" href="index.html"><span class="brand-mark">P</span> PLAYFORM<span class="brand-dot">.</span></a><p>Better finds. Smarter discovery.</p><span>© <span id="year"></span> PLAYFORM · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="returns.html">Returns</a> · <a href="contact.html">Contact</a></span></footer>
+<script src="script.js"></script><script type="module" src="store.js"></script><script type="module" src="shop-page.js"></script></body></html>

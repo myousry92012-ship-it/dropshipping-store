@@ -1,81 +1,50 @@
-import { PRODUCTS, getPublishedProducts } from "./store.js";
-
-const grid = document.getElementById("product-grid");
-const heading = document.getElementById("shop-heading");
-const count = document.getElementById("shop-count");
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[char]));
+import { getPublishedProducts } from "./store.js";
+import { CATEGORY_GROUPS, CATEGORIES, findCategory } from "./categories.js";
+const grid=document.getElementById("product-grid"),heading=document.getElementById("shop-heading"),count=document.getElementById("shop-count");
+const searchBox=document.getElementById("catalogue-search"),sortBox=document.getElementById("catalogue-sort");
+const params=new URLSearchParams(location.search),initialQuery=params.get("q")||"",initialCategory=params.get("category")||"",initialDepartment=params.get("department")||"";
+const selectedCategory=findCategory(initialCategory);
+function esc(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function money(value){return new Intl.NumberFormat("en-CA",{style:"currency",currency:"CAD"}).format(value);}
+function renderNavigation(){
+ const root=document.getElementById("shop-category-groups");if(!root)return;
+ root.innerHTML=CATEGORY_GROUPS.map(group=>'<details class="shop-department"'+(group.id===initialDepartment||group.id===(selectedCategory||{}).group?" open":"")+'><summary>'+group.icon+" "+esc(group.name)+"</summary>"+group.items.map(([id,name])=>'<a class="shop-category-link'+(id===initialCategory?" active":"")+'" href="shop.html?category='+encodeURIComponent(id)+'">'+esc(name)+"</a>").join("")+"</details>").join("");
 }
-function money(value) {
-  return new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" }).format(value);
+function createCard(product){
+ const card=document.createElement("article");card.className="market-product-card";
+ const art=document.createElement("a");art.className="market-product-art";art.href="product.html?id="+encodeURIComponent(product.id);
+ if(product.image_url&&/^https:\/\//i.test(product.image_url)){const image=document.createElement("img");image.src=product.image_url;image.alt=product.name;image.loading="lazy";art.appendChild(image);}
+ else{const placeholder=document.createElement("span");placeholder.className="product-placeholder";placeholder.textContent=product.name.slice(0,1).toUpperCase();art.appendChild(placeholder);}
+ const body=document.createElement("div");body.className="market-product-body";
+ const label=document.createElement("small");label.textContent=product.type;
+ const title=document.createElement("h3"),titleLink=document.createElement("a");titleLink.href=art.href;titleLink.textContent=product.name;title.appendChild(titleLink);
+ const description=document.createElement("p");description.textContent=product.description;
+ const price=document.createElement("strong");price.className="market-price";price.textContent=money(product.retailPriceCad)+" CAD";
+ const actions=document.createElement("div");actions.className="market-product-actions";
+ const details=document.createElement("a");details.href=art.href;details.textContent="View details";
+ const add=document.createElement("button");add.type="button";add.dataset.addToCart=product.id;add.textContent="Add to cart";
+ actions.append(details,add);body.append(label,title,description,price,actions);card.append(art,body);return card;
 }
-function renderPublished() {
-  const products = getPublishedProducts();
-  if (!products.length) return;
-  grid.replaceChildren();
-  const countNumber = document.querySelector(".shop-count strong");
-  const countLabel = document.querySelector(".shop-count span");
-  if (countNumber) countNumber.textContent = String(products.length).padStart(2, "0");
-  if (countLabel) countLabel.textContent = products.length === 1 ? "APPROVED PRODUCT" : "APPROVED PRODUCTS";
-  for (const product of products) {
-    const card = document.createElement("article");
-    card.className = "clean-product-card";
-    card.dataset.category = product.category;
-    const art = document.createElement("a");
-    art.className = "clean-product-image published-image";
-    art.href = "product.html?id=" + encodeURIComponent(product.id);
-    art.setAttribute("aria-label", "View " + product.name);
-    if (product.image_url && /^https:\/\//i.test(product.image_url)) {
-      const image = document.createElement("img");
-      image.src = product.image_url;
-      image.alt = product.name;
-      image.loading = "lazy";
-      art.appendChild(image);
-    } else {
-      const symbol = document.createElement("span");
-      symbol.className = "concept-symbol"; symbol.textContent = "✳"; art.appendChild(symbol);
-    }
-    const meta = document.createElement("div");
-    meta.className = "clean-product-meta";
-    const category = document.createElement("span"); category.textContent = product.type;
-    const status = document.createElement("span"); status.className = "status"; status.textContent = "APPROVED CATALOGUE";
-    meta.append(category, status);
-    const title = document.createElement("h2"); title.textContent = product.name;
-    const description = document.createElement("p"); description.textContent = product.description;
-    const price = document.createElement("p"); price.className = "published-price"; price.textContent = money(product.retailPriceCad) + " CAD";
-    const actions = document.createElement("div"); actions.className = "card-actions";
-    const details = document.createElement("a"); details.className = "clean-details-link";
-    details.href = "product.html?id=" + encodeURIComponent(product.id); details.textContent = "View details ↗";
-    const add = document.createElement("button"); add.className = "store-button"; add.type = "button";
-    add.textContent = "Add to cart"; add.dataset.addToCart = product.id;
-    actions.append(details, add);
-    const buy = document.createElement("button"); buy.type = "button"; buy.className = "buy-now-link";
-    buy.textContent = "Buy now"; buy.dataset.buyNow = product.id;
-    card.append(art, meta, title, description, price, actions, buy);
-    grid.appendChild(card);
-  }
-  heading.textContent = "Approved products";
-  count.textContent = products.length + (products.length === 1 ? " product" : " products");
+function matchesCategory(product){
+ if(initialCategory){const c=findCategory(initialCategory);return product.category===initialCategory||String(product.type+" "+product.category).toLowerCase().includes((c&&c.name||"").toLowerCase());}
+ if(initialDepartment){const group=CATEGORY_GROUPS.find(item=>item.id===initialDepartment);if(!group)return false;const keys=group.items.map(item=>item[0]);const names=group.items.map(item=>item[1].toLowerCase());return keys.includes(product.category)||names.some(name=>String(product.type+" "+product.category).toLowerCase().includes(name))||String(product.type).toLowerCase().includes(group.name.toLowerCase());}
+ return true;
 }
-document.querySelectorAll(".category-filter").forEach((button) => {
-  button.addEventListener("click", () => {
-    const selected = button.dataset.filter;
-    let visible = 0;
-    grid.querySelectorAll(".clean-product-card[data-category]").forEach((card) => {
-      const show = selected === "all" || card.dataset.category === selected;
-      card.hidden = !show;
-      if (show) visible++;
-    });
-    document.querySelectorAll(".category-filter").forEach((item) => {
-      const active = item === button;
-      item.classList.toggle("active", active);
-      item.setAttribute("aria-pressed", String(active));
-    });
-    heading.textContent = selected === "all" ? "All products" : selected.charAt(0).toUpperCase() + selected.slice(1);
-    count.textContent = visible + (visible === 1 ? " product" : " products");
-  });
-});
-renderPublished();
+function render(){
+ const query=searchBox.value.trim().toLowerCase();let products=getPublishedProducts().filter(matchesCategory);
+ if(query)products=products.filter(p=>[p.name,p.description,p.type,p.category].join(" ").toLowerCase().includes(query));
+ if(sortBox.value==="name")products.sort((a,b)=>a.name.localeCompare(b.name));
+ if(sortBox.value==="price-low")products.sort((a,b)=>a.retailPriceCad-b.retailPriceCad);
+ if(sortBox.value==="price-high")products.sort((a,b)=>b.retailPriceCad-a.retailPriceCad);
+ heading.textContent=selectedCategory?selectedCategory.name:initialDepartment?(CATEGORY_GROUPS.find(g=>g.id===initialDepartment)||{}).name||"Department":"All products";
+ count.textContent=products.length+(products.length===1?" verified product":" verified products");grid.replaceChildren();
+ if(products.length)products.forEach(p=>grid.appendChild(createCard(p)));
+ else{
+  const empty=document.createElement("div");empty.className="shop-empty";
+  const title=document.createElement("h2");title.textContent=getPublishedProducts().length?"No matching products yet":"The first verified products are being selected";
+  const copy=document.createElement("p");copy.textContent=getPublishedProducts().length?"Try another search or browse a different department. You can also ask the PLAYFORM assistant to help narrow down what you need.":"This marketplace has 100 categories ready to browse, but no unverified products are shown as available. The Product Research Agent is designed to find supplier candidates and prepare them for owner review.";
+  const ask=document.createElement("a");ask.href="#";ask.textContent="Ask PLAYFORM Assistant ↗";ask.addEventListener("click",event=>{event.preventDefault();document.getElementById("pf-assistant-toggle")?.click();});
+  empty.append(title,copy,ask);grid.appendChild(empty);
+ }
+}
+renderNavigation();searchBox.value=initialQuery;searchBox.addEventListener("input",render);sortBox.addEventListener("change",render);render();
