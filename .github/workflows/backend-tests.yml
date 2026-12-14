@@ -1,4 +1,5 @@
 name: PLAYFORM backend checks
+# AI workforce feature branches run the same syntax and safety checks.
 
 on:
   push:
