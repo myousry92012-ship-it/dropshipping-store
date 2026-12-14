@@ -1,11 +1,11 @@
 name: PLAYFORM backend checks
-# AI workforce feature branches run the same syntax and safety checks.
+# Marketplace and AI workforce feature branches run the same syntax and safety checks.
 
 on:
   push:
-    branches: [playform-safe-backend, 'ai-workforce-*']
+    branches: [playform-safe-backend, 'ai-workforce-*', 'playform-marketplace-*']
   pull_request:
-    branches: [main]
+    branches: [main, playform-safe-backend, ai-workforce-foundation]
 
 permissions:
   contents: read
