@@ -2,7 +2,7 @@ name: PLAYFORM backend checks
 
 on:
   push:
-    branches: [playform-safe-backend]
+    branches: [playform-safe-backend, 'ai-workforce-*']
   pull_request:
     branches: [main]
 
