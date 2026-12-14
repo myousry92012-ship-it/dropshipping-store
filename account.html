@@ -2,25 +2,37 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Your PLAYFORM account and order history.">
+  <meta name="description" content="Your ARVANT account and order history.">
   <meta name="robots" content="noindex,nofollow">
-  <title>My account — PLAYFORM</title>
+  <title>My account — ARVANT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="store.css">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="store.css"><link rel="stylesheet" href="marketplace.css">
 </head>
 <body>
-  <div class="announcement">PLAYFORM CUSTOMER ACCOUNT</div>
-  <header class="site-header">
-    <a class="brand" href="index.html"><span class="brand-mark">P</span> PLAYFORM<span class="brand-dot">.</span></a>
-    <nav class="page-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="faq.html">FAQ</a></nav>
-    <a class="cart-nav" href="cart.html">Cart <span data-cart-count>0</span></a>
-    <a class="header-cta" href="support.html">Support <span>↗</span></a>
-  </header>
+  <div class="announcement">ARVANT CUSTOMER ACCOUNT</div>
+  <header class="market-header">
+  <a class="brand" href="index.html" aria-label="ARVANT home"><span class="brand-mark">A</span> ARVANT<span class="brand-dot">.</span></a>
+  <form class="market-search" action="shop.html" method="get" role="search">
+    <span class="search-symbol" aria-hidden="true">⌕</span>
+    <input name="q" type="search" placeholder="Search products, categories and more" aria-label="Search ARVANT">
+    <button class="search-submit" type="submit">Search</button>
+    <button class="ai-search-button" type="button" data-open-assistant><span aria-hidden="true">✦</span> Ask AI</button>
+  </form>
+  <div class="market-actions"><a class="account-nav" href="account.html">Account</a><a class="cart-nav" href="cart.html">Cart <span data-cart-count>0</span></a></div>
+</header>
+<nav class="market-subnav" aria-label="Shop departments">
+  <a href="index.html">Home</a><a class="subnav-all" href="shop.html">Shop all</a>
+  <a href="shop.html?department=gaming">Gaming</a><a href="shop.html?department=computing">Computing</a>
+  <a href="shop.html?department=mobile">Mobile</a><a href="shop.html?department=audio-video">Audio &amp; video</a>
+  <a href="shop.html?department=smart-home">Smart home</a><a href="shop.html?department=home-living">Home</a>
+  <a href="shop.html?department=kitchen">Kitchen</a><a href="shop.html?department=fitness-outdoor">Fitness</a>
+  <a href="shop.html?department=travel">Travel</a><a href="shop.html?department=creator">Workspace</a>
+</nav>
   <main class="account-page">
     <div class="breadcrumb"><a href="index.html">HOME</a> / MY ACCOUNT</div>
     <section id="account-login" class="account-panel">
-      <p class="eyebrow">PLAYFORM / CUSTOMER</p><h1>My account.</h1>
+      <p class="eyebrow">ARVANT / CUSTOMER</p><h1>My account.</h1>
       <p>Sign in to view your own orders and delivery updates. New customers can create an account here.</p>
       <form id="account-login-form">
         <label for="account-email">Email</label><input id="account-email" type="email" autocomplete="username" required>
@@ -35,7 +47,7 @@
       <div class="account-help"><p>Need help with an order?</p><a class="text-link" href="support.html">Open customer support ↗</a></div>
     </section>
   </main>
-  <footer><a class="brand" href="index.html"><span class="brand-mark">P</span> PLAYFORM<span class="brand-dot">.</span></a><p>Useful finds for everyday spaces.</p><span>© <span id="year"></span> PLAYFORM · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="returns.html">Returns</a> · <a href="contact.html">Contact</a></span></footer>
+  <footer><a class="brand" href="index.html"><span class="brand-mark">A</span> ARVANT<span class="brand-dot">.</span></a><p>Useful finds for everyday spaces.</p><span>© <span id="year"></span> ARVANT · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="returns.html">Returns</a> · <a href="contact.html">Contact</a></span></footer>
   <script src="script.js"></script><script type="module" src="store.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="account.js" type="module"></script>
 </body></html>
