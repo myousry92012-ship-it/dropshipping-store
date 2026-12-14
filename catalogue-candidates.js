@@ -1,4 +1,4 @@
-// Real CJ catalogue product candidates researched for PLAYFORM's pre-launch catalogue.
+// Real CJ catalogue product candidates researched for ARVANT's pre-launch catalogue.
 // These are research references only: do not expose supplier prices or enable cart/checkout.
 // A parent/owner must approve exact variants, certifications, Canadian delivery and retail pricing.
 export const CANDIDATE_PRODUCTS = [
