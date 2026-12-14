@@ -49,6 +49,38 @@ export const CANDIDATE_PRODUCTS = [
     department: "mobile",
     image_url: "https://cf.cjdropshipping.com/f15f2c6b-4058-4f02-be02-589033542f9c.jpg",
     description: "Tempered-glass screen-protector candidate. Exact phone models, fit and included accessories need confirmation."
+  },
+  {
+    id: "cj-1699631651921334272",
+    name: "Wireless Ear-Clip Headset",
+    category: "wireless-earbuds",
+    department: "audio-video",
+    image_url: "https://cf.cjdropshipping.com/0497762e-6c2b-4eea-b8cb-cf78de2b8819_trans.jpeg",
+    description: "Open-ear style wireless headset candidate. Fit, connection stability, battery performance and audio quality require testing."
+  },
+  {
+    id: "cj-1630518745091289088",
+    name: "Compact Wireless Bluetooth Earphones",
+    category: "wireless-earbuds",
+    department: "audio-video",
+    image_url: "https://cf.cjdropshipping.com/726d82d1-8fab-4cb2-b0d3-91a2e09ac8ee.jpg",
+    description: "Compact wireless earphone candidate. Comfort, controls, battery performance and sound quality are still being assessed."
+  },
+  {
+    id: "cj-1740912078044540928",
+    name: "Rotatable Bluetooth Headset",
+    category: "wireless-earbuds",
+    department: "audio-video",
+    image_url: "https://cf.cjdropshipping.com/quick/product/6ce8f819-e0a4-4d66-8743-ae1cb4aebef7.jpg",
+    description: "Bluetooth headset candidate. Fit, build quality, connection and supported features have not been approved."
+  },
+  {
+    id: "cj-1452182126903562240",
+    name: "HD Tempered Glass Screen Protector",
+    category: "screen-protection",
+    department: "mobile",
+    image_url: "https://cf.cjdropshipping.com/5e95afb8-4890-453a-909e-084b33ccdc18.jpg",
+    description: "Screen-protector candidate. Exact phone model compatibility, dimensions and installation contents need confirmation."
   }
 ];
 
