@@ -1,4 +1,4 @@
-#pf-assistant-root{position:fixed;z-index:9998;top:126px;right:18px;font-family:"DM Sans",Arial,sans-serif;color:#17191d}
+#pf-assistant-root{position:fixed;z-index:9998;top:145px;right:18px;font-family:"DM Sans",Arial,sans-serif;color:#17191d}
 .pf-assistant-launcher{display:flex;align-items:center;gap:8px;border:1px solid #17191d;border-radius:6px;background:#17191d;color:#fff;padding:9px 13px 9px 9px;box-shadow:0 8px 24px #10182030;cursor:pointer;font:800 9px "DM Sans",Arial,sans-serif;letter-spacing:.01em;transition:transform .15s,background .15s}
 .pf-assistant-launcher:hover{transform:translateY(-2px);background:#303942}
 .pf-assistant-mark{display:grid;place-items:center;width:25px;height:25px;border-radius:5px;background:#fff;color:#293d51;font-size:14px}
