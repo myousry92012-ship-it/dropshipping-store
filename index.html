@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Shop considered everyday tech, mobile accessories, home essentials and useful finds at ARVANT.">
+  <meta name="description" content="Explore mobile accessories, audio, smart-home finds and practical everyday products at ARVANT.">
   <meta name="theme-color" content="#ffffff">
-  <title>ARVANT — Shop smarter</title>
+  <title>ARVANT — Shop everyday finds</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -43,53 +43,47 @@
   </nav>
 
   <main class="market-main home-main">
-    <section class="home-intro">
+    <section class="home-shop-heading">
       <div>
-        <p class="market-eyebrow">THE ARVANT STORE</p>
-        <h1>Find what fits<br><span>your everyday.</span></h1>
-        <p>Thoughtful tech, practical accessories and useful finds for your space, setup and daily routine.</p>
-        <div class="home-intro-actions">
-          <a class="market-button" href="shop.html">Shop all products <span>↗</span></a>
-          <button class="market-button secondary" type="button" data-open-assistant><span>✦</span> Find it with AI</button>
+        <p class="market-eyebrow">ARVANT / THE STORE</p>
+        <h1>Discover products<br><span>for everyday life.</span></h1>
+        <p>Browse useful tech, mobile accessories, audio and practical finds for your space.</p>
+      </div>
+      <div class="home-heading-actions">
+        <button class="market-button secondary" type="button" data-open-assistant><span>✦</span> Find something with AI</button>
+        <a class="home-view-all" href="shop.html">View all products <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="home-products-section" aria-labelledby="home-products-title">
+      <div class="home-products-bar">
+        <div>
+          <p class="market-eyebrow">START EXPLORING</p>
+          <h2 id="home-products-title">Product previews</h2>
         </div>
+        <span class="home-review-count" id="home-review-count">Supplier options under review</span>
       </div>
-      <div class="home-intro-note">
-        <span class="intro-note-mark">A.</span>
-        <div><strong>Browse with purpose.</strong><small>Search the store or jump straight into a department.</small></div>
+      <div class="home-products-grid" id="home-products-grid">
+        <div class="shop-empty"><h2>Loading product previews…</h2><p>Preparing the first catalogue options.</p></div>
+      </div>
+      <div class="home-more-row">
+        <span>Products shown are supplier candidates, not available to buy yet.</span>
+        <a href="shop.html">Explore the full catalogue <span>→</span></a>
       </div>
     </section>
 
-    <section class="home-departments" aria-labelledby="home-departments-title">
-      <div class="market-section-head compact-section-head">
-        <div><p class="market-eyebrow">BROWSE THE STORE</p><h2 id="home-departments-title">Shop by department</h2></div>
-        <a class="text-link" href="shop.html">View all departments <span>↗</span></a>
+    <section class="home-departments-section" id="home-departments">
+      <div class="home-departments-heading">
+        <div><p class="market-eyebrow">FIND YOUR CATEGORY</p><h2>Shop by department</h2></div>
+        <a href="shop.html">See every department ↗</a>
       </div>
-      <div class="home-department-grid" id="home-departments"></div>
+      <div class="home-department-grid" id="home-department-grid"></div>
     </section>
 
-    <section class="market-section product-discovery-section" aria-labelledby="research-products-title">
-      <div class="market-section-head">
-        <div><p class="market-eyebrow">THE FIRST COLLECTION</p><h2 id="research-products-title">Product ideas we're reviewing</h2></div>
-        <p>Real supplier catalogue candidates being researched. These are previews, not products available to buy yet.</p>
-      </div>
-      <div class="research-product-grid" id="research-products">
-        <div class="catalogue-empty"><span class="empty-symbol">✦</span><div><strong>Preparing product previews</strong><p>Supplier candidates will appear here with clear review status.</p></div></div>
-      </div>
-      <p class="catalogue-disclaimer">Supplier candidates are not for sale. Images and product specifications remain subject to review. No prices, stock or delivery promises are shown until verified and approved.</p>
-    </section>
-
-    <section class="market-section approved-section" id="approved-section" hidden>
-      <div class="market-section-head">
-        <div><p class="market-eyebrow">READY TO SHOP</p><h2>Available products</h2></div>
-        <a class="text-link" href="shop.html">Browse the catalogue <span>↗</span></a>
-      </div>
-      <div class="market-product-grid" id="featured-products"></div>
-    </section>
-
-    <section class="assistant-callout">
-      <div class="assistant-callout-icon">✦</div>
-      <div><p class="market-eyebrow">YOUR AI SHOPPING ASSISTANT</p><h2>Know what you need, but not what it's called?</h2><p>Describe the product, the problem or the setup. ARVANT AI can help you narrow down the search.</p></div>
-      <button type="button" class="assistant-open-button" data-open-assistant>Ask ARVANT AI <span>↗</span></button>
+    <section class="home-assistant-strip">
+      <div class="home-assistant-icon">✦</div>
+      <div><strong>Need help finding something?</strong><p>Tell ARVANT AI what you're looking for and it can help you narrow down the catalogue.</p></div>
+      <button type="button" data-open-assistant>Ask ARVANT AI <span>↗</span></button>
     </section>
   </main>
 
