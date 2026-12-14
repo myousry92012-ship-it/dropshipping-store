@@ -81,6 +81,86 @@ export const CANDIDATE_PRODUCTS = [
     department: "mobile",
     image_url: "https://cf.cjdropshipping.com/5e95afb8-4890-453a-909e-084b33ccdc18.jpg",
     description: "Screen-protector candidate. Exact phone model compatibility, dimensions and installation contents need confirmation."
+  },
+  {
+    id: "cj-0042D8EE-CA2D-4A79-A4CB-D7D374C300F0",
+    name: "Multi-Port USB Wall Charger",
+    category: "wireless-charging",
+    department: "mobile",
+    image_url: "https://cf.cjdropshipping.com/fb4e76ea-fb97-4fef-92e0-ce10a5874816.jpg",
+    description: "USB wall-charger candidate. Port configuration, supported standards, plug type and electrical compliance need confirmation."
+  },
+  {
+    id: "cj-528B8776-FB2F-47BA-A7C1-A70CCA731438",
+    name: "Magnetic LED Charging Cable",
+    category: "phone-cables",
+    department: "mobile",
+    image_url: "https://cf.cjdropshipping.com/20190606/1109098695752.png",
+    description: "Magnetic charging-cable candidate with an illuminated design. Connector type, compatibility and performance need testing."
+  },
+  {
+    id: "cj-7884A323-75CD-4153-9D02-D3439DE453F7",
+    name: "USB Phone Charging Cable",
+    category: "phone-cables",
+    department: "mobile",
+    image_url: "https://cf.cjdropshipping.com/20200920/1009265501235.jpg",
+    description: "Basic phone-cable candidate. Connector variants, supported charging standards and durability are not yet confirmed."
+  },
+  {
+    id: "cj-1377154071038922752",
+    name: "Wearable Bracelet Charging Cable",
+    category: "phone-cables",
+    department: "mobile",
+    image_url: "https://cf.cjdropshipping.com/df9c33b6-ff45-451f-8aff-cbe69663e953.jpg",
+    description: "Wearable bracelet-style cable concept. Practicality, connector options and material durability require review."
+  },
+  {
+    id: "cj-B053251F-C13D-4C05-B68C-13A73988E3A8",
+    name: "Tempered Film Screen Protector",
+    category: "screen-protection",
+    department: "mobile",
+    image_url: "https://cf.cjdropshipping.com/15277824/15272428042785.jpg",
+    description: "Screen-film candidate. Exact phone model fit, coverage and installation details need confirmation."
+  },
+  {
+    id: "cj-1525436830190153728",
+    name: "Full-Screen Tempered Glass Film",
+    category: "screen-protection",
+    department: "mobile",
+    image_url: "https://cf.cjdropshipping.com/d28b91f4-bcbe-4e9c-aba2-244cacaf6c9a.jpg",
+    description: "Full-screen protector candidate. Phone compatibility, finish, fit and packaging contents are still being checked."
+  },
+  {
+    id: "cj-1426752472969515008",
+    name: "Wooden Desktop Phone Holder",
+    category: "phone-stands",
+    department: "mobile",
+    image_url: "https://cf.cjdropshipping.com/9ebbe57b-759c-42bf-8f38-d2fdc88e4907.jpg",
+    description: "Wooden desktop phone-holder candidate. Stability, dimensions and device fit need practical testing."
+  },
+  {
+    id: "cj-2607060829181613800",
+    name: "Mini Bluetooth Pillow Speaker",
+    category: "bluetooth-speakers",
+    department: "audio-video",
+    image_url: "https://oss-cf.cjdropshipping.com/product/2026/07/06/08/3bcab642-1eb3-4407-b322-25a1f3e77909_trans.jpeg",
+    description: "Small pillow-side Bluetooth speaker candidate. Battery performance, sound quality, comfort and safe use need testing."
+  },
+  {
+    id: "cj-1382592991235018752",
+    name: "Mushroom Night Light",
+    category: "night-lights",
+    department: "smart-home",
+    image_url: "https://cf.cjdropshipping.com/9fa9018f-841d-41bb-b592-0035d27f2add.jpg",
+    description: "Plug-in night-light candidate. Canadian plug compatibility, electrical certification and safe operation are not yet confirmed."
+  },
+  {
+    id: "cj-1363045794600587264",
+    name: "Solar Fence Light",
+    category: "outdoor-lighting",
+    department: "fitness-outdoor",
+    image_url: "https://cf.cjdropshipping.com/1614679282500.jpg",
+    description: "Outdoor solar-light candidate. Weather rating, battery life, installation and performance require review."
   }
 ];
 
