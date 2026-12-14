@@ -1,4 +1,4 @@
-const privatePages=["/admin.html","/ai-control.html","/support.html"];
+const privatePages=["/admin.html","/ai-control.html"];
 if(!privatePages.includes(window.location.pathname)){
  const css=document.createElement("link");css.rel="stylesheet";css.href="/assistant.css";document.head.appendChild(css);
  const root=document.createElement("div");root.id="pf-assistant-root";
