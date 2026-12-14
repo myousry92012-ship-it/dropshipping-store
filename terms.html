@@ -2,20 +2,33 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="PLAYFORM terms draft."><title>Terms — PLAYFORM</title>
+  <meta name="description" content="ARVANT terms draft."><title>Terms — ARVANT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="store.css">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="store.css"><link rel="stylesheet" href="marketplace.css">
 </head>
 <body>
   <div class="announcement">PRE-LAUNCH POLICY DRAFT · NOT FINAL</div>
-  <header class="site-header">
-    <a class="brand" href="index.html"><span class="brand-mark">P</span> PLAYFORM<span class="brand-dot">.</span></a>
-    <nav class="page-nav"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="faq.html">FAQ</a></nav>
-    <a class="cart-nav" href="cart.html">Cart <span data-cart-count>0</span></a>
-  </header>
+  <header class="market-header">
+  <a class="brand" href="index.html" aria-label="ARVANT home"><span class="brand-mark">A</span> ARVANT<span class="brand-dot">.</span></a>
+  <form class="market-search" action="shop.html" method="get" role="search">
+    <span class="search-symbol" aria-hidden="true">⌕</span>
+    <input name="q" type="search" placeholder="Search products, categories and more" aria-label="Search ARVANT">
+    <button class="search-submit" type="submit">Search</button>
+    <button class="ai-search-button" type="button" data-open-assistant><span aria-hidden="true">✦</span> Ask AI</button>
+  </form>
+  <div class="market-actions"><a class="account-nav" href="account.html">Account</a><a class="cart-nav" href="cart.html">Cart <span data-cart-count>0</span></a></div>
+</header>
+<nav class="market-subnav" aria-label="Shop departments">
+  <a href="index.html">Home</a><a class="subnav-all" href="shop.html">Shop all</a>
+  <a href="shop.html?department=gaming">Gaming</a><a href="shop.html?department=computing">Computing</a>
+  <a href="shop.html?department=mobile">Mobile</a><a href="shop.html?department=audio-video">Audio &amp; video</a>
+  <a href="shop.html?department=smart-home">Smart home</a><a href="shop.html?department=home-living">Home</a>
+  <a href="shop.html?department=kitchen">Kitchen</a><a href="shop.html?department=fitness-outdoor">Fitness</a>
+  <a href="shop.html?department=travel">Travel</a><a href="shop.html?department=creator">Workspace</a>
+</nav>
   <main class="page-content">
-    <p class="eyebrow">PLAYFORM / POLICIES</p><h1 class="policy-title">Terms of service.</h1>
+    <p class="eyebrow">ARVANT / POLICIES</p><h1 class="policy-title">Terms of service.</h1>
     <div class="policy-draft"><strong>DRAFT — parent/owner and legal review required.</strong> This is a checklist-style placeholder, not binding final terms or legal advice. The store must not accept real orders until the owner completes and approves it.</div>
     <h2>Current preview status</h2>
     <p>This website is a pre-launch product research preview. Product concepts, imagery, supplier stock, prices and delivery details may be incomplete or unverified. The preview cart does not create an order and no payment is collected.</p>
@@ -30,6 +43,6 @@
     <h2>Before launch</h2>
     <p>Parent/owner: complete the missing business-specific terms, get appropriate legal/accounting review, and verify that the policy matches the actual payment and fulfilment workflow. Remove this draft banner only after approval.</p>
   </main>
-  <footer><a class="brand" href="index.html"><span class="brand-mark">P</span> PLAYFORM<span class="brand-dot">.</span></a><p>Useful finds for everyday spaces.</p><span><a href="privacy.html">Privacy</a> · <a href="returns.html">Returns</a> · <a href="contact.html">Contact</a></span></footer>
+  <footer><a class="brand" href="index.html"><span class="brand-mark">A</span> ARVANT<span class="brand-dot">.</span></a><p>Useful finds for everyday spaces.</p><span><a href="privacy.html">Privacy</a> · <a href="returns.html">Returns</a> · <a href="contact.html">Contact</a></span></footer>
   <script src="script.js"></script><script type="module" src="store.js"></script>
 </body></html>
