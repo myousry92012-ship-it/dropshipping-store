@@ -1,10 +1,90 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Explore 100 PLAYFORM shopping categories across gaming, computing, mobile, home, fitness, travel and more."><meta name="theme-color" content="#151b16"><title>Shop all categories — PLAYFORM</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="store.css"><link rel="stylesheet" href="marketplace.css"></head>
-<body><div class="announcement">PLAYFORM MARKETPLACE · 100 CATEGORIES TO EXPLORE</div>
-<header class="market-header"><a class="brand" href="index.html"><span class="brand-mark">P</span> PLAYFORM<span class="brand-dot">.</span></a><form class="market-search" action="shop.html" method="get" role="search"><input id="shop-search" name="q" type="search" placeholder="Search the marketplace…" aria-label="Search the marketplace"><button type="submit">Search ↗</button></form><div class="market-actions"><a class="account-nav" href="account.html">Account</a><a class="cart-nav" href="cart.html">Cart <span data-cart-count>0</span></a></div></header>
-<nav class="market-subnav" aria-label="Popular departments"><a href="index.html">Home</a><a href="#category-groups">All departments</a><a href="shop.html?department=gaming">Gaming</a><a href="shop.html?department=computing">Computing</a><a href="shop.html?department=mobile">Mobile</a><a href="shop.html?department=home-living">Home</a><a href="shop.html?department=creator">Creator gear</a></nav>
-<main class="market-main"><section class="market-page-intro"><p class="market-eyebrow">PLAYFORM / SHOP</p><h1>Find exactly what<br>you’re looking for.</h1><p>Browse ten departments and one hundred categories. Search the verified catalogue, or ask the PLAYFORM assistant to help narrow it down.</p></section>
-<div class="shop-layout" id="category-groups"><aside class="shop-sidebar"><h2>Departments & categories</h2><div id="shop-category-groups"></div></aside><section class="shop-results" aria-label="Product results"><div class="shop-toolbar"><div><span class="shop-toolbar-title" id="shop-heading">All products</span><span class="shop-toolbar-sub" id="shop-count">Loading catalogue…</span></div><span class="shop-sort-label">VERIFIED LISTINGS ONLY</span></div><div class="shop-controls"><input id="catalogue-search" type="search" placeholder="Search by product name or feature…" aria-label="Filter products"><select id="catalogue-sort" aria-label="Sort products"><option value="relevance">Recommended</option><option value="name">Name A–Z</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></div><div class="shop-catalogue-grid" id="product-grid"><div class="shop-empty"><h2>Loading products…</h2><p>Checking the approved catalogue.</p></div></div></section></div>
-<section class="market-section"><div class="catalogue-empty"><span class="empty-symbol">✳</span><div><strong>Why are some categories empty?</strong><p>PLAYFORM is building a wide catalogue, but it will not pretend an unverified supplier listing is ready to sell. The Product Research Agent checks supplier details, exact variants, verified inventory, Canadian delivery and pricing before a parent/owner can approve a listing.</p></div></div></section>
-</main><footer class="market-footer"><a class="brand" href="index.html"><span class="brand-mark">P</span> PLAYFORM<span class="brand-dot">.</span></a><p>Better finds. Smarter discovery.</p><span>© <span id="year"></span> PLAYFORM · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="returns.html">Returns</a> · <a href="contact.html">Contact</a></span></footer>
-<script src="script.js"></script><script type="module" src="store.js"></script><script type="module" src="shop-page.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse ARVANT departments, product categories and supplier candidates.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Shop — ARVANT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="store.css">
+  <link rel="stylesheet" href="marketplace.css">
+</head>
+<body>
+  <div class="announcement">ARVANT <span>·</span> SHOP BY CATEGORY OR SEARCH WITH AI</div>
+  <header class="market-header">
+    <a class="brand" href="index.html" aria-label="ARVANT home"><span class="brand-mark">A</span> ARVANT<span class="brand-dot">.</span></a>
+    <form class="market-search" action="shop.html" method="get" role="search">
+      <span class="search-symbol" aria-hidden="true">⌕</span>
+      <input id="shop-search" name="q" type="search" placeholder="Search products, categories and more" aria-label="Search ARVANT">
+      <button class="search-submit" type="submit">Search</button>
+      <button class="ai-search-button" type="button" data-open-assistant><span aria-hidden="true">✦</span> Ask AI</button>
+    </form>
+    <div class="market-actions">
+      <a class="account-nav" href="account.html">Account</a>
+      <a class="cart-nav" href="cart.html">Cart <span data-cart-count>0</span></a>
+    </div>
+  </header>
+  <nav class="market-subnav" aria-label="Shop departments">
+    <a href="index.html">Home</a>
+    <a class="subnav-all" href="shop.html">Shop all</a>
+    <a href="shop.html?department=gaming">Gaming</a>
+    <a href="shop.html?department=computing">Computing</a>
+    <a href="shop.html?department=mobile">Mobile</a>
+    <a href="shop.html?department=audio-video">Audio &amp; video</a>
+    <a href="shop.html?department=smart-home">Smart home</a>
+    <a href="shop.html?department=home-living">Home</a>
+    <a href="shop.html?department=kitchen">Kitchen</a>
+    <a href="shop.html?department=fitness-outdoor">Fitness &amp; outdoor</a>
+    <a href="shop.html?department=travel">Travel</a>
+    <a href="shop.html?department=creator">Workspace</a>
+  </nav>
+
+  <main class="market-main shop-main">
+    <div class="shop-page-heading">
+      <div><p class="market-eyebrow">ARVANT / SHOP</p><h1>Explore the catalogue.</h1></div>
+      <button class="mobile-filter-toggle" type="button" id="mobile-filter-toggle" aria-expanded="false" aria-controls="shop-sidebar">☷ Categories &amp; filters</button>
+    </div>
+
+    <div class="shop-layout">
+      <aside class="shop-sidebar" id="shop-sidebar" aria-label="Product categories">
+        <div class="sidebar-top"><h2>Departments</h2><a href="shop.html">Clear</a></div>
+        <a class="all-products-link" href="shop.html">All products <span>↗</span></a>
+        <div id="shop-category-groups"></div>
+        <div class="sidebar-ai-card">
+          <span>✦</span><strong>Not sure where to start?</strong>
+          <p>Describe what you're looking for and let the shopping assistant help.</p>
+          <button type="button" data-open-assistant>Ask ARVANT AI ↗</button>
+        </div>
+      </aside>
+
+      <section class="shop-results" aria-label="Product results">
+        <div class="shop-toolbar">
+          <div><span class="shop-toolbar-title" id="shop-heading">All products</span><span class="shop-toolbar-sub" id="shop-count">Loading catalogue…</span></div>
+          <label class="shop-sort-control"><span>Sort by</span><select id="catalogue-sort" aria-label="Sort products"><option value="relevance">Recommended</option><option value="name">Name A–Z</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label>
+        </div>
+        <div class="shop-results-search">
+          <input id="catalogue-search" type="search" placeholder="Filter these results…" aria-label="Filter products in this category">
+          <button type="button" data-open-assistant><span>✦</span> Ask AI to find it</button>
+        </div>
+        <div class="active-filter-row" id="active-filter-row"></div>
+        <div class="shop-catalogue-grid" id="product-grid">
+          <div class="shop-empty"><h2>Loading catalogue…</h2><p>Checking approved listings and supplier candidates.</p></div>
+        </div>
+        <div class="shop-review-note"><strong>About product previews</strong><p>Items marked “Under review” are real supplier catalogue candidates. They are not available to buy until product details, variants, compliance, Canadian delivery and pricing are verified and approved.</p></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="market-footer">
+    <div class="footer-main"><div><a class="brand" href="index.html"><span class="brand-mark">A</span> ARVANT<span class="brand-dot">.</span></a><p>Everyday finds, better chosen.</p></div><div class="footer-links"><a href="shop.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="returns.html">Returns</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div></div>
+    <div class="footer-bottom"><span>© <span id="year"></span> ARVANT</span><span>Find what fits your everyday.</span></div>
+  </footer>
+  <script src="script.js"></script>
+  <script type="module" src="store.js"></script>
+  <script type="module" src="shop-page.js"></script>
+</body>
+</html>
