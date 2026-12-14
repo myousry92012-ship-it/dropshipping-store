@@ -53,7 +53,7 @@ function renderRows(id, rows, columns, emptyText) {
 }
 async function loadControlCentre() {
   try {
-    const data = await api("/api/admin/agent-tasks");
+    const data = await api("/api/admin/overview?section=agents");
     const controls = data.controls || {};
     $("ai-status").textContent = controls.ai_runs_enabled ? "ENABLED" : "OFF";
     $("ai-status").className = "metric " + (controls.ai_runs_enabled ? "ok" : "warn");
@@ -118,7 +118,7 @@ $("task-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   setMessage("task-message", "Adding task to queue…");
   try {
-    const result = await api("/api/admin/agent-tasks", {
+    const result = await api("/api/admin/overview?section=agents", {
       method: "POST",
       body: JSON.stringify({
         taskType: $("task-type").value,
