@@ -1,8 +1,9 @@
 name: PLAYFORM backend checks
+# AI workforce feature branches run the same syntax and safety checks.
 
 on:
   push:
-    branches: [playform-safe-backend]
+    branches: [playform-safe-backend, 'ai-workforce-*']
   pull_request:
     branches: [main]
 

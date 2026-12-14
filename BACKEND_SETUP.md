@@ -20,6 +20,7 @@ A parent/guardian should perform the database and owner-account steps.
 2. Review and run these migrations in timestamp order:
    - `supabase/migrations/20261212000100_playform_initial_schema.sql`
    - `supabase/migrations/20261212000200_seed_sample_candidate.sql`
+   - `supabase/migrations/20261214000100_agent_workforce_foundation.sql`
 3. In **Authentication → URL Configuration**, set the Site URL to the Vercel Preview branch URL and add only the exact Preview redirect URLs needed, including the Preview URL plus `/support.html` and `/account.html`. Do not use a wildcard redirect. Update these URLs again when the final domain is approved.
 4. In **Authentication → Providers**, enable email/password and email confirmation for customer accounts.
 5. The parent creates and signs into their own account using the support or account page.
@@ -35,7 +36,9 @@ A parent/guardian should perform the database and owner-account steps.
 
 7. Verify that only the parent's profile has `owner_admin`. Do not promote the teen's account or expose owner access publicly.
 
-The second migration creates a **draft-only** sample product candidate. It does not publish the product or enable sales.
+The second migration creates a **draft-only** sample product candidate. The third creates the AI task/run/approval tables and a separate AI kill switch; AI model runs and scheduled runs start disabled. It does not publish products or enable sales.
+
+The AI Control Centre is available at `/ai-control.html` after the third migration is applied. It currently supports owner-only task queueing and read-only task/run/approval status. It does not execute agents yet.
 
 ## 2. Vercel Preview environment
 
@@ -57,7 +60,7 @@ Do not add Stripe keys in this phase. No Stripe checkout or webhook code is incl
 
 ## 3. Preview smoke tests
 
-After the parent has applied both migrations and added the server-only Supabase key:
+After the parent has applied all three migrations and added the server-only Supabase key:
 
 1. Open `/api/health`; confirm configuration status is reported without revealing secrets.
 2. Open `/api/system-status`; expected defaults are emergency stop on, new orders off, payments off, supplier auto-pay off and chatbot read-only.
@@ -66,7 +69,8 @@ After the parent has applied both migrations and added the server-only Supabase 
 5. Create a separate dummy customer account at `/support.html` and `/account.html`; confirm it cannot access admin data or another customer's records.
 6. Test support messaging. Without an OpenAI key, it should save the message and explain that a human support review is needed.
 7. If the parent adds a CJ API key, test only read-only product search/detail/inventory. Do not create a CJ order or spend supplier funds.
-8. Confirm GitHub Actions checks pass. Do not test with real customer data, live funds or real orders.
+8. Open `/ai-control.html`; confirm the owner-only sign-in and AI controls load. Create one non-sensitive test task and confirm it appears as queued. Confirm no model run or external action occurs.
+9. Confirm GitHub Actions checks pass. Do not test with real customer data, live funds or real orders.
 
 ## 4. Product and legal review
 
