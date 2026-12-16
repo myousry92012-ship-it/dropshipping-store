@@ -3,9 +3,9 @@ name: PLAYFORM backend checks
 
 on:
   push:
-    branches: [playform-safe-backend, 'ai-workforce-*', 'playform-marketplace-*']
+    branches: [playform-safe-backend, 'ai-workforce-*', 'playform-marketplace-*', 'arvant-*']
   pull_request:
-    branches: [main, playform-safe-backend, ai-workforce-foundation]
+    branches: [main, playform-safe-backend, ai-workforce-foundation, arvant-background-product-agent]
 
 permissions:
   contents: read
