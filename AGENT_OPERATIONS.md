@@ -1,27 +1,34 @@
-# PLAYFORM AI operations — parent/owner setup
+# ARVANT AI operations — parent/owner setup
 
-The AI workforce foundation, specialist instructions, manual queue runner and private dashboard are implemented on the marketplace preview branch. Live agent execution is intentionally disabled until an adult parent/owner configures and tests the integrations.
+The ARVANT preview branch includes a hosted 12-specialist agent worker, a Supabase Cron schedule that wakes every minute, agent schedule/task/run tables, private worker authentication through Supabase Vault, and a parent/owner AI Control Centre.
+
+The worker is currently **paused by default**. Its health endpoint has been tested and correctly returns a paused status. It will not make AI calls until an adult parent/owner configures the required credentials and deliberately enables the controls.
 
 ## Required parent/owner setup
 
-1. Apply the existing Supabase migrations in order, including supabase/migrations/20261214000100_agent_workforce_foundation.sql.
-2. In Vercel Preview environment variables, check that SUPABASE_URL, SUPABASE_ANON_KEY and the server-only SUPABASE_SECRET_KEY are configured.
-3. Add OPENAI_API_KEY server-side to enable specialist reports. Set OPENAI_MODEL only if the default model should be changed.
-4. Add CJ_API_KEY server-side to enable live CJ supplier-catalogue lookups for Product Research. Never place API keys in browser code, chat messages, GitHub files or task prompts.
-5. Sign in to the Preview AI Control Centre using the parent/owner account. Confirm that task creation and the task queue work before enabling model execution.
-6. A parent/owner should explicitly enable AI execution in Supabase only after reviewing the Preview configuration and cost limits. Keep scheduled_runs_enabled false for this milestone.
-7. Run one low-risk research task, inspect the report and audit trail, then decide whether additional manual runs are appropriate.
+1. In Supabase Edge Function Secrets, add:
+   - `OPENAI_API_KEY`
+   - `CJ_API_KEY`
+   - Optional `OPENAI_MODEL`
+2. In Vercel Preview environment variables, configure `SUPABASE_URL`, `SUPABASE_ANON_KEY` and server-only `SUPABASE_SECRET_KEY` for the owner/admin APIs.
+3. Confirm the Supabase Vault entries `arvant_product_agent_url` and `arvant_product_agent_secret` exist. These are already created for the hosted worker; never copy the secret into GitHub or chat.
+4. Open the Vercel Preview site and sign in to `/ai-control.html` with the approved parent/owner administrator.
+5. Review the current daily AI-run cap (default 5) and increase it only after reviewing model cost and CJ API usage. The owner control allows a value from 1 to 100.
+6. Enable, in order: AI model runs, scheduled runs, background agents, and Product Research draft imports. Keep customer payments, live order creation and supplier auto-pay OFF.
+7. Confirm the heartbeat, scheduled jobs, queued tasks and agent runs are visible in AI Control Centre. Inspect Supabase Cron run history and Edge Function logs after activation.
 
-## Initial Product Research task
+## What runs in the background
 
-Research practical gaming desk accessories and setup upgrades for Canadian customers. Search the CJ catalogue for candidate products, compare supplier evidence and likely usefulness, clearly mark unknown stock/shipping details, and recommend what requires a sample or further verification. Do not add products to the catalogue or change any prices.
+Supabase Cron wakes the hosted Edge Function every minute. It enqueues due specialist tasks using the schedule table and processes at most one queued AI task per successful tick. Default cadence: Manager 5m, Product Research 60m, Customer Support 5m, Order Monitor 5m, Inventory/Pricing 30m, Social Media 6h, Website Updater 12h, Competitor and Trend Intelligence 12h, Business Analyst 12h, Security & Quality 6h, SEO 24h.
 
-## Important distinctions
+The user can close ChatGPT, the browser and the computer; the scheduler and database continue on hosted infrastructure. Successful work still depends on provider uptime, credentials, usage caps, database/network health and scheduler availability.
 
-- The site includes 100 browseable category pages/filters; this is a taxonomy, not 100 actual products.
-- Only active, parent-approved products with a positive CAD price and stock/shipping checks no older than 24 hours appear in the public catalogue.
-- CJ search results are candidate products. They are not proof of final variant stock, Canadian delivery to the destination postal code, quality, return handling or profitable landed cost.
-- The Product Research launch threshold is a planning signal only, not permission to launch.
-- Manual specialist execution is available after owner setup. Continuous or 24/7 scanning is not active. A schedule must be implemented and separately reviewed for hosting-plan limits, cost, reliability and adult approval.
-- Existing store safeguards remain on: emergency stop ON, new orders OFF, payments OFF, supplier auto-pay OFF and manual review ON.
-- No agent can place supplier orders, spend money, make payments, process refunds, publish products, publish social posts or deploy public website changes.
+## Product Research
+
+The agent searches CJ's Canada-filtered verified-warehouse catalogue, rejects incomplete or risky candidates, ranks relevance, deduplicates by supplier product ID, and adds qualifying products automatically as internal drafts. A draft is a real row in the product catalogue, but it is not visible to customers and has no retail price. Parent/owner verification is required for exact SKU/variant inventory, quality/sample, electrical/product compliance where applicable, destination shipping, complete landed cost and final retail price before publication.
+
+## Other agent boundaries
+
+Social Media creates drafts only. Website Updater proposes changes but does not deploy. Support and fulfilment agents do not modify tickets/orders or make delivery/refund promises. Competitor and Trend agents must clearly report when fresh evidence is unavailable. Inventory/Pricing never changes customer-facing prices. Business Analyst uses aggregate data. Security & Quality can report risks but cannot change the store's safety switches.
+
+No agent may autonomously publish products or social posts, deploy public code, issue refunds, cancel/change orders, place supplier orders, pay suppliers, charge customers, or edit payment settings. Test orders and tracking must be visibly labelled as simulations. The checkout remains disabled until a parent/guardian finishes the adult-led payment, legal, tax, product and launch reviews.
