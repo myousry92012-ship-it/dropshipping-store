@@ -86,6 +86,20 @@ export default async function handler(req,res){
   if(req.method==="POST"){
    const ctrl=await service.from("agent_controls").select("*").eq("id",1).single();if(ctrl.error)throw ctrl.error;
    const body=readBody(req)||{};
+   if(body.action==="update_controls"){
+    const allowed=["ai_runs_enabled","manual_runs_enabled","scheduled_runs_enabled","product_discovery_enabled"];
+    const patch={};
+    for(const key of allowed)if(typeof body[key]==="boolean")patch[key]=body[key];
+    if(!Object.keys(patch).length)return sendJson(res,400,{error:"No valid control changes were supplied."});
+    const current=ctrl.data;
+    const next={...current,...patch};
+    if(next.product_discovery_enabled&&(!next.ai_runs_enabled||!next.scheduled_runs_enabled))
+      return sendJson(res,409,{error:"Enable AI runs and scheduled runs before enabling product discovery."});
+    const saved=await service.from("agent_controls").update({...patch,updated_by:user.id,updated_at:new Date().toISOString()}).eq("id",1).select("*").single();
+    if(saved.error)throw saved.error;
+    await service.from("audit_logs").insert({actor_id:user.id,action:"agent_controls_updated",target_type:"agent_controls",target_id:"1",details:patch});
+    return sendJson(res,200,{controls:saved.data,message:"Background controls updated. The minute worker still requires its server secrets and cron Vault entries."});
+   }
    if(body.action==="run_next")return await runNext(res,service,user,body,ctrl.data);
    if(!ctrl.data?.manual_runs_enabled)return sendJson(res,423,{error:"Manual agent task creation is paused."});
    const taskType=String(body.taskType||""),assignedAgent=TASKS[taskType],prompt=typeof body.prompt==="string"?body.prompt.trim():"",context=typeof body.context==="string"?body.context.trim():"",priority=PRIORITIES.includes(body.priority)?body.priority:"normal";
