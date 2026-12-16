@@ -18,7 +18,7 @@ The public catalogue continues to show only products that a parent/owner has app
 
 ## Required owner setup
 
-A parent/guardian must complete these steps in the ARVANT Preview environment:
+A parent/guardian must complete these steps in the ARVANT Supabase project:
 
 1. Apply the original migrations in timestamp order, then `20261216000100_arvant_background_product_agent.sql`.
 2. Set Supabase Edge Function secrets `SUPABASE_URL`, `SUPABASE_SECRET_KEY` (or `SUPABASE_SERVICE_ROLE_KEY`), `CJ_API_KEY`, `OPENAI_API_KEY`, and a long random `ARVANT_CRON_SECRET`. Keep all secrets server-side. These do not belong in browser code or GitHub.
