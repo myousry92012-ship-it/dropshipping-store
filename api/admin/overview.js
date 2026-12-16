@@ -87,18 +87,20 @@ export default async function handler(req,res){
    const ctrl=await service.from("agent_controls").select("*").eq("id",1).single();if(ctrl.error)throw ctrl.error;
    const body=readBody(req)||{};
    if(body.action==="update_controls"){
-    const allowed=["ai_runs_enabled","manual_runs_enabled","scheduled_runs_enabled","product_discovery_enabled"];
+    const allowed=["ai_runs_enabled","manual_runs_enabled","scheduled_runs_enabled","background_agents_enabled","product_discovery_enabled"];
     const patch={};
     for(const key of allowed)if(typeof body[key]==="boolean")patch[key]=body[key];
     if(!Object.keys(patch).length)return sendJson(res,400,{error:"No valid control changes were supplied."});
     const current=ctrl.data;
     const next={...current,...patch};
-    if(next.product_discovery_enabled&&(!next.ai_runs_enabled||!next.scheduled_runs_enabled))
-      return sendJson(res,409,{error:"Enable AI runs and scheduled runs before enabling product discovery."});
+    if(next.background_agents_enabled&&(!next.ai_runs_enabled||!next.scheduled_runs_enabled))
+      return sendJson(res,409,{error:"Enable AI runs and scheduled runs before enabling the background agent workforce."});
+    if(next.product_discovery_enabled&&(!next.ai_runs_enabled||!next.scheduled_runs_enabled||!next.background_agents_enabled))
+      return sendJson(res,409,{error:"Enable AI runs, scheduled runs and the background workforce before enabling product discovery."});
     const saved=await service.from("agent_controls").update({...patch,updated_by:user.id,updated_at:new Date().toISOString()}).eq("id",1).select("*").single();
     if(saved.error)throw saved.error;
     await service.from("audit_logs").insert({actor_id:user.id,action:"agent_controls_updated",target_type:"agent_controls",target_id:"1",details:patch});
-    return sendJson(res,200,{controls:saved.data,message:"Background controls updated. The minute worker still requires its server secrets and cron Vault entries."});
+    return sendJson(res,200,{controls:saved.data,message:"Background controls updated. The hosted worker still needs its supplier and AI credentials before it can execute tasks."});
    }
    if(body.action==="run_next")return await runNext(res,service,user,body,ctrl.data);
    if(!ctrl.data?.manual_runs_enabled)return sendJson(res,423,{error:"Manual agent task creation is paused."});
@@ -112,14 +114,16 @@ export default async function handler(req,res){
    return sendJson(res,201,{task:created.data,message:"Task added to the queue. A parent/owner can run it once model controls and integrations are enabled."});
   }
   if(req.query?.section==="agents"){
-   const [controls,tasks,runs,approvals]=await Promise.all([
+   const [controls,tasks,runs,approvals,schedules,workerState]=await Promise.all([
     service.from("agent_controls").select("*").eq("id",1).single(),
     service.from("agent_tasks").select("id,task_type,assigned_agent,priority,status,task_input,result_summary,result_data,requires_approval,created_at,started_at,completed_at").order("created_at",{ascending:false}).limit(50),
     service.from("agent_runs").select("id,task_id,agent_name,status,provider,model,output_summary,error_code,started_at,completed_at,created_at").order("created_at",{ascending:false}).limit(30),
-    service.from("approval_requests").select("id,task_id,action_type,rationale,risk_level,status,created_at,expires_at").eq("status","pending").order("created_at",{ascending:false}).limit(30)
+    service.from("approval_requests").select("id,task_id,action_type,rationale,risk_level,status,created_at,expires_at").eq("status","pending").order("created_at",{ascending:false}).limit(30),
+    service.from("agent_schedules").select("agent_name,task_type,interval_minutes,enabled,next_run_at,last_enqueued_at,last_run_at").order("interval_minutes",{ascending:true}),
+    service.from("agent_worker_state").select("last_tick_at,last_status,lock_until").eq("id",1).maybeSingle()
    ]);
-   for(const result of [controls,tasks,runs,approvals])if(result.error)throw result.error;
-   return sendJson(res,200,{controls:controls.data,tasks:tasks.data||[],runs:runs.data||[],approvals:approvals.data||[]});
+   for(const result of [controls,tasks,runs,approvals,schedules,workerState])if(result.error)throw result.error;
+   return sendJson(res,200,{controls:controls.data,tasks:tasks.data||[],runs:runs.data||[],approvals:approvals.data||[],schedules:schedules.data||[],workerState:workerState.data||null});
   }
   const [controls,orders,alerts,logs,tickets]=await Promise.all([
    service.from("store_controls").select("*").eq("id",1).single(),
