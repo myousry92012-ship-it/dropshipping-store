@@ -2,7 +2,7 @@
 
 ## What it does
 
-A Supabase Cron job calls `POST /api/cron/product-agent` every minute. The hosted Vercel route:
+A Supabase Cron job invokes the Supabase Edge Function `arvant-product-agent` every minute. The hosted Edge Function:
 
 1. Verifies a server-only shared secret.
 2. Exits unless the owner has enabled AI runs, scheduled runs and product discovery.
@@ -21,9 +21,9 @@ The public catalogue continues to show only products that a parent/owner has app
 A parent/guardian must complete these steps in the ARVANT Preview environment:
 
 1. Apply the original migrations in timestamp order, then `20261216000100_arvant_background_product_agent.sql`.
-2. Set Vercel Preview environment variables `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SECRET_KEY`, `CJ_API_KEY`, `OPENAI_API_KEY`, and a long random `ARVANT_CRON_SECRET`. Keep all secrets server-side.
+2. Set Supabase Edge Function secrets `SUPABASE_URL`, `SUPABASE_SECRET_KEY` (or `SUPABASE_SERVICE_ROLE_KEY`), `CJ_API_KEY`, `OPENAI_API_KEY`, and a long random `ARVANT_CRON_SECRET`. Keep all secrets server-side. These do not belong in browser code or GitHub.
 3. In Supabase Vault, save two secrets:
-   - `arvant_product_agent_url`: the full Preview URL plus `/api/cron/product-agent`
+   - `arvant_product_agent_url`: `https://tfbamcajwynoqejzehmu.supabase.co/functions/v1/arvant-product-agent`
    - `arvant_product_agent_secret`: the same value as `ARVANT_CRON_SECRET`
 4. Confirm the cron job exists and inspect `cron.job_run_details` for successful invocations.
 5. In the owner AI Control Centre, enable AI runs, scheduled runs and product discovery only after reviewing model costs and CJ API usage.
