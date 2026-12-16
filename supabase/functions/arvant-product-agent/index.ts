@@ -187,6 +187,7 @@ async function processNext(db:any,controls:any){
  const queued=await db.from("agent_tasks").select("*").eq("status","queued").order("priority",{ascending:false}).order("created_at",{ascending:true}).limit(1).maybeSingle();
  if(queued.error)throw queued.error;
  const task=queued.data;if(!task)return {status:"idle",message:"No queued agent tasks."};
+ if(task.assigned_agent==="product_research"&&!Deno.env.get("CJ_API_KEY"))return {status:"waiting_for_cj_key",message:"Product Research is queued until the owner configures CJ_API_KEY."};
  const claimed=await db.from("agent_tasks").update({status:"running",started_at:new Date().toISOString()}).eq("id",task.id).eq("status","queued").select("id").maybeSingle();
  if(claimed.error)throw claimed.error;if(!claimed.data)return {status:"busy",message:"Another worker claimed the task."};
  const agent=task.assigned_agent;if(!INSTRUCTIONS[agent])throw new Error("Agent is not allowlisted.");
