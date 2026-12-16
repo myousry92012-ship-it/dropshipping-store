@@ -28,7 +28,7 @@ A parent/guardian must complete these steps in the ARVANT Supabase project:
 4. Confirm the cron job exists and inspect `cron.job_run_details` for successful invocations.
 5. In the owner AI Control Centre, enable AI runs, scheduled runs and product discovery only after reviewing model costs and CJ API usage.
 
-The minute schedule is hosted in Supabase Postgres, so it continues when the browser, ChatGPT and the user's computer are closed. Runs may still be delayed by provider availability, rate limits, database/network issues or account limits; a one-minute schedule is not a guarantee of one successful product addition every minute.
+The minute schedule is hosted in Supabase Postgres, so it continues when the browser, ChatGPT and the user's computer are closed. The product-discovery switch and AI-run switch are both OFF by default. Runs may still be delayed by provider availability, rate limits, database/network issues or account limits; a one-minute schedule is not a guarantee of one successful product addition every minute.
 
 ## Safety
 
