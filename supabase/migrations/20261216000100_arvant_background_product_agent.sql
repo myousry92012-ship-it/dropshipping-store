@@ -25,14 +25,13 @@ grant select on public.product_agent_state to authenticated;
 -- Supabase Cron invokes a private Vercel route every minute. The route itself
 -- remains paused unless owner controls and server-side credentials are enabled.
 create extension if not exists pg_cron;
-create schema if not exists net;
-create extension if not exists pg_net with schema net;
+create extension if not exists pg_net with schema extensions;
 
 select cron.schedule(
   'arvant-product-discovery-minute',
   '* * * * *',
   $job$
-    select net.http_post(
+    select extensions.http_post(
       url := (select decrypted_secret from vault.decrypted_secrets where name = 'arvant_product_agent_url' limit 1),
       headers := jsonb_build_object(
         'Content-Type', 'application/json',
