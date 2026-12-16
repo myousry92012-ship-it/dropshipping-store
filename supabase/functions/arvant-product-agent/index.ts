@@ -14,7 +14,7 @@ const SEARCH_TERMS = [
   "headphone desk holder",
   "monitor desk accessories"
 ];
-const BLOCKED = /\\b(weapon|knife|blade|medical|medicine|supplement|drug|cosmetic|skin care|food|drink|baby|infant|toy|charger|power bank|battery|laser|magnet therapy|firearm|vape|tobacco|chemical|pesticide|electrical|heating|heaters|pet medicine)\\b/i;
+const BLOCKED = /weapon|knife|blade|medical|medicine|supplement|drug|cosmetic|skin care|food|drink|baby|infant|toy|charger|power bank|battery|laser|magnet therapy|firearm|vape|tobacco|chemical|pesticide|electrical|heating|heaters|pet medicine/i;
 const TASKS: Record<string,string> = {
   manager:"manager_report", product_research:"product_research", social_media:"social_media",
   website_updater:"website_update", customer_support:"customer_support",
@@ -78,7 +78,7 @@ async function searchCJ(apiKey:string,keyword:string){
   const cost=Number(item.sellPrice??item.nowPrice??item.discountPrice??0);
   const stock=Number(item.totalVerifiedInventory??item.warehouseInventoryNum??0);
   const category=String(item.threeCategoryName||item.categoryName||"").slice(0,80);
-  if(!pid||!sku||title.length<4||!/^https:\\/\\/[^\\s]+$/i.test(image)||!Number.isFinite(cost)||cost<=0||cost>150||!Number.isFinite(stock)||stock<3||BLOCKED.test(title)||BLOCKED.test(category))return null;
+   if(!pid||!sku||title.length<4||!image.startsWith("https://")||image.includes(" ")||!Number.isFinite(cost)||cost<=0||cost>150||!Number.isFinite(stock)||stock<3||BLOCKED.test(title)||BLOCKED.test(category))return null;
   return{pid,sku,title,image,supplierCostUsd:Number(cost.toFixed(2)),verifiedInventory:Math.floor(stock),category};
  }).filter(Boolean);
 }
@@ -137,8 +137,8 @@ async function runProductResearch(db:any,openaiKey:string,cjKey:string,task:any,
  let selected:any[]=[];
  if(candidates.length){
   const scored=await aiResponse(openaiKey,"product_research","Rank these supplier candidates by usefulness and ARVANT category fit. Respond as JSON with a products array, each item containing pid, score 0-100, rationale. Only select clearly relevant products.",candidates.map((p:any)=>({pid:p.pid,title:p.title,category:p.category,supplierCostUsd:p.supplierCostUsd,verifiedInventory:p.verifiedInventory})),1800);
-  const match=scored.text.match(/\\{[\\s\\S]*\\}/);
-  if(!match)throw new Error("Product ranking output was not valid JSON.");
+  const clean=scored.text.trim().replace(/^```json\\s*/i,"").replace(/```$/,"");
+  const parsed=JSON.parse(clean);
   const parsed=JSON.parse(match[0]);
   if(!Array.isArray(parsed.products))throw new Error("Product ranking returned no product list.");
   selected=parsed.products.filter((p:any)=>p&&typeof p.pid==="string"&&Number(p.score)>=70)
