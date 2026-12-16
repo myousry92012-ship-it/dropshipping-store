@@ -175,6 +175,8 @@ async function finishTask(db:any,task:any,run:any,agent:string,summary:string,da
  if(a.error)throw a.error;
  const b=await db.from("agent_tasks").update({status:"needs_approval",result_summary:summary.slice(0,3000),result_data:{summary,...data,requiresOwnerReview:true},completed_at:finished}).eq("id",task.id);
  if(b.error)throw b.error;
+ const scheduleAgent=task.task_input?.scheduleAgent;
+ if(scheduleAgent)await db.from("agent_schedules").update({last_run_at:finished}).eq("agent_name",scheduleAgent);
 }
 async function processNext(db:any,controls:any){
  const since=new Date(Date.now()-86400000).toISOString();
@@ -240,7 +242,7 @@ Deno.serve(async(req:Request)=>{
    const bucket=Math.floor(Date.now()/(Math.max(1,Number(schedule.interval_minutes))*60000));
    const task=await db.from("agent_tasks").insert({
     task_type:schedule.task_type,assigned_agent:schedule.agent_name,priority:"normal",status:"queued",
-    task_input:{prompt,context:"Scheduled hosted background job. Computer/browser may be offline."},
+    task_input:{prompt,context:"Scheduled hosted background job. Computer/browser may be offline.",scheduleAgent:schedule.agent_name},
     requires_approval:true,dedupe_key:"schedule:"+schedule.agent_name+":"+bucket
    }).select("id").maybeSingle();
    if(task.error&&task.error.code!=="23505")throw task.error;
