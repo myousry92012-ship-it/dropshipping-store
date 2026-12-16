@@ -2,25 +2,38 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="PLAYFORM privacy notice draft."><title>Privacy — PLAYFORM</title>
+  <meta name="description" content="ARVANT privacy notice draft."><title>Privacy — ARVANT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="store.css">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="store.css"><link rel="stylesheet" href="marketplace.css">
 </head>
 <body>
   <div class="announcement">PRE-LAUNCH POLICY DRAFT · NOT FINAL</div>
-  <header class="site-header">
-    <a class="brand" href="index.html"><span class="brand-mark">P</span> PLAYFORM<span class="brand-dot">.</span></a>
-    <nav class="page-nav"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="faq.html">FAQ</a></nav>
-    <a class="cart-nav" href="cart.html">Cart <span data-cart-count>0</span></a>
-  </header>
+  <header class="market-header">
+  <a class="brand" href="index.html" aria-label="ARVANT home"><span class="brand-mark">A</span> ARVANT<span class="brand-dot">.</span></a>
+  <form class="market-search" action="shop.html" method="get" role="search">
+    <span class="search-symbol" aria-hidden="true">⌕</span>
+    <input name="q" type="search" placeholder="Search products, categories and more" aria-label="Search ARVANT">
+    <button class="search-submit" type="submit">Search</button>
+    <button class="ai-search-button" type="button" data-open-assistant><span aria-hidden="true">✦</span> Ask AI</button>
+  </form>
+  <div class="market-actions"><a class="account-nav" href="account.html">Account</a><a class="cart-nav" href="cart.html">Cart <span data-cart-count>0</span></a></div>
+</header>
+<nav class="market-subnav" aria-label="Shop departments">
+  <a href="index.html">Home</a><a class="subnav-all" href="shop.html">Shop all</a>
+  <a href="shop.html?department=gaming">Gaming</a><a href="shop.html?department=computing">Computing</a>
+  <a href="shop.html?department=mobile">Mobile</a><a href="shop.html?department=audio-video">Audio &amp; video</a>
+  <a href="shop.html?department=smart-home">Smart home</a><a href="shop.html?department=home-living">Home</a>
+  <a href="shop.html?department=kitchen">Kitchen</a><a href="shop.html?department=fitness-outdoor">Fitness</a>
+  <a href="shop.html?department=travel">Travel</a><a href="shop.html?department=creator">Workspace</a>
+</nav>
   <main class="page-content">
-    <p class="eyebrow">PLAYFORM / POLICIES</p><h1 class="policy-title">Privacy notice.</h1>
+    <p class="eyebrow">ARVANT / POLICIES</p><h1 class="policy-title">Privacy notice.</h1>
     <div class="policy-draft"><strong>DRAFT — parent/owner review required.</strong> This is a working outline, not a final privacy policy or legal advice. The store must not accept real orders until the responsible business owner completes and approves this page for the applicable jurisdiction.</div>
     <h2>Information used in this preview</h2>
     <p>When customer accounts and support are enabled, the service may process account email addresses, account/profile information, support messages and information needed to show the signed-in customer's own order history. The preview cart stores product identifiers and quantities in the visitor's browser storage.</p>
     <h2>Payments</h2>
-    <p>Payment collection is not implemented in this version. No card details are collected by PLAYFORM through this preview. Any future payment provider, data shared with that provider, and the final payment flow must be described here before checkout is enabled.</p>
+    <p>Payment collection is not implemented in this version. No card details are collected by ARVANT through this preview. Any future payment provider, data shared with that provider, and the final payment flow must be described here before checkout is enabled.</p>
     <h2>Product fulfilment and suppliers</h2>
     <p>The current preview does not create supplier orders or send customer addresses to CJdropshipping. Before fulfilment is enabled, the owner must document what customer information is shared with suppliers, why it is needed, and where it may be processed.</p>
     <h2>Retention, access and contact</h2>
@@ -30,6 +43,6 @@
     <h2>Before launch</h2>
     <p>Parent/owner: confirm the applicable laws, age-related requirements, privacy contact, data retention, hosting and supplier disclosures, incident response process and final approved wording. Remove this draft banner only after that review is complete.</p>
   </main>
-  <footer><a class="brand" href="index.html"><span class="brand-mark">P</span> PLAYFORM<span class="brand-dot">.</span></a><p>Useful finds for everyday spaces.</p><span><a href="terms.html">Terms</a> · <a href="returns.html">Returns</a> · <a href="contact.html">Contact</a></span></footer>
+  <footer><a class="brand" href="index.html"><span class="brand-mark">A</span> ARVANT<span class="brand-dot">.</span></a><p>Useful finds for everyday spaces.</p><span><a href="terms.html">Terms</a> · <a href="returns.html">Returns</a> · <a href="contact.html">Contact</a></span></footer>
   <script src="script.js"></script><script type="module" src="store.js"></script>
 </body></html>

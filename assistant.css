@@ -1,0 +1,28 @@
+#pf-assistant-root{position:fixed;z-index:9998;top:145px;right:18px;font-family:"DM Sans",Arial,sans-serif;color:#17191d}
+.pf-assistant-launcher{display:flex;align-items:center;gap:8px;border:1px solid #17191d;border-radius:6px;background:#17191d;color:#fff;padding:9px 13px 9px 9px;box-shadow:0 8px 24px #10182030;cursor:pointer;font:800 9px "DM Sans",Arial,sans-serif;letter-spacing:.01em;transition:transform .15s,background .15s}
+.pf-assistant-launcher:hover{transform:translateY(-2px);background:#303942}
+.pf-assistant-mark{display:grid;place-items:center;width:25px;height:25px;border-radius:5px;background:#fff;color:#293d51;font-size:14px}
+.pf-assistant-panel{position:absolute;right:0;top:43px;width:370px;max-width:calc(100vw - 22px);height:min(550px,calc(100vh - 175px));min-height:320px;background:#fff;border:1px solid #e2e6ea;border-radius:9px;box-shadow:0 22px 70px #11182035;display:flex;flex-direction:column;overflow:hidden}
+.pf-assistant-panel[hidden]{display:none}
+.pf-assistant-head{background:#17191d;color:#f8f9fa;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pf-assistant-brand{display:flex;align-items:center;gap:9px}
+.pf-assistant-logo{width:30px;height:30px;border-radius:6px;display:grid;place-items:center;background:#fff;color:#17191d;font:800 11px "Space Grotesk",Arial,sans-serif}
+.pf-assistant-head strong{font-size:11px;display:block}
+.pf-assistant-head small{font-size:8px;color:#b4bdc5;display:block;margin-top:3px}
+.pf-assistant-close{border:0;background:#ffffff18;color:#fff;border-radius:5px;width:28px;height:28px;font-size:17px;cursor:pointer}
+.pf-assistant-messages{padding:14px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px;background:#fafbfc}
+.pf-chat-bubble{max-width:90%;padding:10px 12px;border-radius:7px;font-size:10px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.pf-chat-bubble.bot{background:#edf1f5;color:#34414d;align-self:flex-start;border-bottom-left-radius:2px}
+.pf-chat-bubble.user{background:#17191d;color:#fff;align-self:flex-end;border-bottom-right-radius:2px}
+.pf-chat-suggestions{display:grid;gap:6px;margin-top:2px}
+.pf-chat-suggestion{display:flex;align-items:center;gap:9px;padding:9px;border:1px solid #e3e7eb;border-radius:6px;background:#fff;color:#17191d;text-decoration:none}
+.pf-chat-suggestion:hover{border-color:#aebbc8;background:#f8f9fa}
+.pf-chat-suggestion span{font-size:9px;font-weight:700;flex:1}
+.pf-chat-suggestion small{font-size:8px;color:#78828c}
+.pf-assistant-form{padding:10px;border-top:1px solid #e5e8eb;display:flex;gap:7px;background:#fff}
+.pf-assistant-form input{min-width:0;flex:1;border:1px solid #dce1e6;border-radius:5px;padding:10px 11px;font:10px "DM Sans",Arial,sans-serif;outline:none}
+.pf-assistant-form input:focus{border-color:#8294a6;box-shadow:0 0 0 3px #bac5d01f}
+.pf-assistant-form button{border:0;border-radius:5px;width:39px;background:#17191d;color:#fff;font-size:14px;font-weight:900;cursor:pointer}
+.pf-assistant-foot{padding:0 13px 9px;background:#fff;color:#858d95;font-size:7px}
+@media(max-width:800px){#pf-assistant-root{top:115px;right:10px}.pf-assistant-launcher{padding:8px 10px 8px 8px;font-size:8px}.pf-assistant-mark{width:23px;height:23px}.pf-assistant-panel{top:39px}}
+@media(max-width:540px){#pf-assistant-root{top:auto;bottom:17px;right:12px}.pf-assistant-launcher{padding:9px 12px 9px 9px;font-size:9px;box-shadow:0 7px 24px #1018203d}.pf-assistant-panel{top:auto;bottom:43px;right:0;width:calc(100vw - 24px);height:min(560px,calc(100vh - 150px));min-height:300px}}

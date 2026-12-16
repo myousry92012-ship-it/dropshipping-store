@@ -1,82 +1,52 @@
-# PLAYFORM AI Workforce Plan
+# PLAYFORM Marketplace and AI Workforce
 
-Status: architecture proposal; no agents are deployed by this document.
+Status: marketplace redesign and a first manual agent-execution path are implemented on the preview branch. Model execution is OFF by default and requires parent/owner setup.
 
 ## Leadership
-- **ChatGPT — strategic boss/advisor:** works with the owner on priorities and major decisions during ChatGPT sessions. ChatGPT is not a background service and must not be represented as continuously online.
-- **Manager Agent — operations coordinator:** the application-side coordinator when scheduled or invoked. It creates tasks, delegates to specialists, checks results, escalates blockers and prepares reports.
-- **Specialist agents:** narrowly scoped research and draft workflows, with no unrestricted store access.
+- ChatGPT is the strategic advisor during active sessions; it is not an always-on background process.
+- The Manager Agent reviews the queue, prioritises tasks and dispatches the next queued task to its allowlisted specialist when a parent/owner manually runs it.
+- Specialists return reports and draft work for review. None may independently change customer-facing or financial systems.
 
-The owner remains the decision-maker. Business setup, financial commitments and legal/policy decisions require adult parent/guardian review.
+## Marketplace
+- Ten departments and 100 browseable categories are defined in categories.js.
+- Homepage, shop page, search, category filters and product details use the marketplace layout.
+- The catalogue and shopping assistant only use products returned by the verified public catalogue API.
+- A category is not a product listing. Empty categories stay empty until a real supplier product passes exact-variant, quality, inventory, shipping, pricing and parent/owner checks.
+- The public shopping assistant is shown at the top-right of storefront pages. It can search approved catalogue products and answer discovery questions; it does not access private accounts or fulfilment data.
 
-## Specialist roster
+## Specialist team
+1. Product Research — CJ product catalogue search (when the server-only CJ key exists), candidate evidence and catalogue readiness.
+2. Social Media — original post ideas, scripts, captions and calendars; draft only.
+3. Website Updater — navigation, UX, search, product copy and merchandising change plans; no direct deployment.
+4. Customer Support — verified replies and escalation; no order changes.
+5. Competitor Intelligence — analysis of supplied public evidence; no unsupported claim of live browsing.
+6. Trend Intelligence — analysis of supplied trend evidence; no invented current trend claims.
+7. Order & Fulfilment Monitor — read-only exception analysis.
+8. Inventory & Pricing — verified inventory/cost analysis; suggestions only.
+9. SEO — metadata, copy and internal-link drafts.
+10. Business Analyst — aggregate metrics analysis.
+11. Security & Quality — privacy, permission, reliability and release reviews.
+12. Manager Agent — queue prioritisation and orchestration.
 
-| # | Agent | Responsibility | Default access |
-|---|---|---|---|
-| 1 | Product Research | Candidate products, supplier variants, evidence and draft landed-cost scenarios | Read-only catalogue; drafts only |
-| 2 | Social Media | Content ideas, scripts, captions, creative briefs and calendars | Draft only; no publishing |
-| 3 | Website Updater | Product-page, merchandising, copy and UX proposals | Preview/draft only |
-| 4 | Customer Support | Verified policy/order answers and ticket classification | Customer-scoped read; escalate sensitive cases |
-| 5 | Competitor Intelligence | Public competitor assortment, positioning, pricing and offers | Public research only |
-| 6 | Trend Intelligence | Emerging product/content trends with evidence and confidence | Research only |
-| 7 | Order & Fulfilment Monitor | Order and tracking exceptions | Read-only; no supplier orders |
-| 8 | Inventory & Pricing | Verified stock, supplier-cost changes and draft margin calculations | Read-only; suggestions only |
-| 9 | SEO | Metadata, search intent, internal links and content opportunities | Recommendations/drafts only |
-| 10 | Business Analyst | Aggregate traffic, sales and support metrics when connected | Aggregate/read-only |
-| 11 | Security & Quality | Errors, permissions, risky changes and operational alerts | Read-only; may raise alerts |
-
-## Build order
-
-**Phase A:** Manager Agent and shared task/approval framework, alongside Product Research, Social Media, Website Updater and Customer Support.
-
-**Phase B:** Competitor Intelligence, Trend Intelligence, Order & Fulfilment Monitor, Inventory & Pricing, SEO, Business Analyst, Security & Quality.
-
-## Shared operating loop
-
-1. A scheduled trigger or owner request creates a Manager task.
-2. The manager chooses an allowlisted specialist and provides only the minimum scoped context.
-3. The specialist returns a structured result: summary, evidence/source links, confidence, risks, proposed next step and approval requirement.
-4. The manager validates scope, records the result and routes it to review.
-5. The owner reviews recommendations in the AI Control Centre. Approved changes are executed by separate, narrowly scoped actions—not arbitrary model-generated code.
-6. Runs record status, timestamps, model/provider metadata, safe summaries and errors. Never store API keys, passwords, payment data or unnecessary customer personal information in agent logs.
+## Manual execution
+- Owner-created tasks enter an allowlisted queue.
+- The parent/owner signs in to AI Control Centre and manually runs one queued task.
+- The selected specialist receives the prompt and minimum scoped data, then saves a result report.
+- Product Research can query CJ for up to 20 Canada-filtered supplier candidates when CJ_API_KEY is configured.
+- The Product Research report includes a readiness planning signal: at least 25 parent-approved products with fresh stock/shipping checks across at least 5 categories. This is not automatic launch permission.
+- Daily model-run limits are enforced from agent_controls.
+- Scheduled or always-on scanning is not enabled in this milestone. It requires a separately configured scheduler, plan/cost review and parent/owner approval.
 
 ## Approval boundaries
+No agent can autonomously publish products, change prices, modify production website code, schedule or publish social posts, send non-routine customer messages, issue refunds, cancel/change orders, place supplier orders, pay suppliers, capture/refund payments, change Stripe settings, change access roles or change store safety controls.
+Finance, legal, payment, supplier and public-release setup requires adult parent/guardian review.
 
-Every agent is advisory and draft-only until the parent/owner completes business, policy and integration review.
+Existing safety defaults remain authoritative: emergency stop ON, new orders OFF, payments OFF, supplier auto-pay OFF and manual review ON. AI runs and scheduled runs default OFF.
 
-Explicit owner approval is always required for:
-- Publishing or materially changing public website content/products.
-- Changing retail prices, discounts or customer-facing claims.
-- Publishing or scheduling social posts.
-- Sending non-routine customer messages or making commitments.
-- Refunds, cancellations, address changes or order edits.
-- Supplier orders/payments, payment capture/refunds or payment settings.
-- Credentials, access roles, security settings, emergency-stop state or production configuration.
-
-Financial, legal, payment and supplier-side setup also requires adult parent/guardian involvement. Existing safe defaults remain authoritative: emergency stop ON, new orders OFF, payments OFF, supplier auto-pay OFF and manual review ON. No agent may change these controls.
-
-## Technical foundation
-
-Keep the current pre-Stripe backend and server-side API pattern. Do not rebuild the storefront or expose secrets in browser code.
-
-Add incrementally:
-- Agent task, run, approval and AI-control tables.
-- A Manager service that dispatches only to an allowlisted registry.
-- Authenticated admin APIs and a Control Centre for queue, health, history and approvals.
-- Scheduled triggers only after owner configuration and testing. Jobs must be idempotent, bounded, observable and safe to retry.
-
-Use existing Supabase authentication and owner_admin checks. Apply row-level security. Privileged credentials stay server-side.
-
-## Reliability and cost controls
-
-- Begin with manual runs and small daily limits; schedules come later.
-- Per-run token, time and retry limits.
-- Deduplicate scheduled tasks and use idempotency keys for writes.
-- Require evidence for factual research; label missing/stale data.
-- Keep an AI-run kill switch separate from the store emergency stop.
-- Fail closed if auth, policy controls, data or model provider is unavailable.
-- Monitor model usage and cost before increasing run frequency.
-
-## First milestone
-
-Build the Control Centre shell and shared task/approval data model, then the Manager Agent in manual-run mode. Add Product Research (read-only), Social Media (draft-only), Website Updater (preview-only) and Customer Support (verified, customer-scoped support) one at a time. No Stripe, checkout, supplier order placement or automated money movement in this milestone.
+## Reliability
+- All specialist names are allowlisted; inputs and outputs are bounded.
+- Queue claiming uses a conditional status update to reduce duplicate concurrent runs.
+- Product Research gets supplier candidate data only; candidates are not imported or published.
+- Research must separate facts, estimates and unknowns.
+- Fail closed if auth, database controls, model credentials or required supplier credentials are missing.
+- No customer personal data belongs in general research tasks.
