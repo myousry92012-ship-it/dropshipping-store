@@ -25,6 +25,7 @@ grant select on public.product_agent_state to authenticated;
 -- Supabase Cron invokes a private Vercel route every minute. The route itself
 -- remains paused unless owner controls and server-side credentials are enabled.
 create extension if not exists pg_cron;
+create schema if not exists net;
 create extension if not exists pg_net with schema net;
 
 select cron.schedule(
