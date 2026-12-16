@@ -139,7 +139,6 @@ async function runProductResearch(db:any,openaiKey:string,cjKey:string,task:any,
   const scored=await aiResponse(openaiKey,"product_research","Rank these supplier candidates by usefulness and ARVANT category fit. Respond as JSON with a products array, each item containing pid, score 0-100, rationale. Only select clearly relevant products.",candidates.map((p:any)=>({pid:p.pid,title:p.title,category:p.category,supplierCostUsd:p.supplierCostUsd,verifiedInventory:p.verifiedInventory})),1800);
   const clean=scored.text.trim().replace("```json","").replace("```","").trim();
   const parsed=JSON.parse(clean);
-  const parsed=JSON.parse(match[0]);
   if(!Array.isArray(parsed.products))throw new Error("Product ranking returned no product list.");
   selected=parsed.products.filter((p:any)=>p&&typeof p.pid==="string"&&Number(p.score)>=70)
    .map((p:any)=>({pid:p.pid,score:Math.max(0,Math.min(100,Number(p.score)||0)),rationale:String(p.rationale||"").slice(0,400)}));
