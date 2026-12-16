@@ -1,52 +1,55 @@
-# PLAYFORM Marketplace and AI Workforce
+# ARVANT marketplace and AI workforce
 
-Status: marketplace redesign and a first manual agent-execution path are implemented on the preview branch. Model execution is OFF by default and requires parent/owner setup.
+Status: the hosted 12-agent workforce, Supabase minute scheduler, product draft-import worker, owner controls and operational schedule are implemented on the isolated preview branch. Supabase worker health has been verified in paused mode. Live AI execution remains OFF until a parent/owner configures credentials and chooses a usage limit.
 
-## Leadership
-- ChatGPT is the strategic advisor during active sessions; it is not an always-on background process.
-- The Manager Agent reviews the queue, prioritises tasks and dispatches the next queued task to its allowlisted specialist when a parent/owner manually runs it.
-- Specialists return reports and draft work for review. None may independently change customer-facing or financial systems.
+## Leadership and hosting
+
+- ChatGPT is the strategic advisor during active sessions; it is not itself an always-on background process.
+- Supabase Cron wakes the Edge Function every minute. The scheduler, worker lock, tasks and reports are hosted, so the user's computer can be shut down.
+- The Manager Agent reviews the work queue and operations snapshot. Specialists run as scheduled tasks and return reviewable reports.
+- One queued AI task is dispatched per worker tick, subject to the owner-configured daily cap (currently 5 AI runs per 24 hours).
+- All results are saved to Supabase and are visible from the parent/owner AI Control Centre.
 
 ## Marketplace
-- Ten departments and 100 browseable categories are defined in categories.js.
+
+- Ten departments and 100 browseable categories are defined in `categories.js`.
 - Homepage, shop page, search, category filters and product details use the marketplace layout.
-- The catalogue and shopping assistant only use products returned by the verified public catalogue API.
-- A category is not a product listing. Empty categories stay empty until a real supplier product passes exact-variant, quality, inventory, shipping, pricing and parent/owner checks.
-- The public shopping assistant is shown at the top-right of storefront pages. It can search approved catalogue products and answer discovery questions; it does not access private accounts or fulfilment data.
+- The public catalogue only uses approved products returned by the verified catalogue API.
+- Product Research automatically adds qualifying discoveries to the internal catalogue as draft records. Drafts are not visible to customers until the parent/owner verifies exact variant, quality, compliance, stock, destination shipping, price and landed cost, then explicitly publishes.
+- The top-right shopping assistant supports approved catalogue discovery; it does not access private accounts or fulfilment data.
 
 ## Specialist team
-1. Product Research — CJ product catalogue search (when the server-only CJ key exists), candidate evidence and catalogue readiness.
-2. Social Media — original post ideas, scripts, captions and calendars; draft only.
-3. Website Updater — navigation, UX, search, product copy and merchandising change plans; no direct deployment.
-4. Customer Support — verified replies and escalation; no order changes.
-5. Competitor Intelligence — analysis of supplied public evidence; no unsupported claim of live browsing.
-6. Trend Intelligence — analysis of supplied trend evidence; no invented current trend claims.
-7. Order & Fulfilment Monitor — read-only exception analysis.
-8. Inventory & Pricing — verified inventory/cost analysis; suggestions only.
-9. SEO — metadata, copy and internal-link drafts.
-10. Business Analyst — aggregate metrics analysis.
-11. Security & Quality — privacy, permission, reliability and release reviews.
-12. Manager Agent — queue prioritisation and orchestration.
 
-## Manual execution
-- Owner-created tasks enter an allowlisted queue.
-- The parent/owner signs in to AI Control Centre and manually runs one queued task.
-- The selected specialist receives the prompt and minimum scoped data, then saves a result report.
-- Product Research can query CJ for up to 20 Canada-filtered supplier candidates when CJ_API_KEY is configured.
-- The Product Research report includes a readiness planning signal: at least 25 parent-approved products with fresh stock/shipping checks across at least 5 categories. This is not automatic launch permission.
-- Daily model-run limits are enforced from agent_controls.
-- Scheduled or always-on scanning is not enabled in this milestone. It requires a separately configured scheduler, plan/cost review and parent/owner approval.
+1. Product Research — scheduled CJ catalogue discovery and automatic draft imports.
+2. Social Media — original post ideas, scripts, captions and calendars; draft only.
+3. Website Updater — UX, navigation, merchandising and accessibility change plans.
+4. Customer Support — aggregate ticket review and safe response guidance; no order actions.
+5. Competitor Intelligence — evidence-only analysis; no invented live findings.
+6. Trend Intelligence — evidence-only analysis; no unsupported trend claims.
+7. Order & Fulfilment Monitor — read-only status and exception review.
+8. Inventory & Pricing — stock/cost freshness and catalogue completeness; no price changes.
+9. SEO — metadata, category and product copy drafts.
+10. Business Analyst — aggregate metrics analysis.
+11. Security & Quality — permissions, privacy, reliability and release checks.
+12. Manager Agent — prioritisation and queue coordination.
+
+## Default cadence
+
+Manager 5m; Product Research 60m; Customer Support 5m; Order Monitor 5m; Inventory/Pricing 30m; Social Media 6h; Website Updater 12h; Competitor and Trend Intelligence 12h; Business Analyst 12h; Security & Quality 6h; SEO 24h. These schedules create tasks; they do not guarantee an AI call at every due time because the global daily cap and integrations are enforced.
 
 ## Approval boundaries
-No agent can autonomously publish products, change prices, modify production website code, schedule or publish social posts, send non-routine customer messages, issue refunds, cancel/change orders, place supplier orders, pay suppliers, capture/refund payments, change Stripe settings, change access roles or change store safety controls.
-Finance, legal, payment, supplier and public-release setup requires adult parent/guardian review.
 
-Existing safety defaults remain authoritative: emergency stop ON, new orders OFF, payments OFF, supplier auto-pay OFF and manual review ON. AI runs and scheduled runs default OFF.
+No agent autonomously publishes products or social posts, deploys public website changes, changes customer prices, sends non-routine customer commitments, refunds payments, cancels or edits orders, places supplier orders, pays suppliers, or changes payment/checkout settings. Finance, legal, payment, supplier and production-release setup requires adult parent/guardian review.
+
+Existing store safeguards remain authoritative: emergency stop ON, new orders OFF, payments OFF, supplier auto-pay OFF and manual review ON. AI model runs, scheduled runs and the background workforce default OFF.
 
 ## Reliability
-- All specialist names are allowlisted; inputs and outputs are bounded.
-- Queue claiming uses a conditional status update to reduce duplicate concurrent runs.
-- Product Research gets supplier candidate data only; candidates are not imported or published.
-- Research must separate facts, estimates and unknowns.
-- Fail closed if auth, database controls, model credentials or required supplier credentials are missing.
-- No customer personal data belongs in general research tasks.
+
+- Agent names and task types are allowlisted.
+- Input/output sizes are bounded; reports distinguish facts from assumptions and unknowns.
+- Worker authentication uses a secret held in Supabase Vault.
+- Database locks and conditional task claims reduce duplicate processing.
+- Product supplier IDs are deduplicated before draft insertion.
+- Fail closed when controls, model credentials or CJ credentials are unavailable.
+- General research agents use aggregate operational data only; avoid unnecessary customer personal data.
+- Competitor and trend agents must not claim real-time research without connected, fresh evidence.
