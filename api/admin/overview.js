@@ -90,6 +90,11 @@ export default async function handler(req,res){
     const allowed=["ai_runs_enabled","manual_runs_enabled","scheduled_runs_enabled","background_agents_enabled","product_discovery_enabled"];
     const patch={};
     for(const key of allowed)if(typeof body[key]==="boolean")patch[key]=body[key];
+    if(Object.prototype.hasOwnProperty.call(body,"max_runs_per_day")){
+      const daily=Number(body.max_runs_per_day);
+      if(!Number.isInteger(daily)||daily<1||daily>100)return sendJson(res,400,{error:"Daily AI run limit must be a whole number from 1 to 100."});
+      patch.max_runs_per_day=daily;
+    }
     if(!Object.keys(patch).length)return sendJson(res,400,{error:"No valid control changes were supplied."});
     const current=ctrl.data;
     const next={...current,...patch};
