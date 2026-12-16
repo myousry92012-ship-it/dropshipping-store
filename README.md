@@ -1,28 +1,21 @@
-# PLAYFORM — dropshipping storefront
+# ARVANT — marketplace preview
 
-A responsive, pre-launch storefront concept for a gaming-setup accessories brand.
+ARVANT is a pre-launch, multi-department ecommerce marketplace prototype with a customer storefront, product catalogue, cart preview, account/support areas, owner dashboard and hosted AI operations.
 
-## Run locally
-Open `index.html` in a browser, or use the VS Code Live Server extension.
+## Preview and code
 
-## Current status
-- Responsive landing page built with HTML, CSS and vanilla JavaScript.
-- No checkout, payment collection, customer data collection or live product claims.
-- Product concepts are placeholders while supplier costs, quality, compatibility, shipping and demand are validated.
+- Storefront preview is deployed from the `arvant-background-product-agent` branch.
+- Source repository: `myousry92012-ship-it/dropshipping-store`.
+- The background workforce and product discovery setup is described in `BACKGROUND_PRODUCT_AGENT.md` and `AGENT_OPERATIONS.md`.
 
-## Before anything is listed for sale
-1. Re-check supplier stock, exact variants, product photos and shipping to the target country.
-2. Calculate the full delivered cost, payment fees, taxes, refunds and a realistic margin.
-3. Verify product compatibility and quality; do not advertise unverified claims.
-4. Validate demand with organic content before spending money.
-5. Set up sales, payment processing and legal/tax requirements with a parent or guardian, since the project owner is under 18.
+## Hosted AI workforce
 
-## Brand note
-PLAYFORM is a temporary working name and can be changed after checking name and domain availability.
+A Supabase Cron job wakes the hosted Edge Function every minute. It schedules 12 specialists at different intervals and stores their tasks and reports in Supabase. Product Research can search CJ's supplier catalogue and automatically add approved-relevance candidates to the internal product catalogue as drafts. Drafts do not become public listings automatically.
 
+The AI workforce is paused by default. An adult parent/owner must configure OpenAI and CJ credentials, review cost limits and enable the controls in `/ai-control.html`. The scheduler continues independently of the user's computer once correctly configured.
 
-## Pre-Stripe implementation
+## Testing and launch boundaries
 
-The `playform-safe-backend` branch contains the customer shop/product/cart preview, customer accounts and own-order history, parent admin catalogue tools, support tickets/history, emergency-stop controls, Supabase schema and read-only CJ catalogue search. All product ideas remain research-only until a parent approves the exact variant and verifies stock, shipping, price and sample quality.
+This branch is a preview, not a live store. Payments, real customer order creation, supplier order placement and supplier auto-pay are disabled. Any future order/tracking simulation must be visibly marked as a demo. Product publication requires parent/owner verification of exact variants, quality, stock, destination shipping, product compliance, landed cost and pricing.
 
-The checkout deliberately stops before Stripe. No customer orders, card payments, CJ supplier orders or supplier payments can be created by this version. See `BACKEND_SETUP.md` for the Preview setup and production handoff.
+See `BACKEND_SETUP.md`, `BACKGROUND_PRODUCT_AGENT.md` and `OPERATIONS_AND_SAFETY.md` before making any live account or launch changes.
