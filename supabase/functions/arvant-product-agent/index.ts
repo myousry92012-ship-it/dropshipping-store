@@ -51,7 +51,7 @@ const DEFAULT_PROMPTS: Record<string,string> = {
  security_quality:"Review system controls and recent agent failures. Identify security and reliability risks."
 };
 const json=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{"content-type":"application/json","cache-control":"no-store"}});
-function outputText(payload:any){return(payload.output||[]).flatMap((item:any)=>(item.content||[]).filter((part:any)=>part.type==="output_text"&&part.text).map((part:any)=>part.text)).join("\\n").trim();}
+function outputText(payload:any){return(payload.output||[]).flatMap((item:any)=>(item.content||[]).filter((part:any)=>part.type==="output_text"&&part.text).map((part:any)=>part.text)).join(String.fromCharCode(10)).trim();}
 function slugify(value:string){return value.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,55);}
 function productCategory(term:string){
  if(/car|vehicle/i.test(term))return "Automotive Accessories";
@@ -137,7 +137,7 @@ async function runProductResearch(db:any,openaiKey:string,cjKey:string,task:any,
  let selected:any[]=[];
  if(candidates.length){
   const scored=await aiResponse(openaiKey,"product_research","Rank these supplier candidates by usefulness and ARVANT category fit. Respond as JSON with a products array, each item containing pid, score 0-100, rationale. Only select clearly relevant products.",candidates.map((p:any)=>({pid:p.pid,title:p.title,category:p.category,supplierCostUsd:p.supplierCostUsd,verifiedInventory:p.verifiedInventory})),1800);
-  const clean=scored.text.trim().replace(/^```json\\s*/i,"").replace(/```$/,"");
+  const clean=scored.text.trim().replace("```json","").replace("```","").trim();
   const parsed=JSON.parse(clean);
   const parsed=JSON.parse(match[0]);
   if(!Array.isArray(parsed.products))throw new Error("Product ranking returned no product list.");
