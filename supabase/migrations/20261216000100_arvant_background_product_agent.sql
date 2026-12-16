@@ -31,7 +31,7 @@ select cron.schedule(
   'arvant-product-discovery-minute',
   '* * * * *',
   $job$
-    select extensions.http_post(
+    select net.http_post(
       url := (select decrypted_secret from vault.decrypted_secrets where name = 'arvant_product_agent_url' limit 1),
       headers := jsonb_build_object(
         'Content-Type', 'application/json',
