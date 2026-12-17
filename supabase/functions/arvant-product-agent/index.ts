@@ -230,6 +230,25 @@ Deno.serve(async(req:Request)=>{
    await db.from("agent_worker_state").update({last_tick_at:new Date().toISOString(),last_status:"paused"}).eq("id",1);
    return json({status:"paused",message:"Hosted agent workforce is paused in owner controls."},202);
   }
+
+  // Do not enqueue jobs until the parent/owner has configured the AI provider.
+  const openai = Deno.env.get("OPENAI_API_KEY") || "";
+  if(!openai){
+   await db.from("agent_worker_state").update({last_tick_at:new Date().toISOString(),last_status:"waiting_for_openai_key"}).eq("id",1);
+   return json({status:"waiting_for_credentials",message:"OPENAI_API_KEY must be configured by the owner. No scheduled tasks were enqueued."},202);
+  }
+
+  // Stop schedule generation at the daily spend/run cap so paused work cannot
+  // accumulate into an unbounded queue while the worker continues waking.
+  const since = new Date(Date.now()-86400000).toISOString();
+  const daily = await db.from("agent_runs").select("id",{count:"exact",head:true}).gte("created_at",since);
+  if(daily.error)throw daily.error;
+  const maxRuns = Math.max(1,Math.min(100,Number(controls.max_runs_per_day)||5));
+  if((daily.count||0)>=maxRuns){
+   await db.from("agent_worker_state").update({last_tick_at:new Date().toISOString(),last_status:"daily_limit"}).eq("id",1);
+   return json({status:"daily_limit",message:"Daily AI run limit reached; no new scheduled tasks were enqueued."},202);
+  }
+
   const now=new Date(),lock=await db.from("agent_worker_state").update({lock_until:new Date(now.getTime()+55000).toISOString(),last_tick_at:now.toISOString()}).eq("id",1).lt("lock_until",now.toISOString()).select("id").maybeSingle();
   if(lock.error)throw lock.error;if(!lock.data)return json({status:"busy"},202);locked=true;
 
@@ -248,12 +267,6 @@ Deno.serve(async(req:Request)=>{
    if(task.error&&task.error.code!=="23505")throw task.error;
   }
 
-  const openai=Deno.env.get("OPENAI_API_KEY")||"";
-  const cj=Deno.env.get("CJ_API_KEY")||"";
-  if(!openai){
-   await db.from("agent_worker_state").update({last_status:"waiting_for_openai_key"}).eq("id",1);
-   return json({status:"waiting_for_credentials",message:"OPENAI_API_KEY must be configured by the owner. Scheduled tasks remain queued."},202);
-  }
   const next=await processNext(db,controls);
   await db.from("agent_worker_state").update({last_status:next.status}).eq("id",1);
   return json({status:next.status,agent:next.agent,summary:next.summary||next.message});
