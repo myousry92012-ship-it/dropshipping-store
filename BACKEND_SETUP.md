@@ -1,97 +1,119 @@
-# PLAYFORM backend setup (safe preview branch)
+# ARVANT backend setup — preview environment
 
-All code changes are on `playform-safe-backend`. The original `main` branch has not been changed. Keep this as a Vercel Preview deployment; do not promote it to Production yet.
+This is the **preview-only** backend branch: `arvant-background-product-agent`. The production branch remains `main`; do not merge or promote this branch to production yet.
 
-## What is included
+## Current implementation
 
-- Customer storefront, product pages and a browser-local preview cart.
-- Customer sign-in/account and own-order history page.
-- Support chat history and human-review ticket creation.
-- Parent-only admin dashboard, product draft controls, alerts and emergency stop.
+- Multi-department ARVANT storefront with search, product/category pages, cart preview, account and support pages.
+- Customer authentication and own-order history endpoints.
+- Parent-only admin dashboard, draft-product controls, alerts and emergency stop.
 - Supabase schema with customer/admin roles and row-level security.
-- Server-side Vercel API routes, order-safety checks and read-only CJ catalogue inspection.
-- No live checkout, Stripe charges, customer order creation, CJ order submission or supplier payment.
+- Server-side Vercel API routes, support assistant, order-safety checks and CJ read-only catalogue inspection.
+- 12 specialist agent definitions, a Supabase Cron job that wakes every minute, a Supabase Edge Function worker, task/run/approval tables and the owner AI Control Centre.
+- Product Research can create internal draft catalogue candidates only. It cannot publish or price them.
 
-## 1. Supabase — parent/owner setup
+The worker is deployed and its Cron heartbeat is active, but AI and product discovery controls are intentionally OFF. A successful deployment does not mean model runs have started.
 
-A parent/guardian should perform the database and owner-account steps.
+## Parent/guardian setup required
 
-1. Open the PLAYFORM Supabase project and go to **SQL Editor**.
-2. Review and run these migrations in timestamp order:
-   - `supabase/migrations/20261212000100_playform_initial_schema.sql`
-   - `supabase/migrations/20261212000200_seed_sample_candidate.sql`
-   - `supabase/migrations/20261214000100_agent_workforce_foundation.sql`
-3. In **Authentication → URL Configuration**, set the Site URL to the Vercel Preview branch URL and add only the exact Preview redirect URLs needed, including the Preview URL plus `/support.html` and `/account.html`. Do not use a wildcard redirect. Update these URLs again when the final domain is approved.
-4. In **Authentication → Providers**, enable email/password and email confirmation for customer accounts.
-5. The parent creates and signs into their own account using the support or account page.
-6. After the parent profile exists, the parent runs this SQL, replacing the placeholder with the parent's exact email:
-   
-   ```sql
-   update public.profiles p
-   set role = 'owner_admin'
-   from auth.users u
-   where p.id = u.id
-     and lower(u.email) = lower('PARENT_EMAIL_HERE');
-   ```
+A parent/guardian must own the connected business/provider accounts, approve any paid API use, configure credentials directly in the provider dashboards, and complete the account/launch review. Do not share passwords or API keys in ChatGPT, GitHub, browser screenshots or client-side code.
 
-7. Verify that only the parent's profile has `owner_admin`. Do not promote the teen's account or expose owner access publicly.
+### 1. Supabase project
 
-The second migration creates a **draft-only** sample product candidate. The third creates the AI task/run/approval tables and a separate AI kill switch; AI model runs and scheduled runs start disabled. It does not publish products or enable sales.
+Project URL: `https://tfbamcajwynoqejzehmu.supabase.co`
 
-The AI Control Centre is available at `/ai-control.html` after the third migration is applied. It currently supports owner-only task queueing and read-only task/run/approval status. It does not execute agents yet.
+The schema and migrations are already applied to this project. The database currently has 21 public tables, with RLS enabled on all of them. The hosted Edge Function `arvant-product-agent` is active (version 6), the one-minute Cron job is active, and the two private worker settings are stored in Supabase Vault.
 
-## 2. Vercel Preview environment
+In **Supabase → Edge Functions → Secrets**, a parent/guardian must configure:
+- `OPENAI_API_KEY` — enables AI specialist runs; this may incur usage charges.
+- `CJ_API_KEY` — enables Product Research's read-only supplier catalogue search.
+- `OPENAI_MODEL` — optional; the worker defaults to `gpt-4.1-mini`.
 
-The Vercel project is `playform-prelaunch`, linked to this GitHub repository. The Preview branch is `playform-safe-backend`; the Production branch remains `main`.
+The worker obtains its Supabase URL and server-side runtime key from the Supabase Edge Function environment. Never put a service/secret key in browser JavaScript.
 
-The Preview environment currently has `SUPABASE_URL` and `SUPABASE_ANON_KEY`. A parent/owner must add the following directly in Vercel → Project Settings → Environment Variables, targeting **Preview** and the `playform-safe-backend` branch:
+### 2. Vercel Preview environment
 
-- `SUPABASE_SECRET_KEY` — the Supabase server-only secret key (`sb_secret_...`).
+Vercel project: `playform-prelaunch`  
+GitHub branch: `arvant-background-product-agent`
 
-The code also accepts the legacy `SUPABASE_SERVICE_ROLE_KEY` if the project uses the old service-role key. Prefer the current secret key. This key bypasses row-level security and must remain server-only. Never put it in HTML/JS, GitHub, screenshots, or ChatGPT.
+The Preview deployment currently builds successfully, but the Preview branch environment values are empty/not configured. A parent/guardian must set these in **Vercel → Project Settings → Environment Variables**, targeting Preview and this exact branch:
 
-Optional integrations, also Preview-only until separately reviewed:
+- `SUPABASE_URL` — the Supabase project URL above.
+- `SUPABASE_ANON_KEY` — the project's public anon/publishable client key.
+- `SUPABASE_SECRET_KEY` — the server-only Supabase secret key (`sb_secret_...`); keep it server-only.
+- `OPENAI_API_KEY` — needed by the Vercel chatbot and manual AI Control Centre run endpoint; it is a paid integration.
+- `OPENAI_MODEL` — optional model override.
+- `CJ_API_KEY` — needed by the Vercel admin's read-only CJ catalogue integration and Product Research manual route.
 
-- `CJ_API_KEY` — parent-owned CJ API credential for read-only product search/detail/inventory. The ChatGPT CJ connector is not the website's runtime credential.
-- `OPENAI_API_KEY` — enables AI-generated support replies. Without it, the support endpoint saves the customer's message and returns a clear human-review fallback.
-- `OPENAI_MODEL` — optional model override; defaults in code.
+The OpenAI and CJ credentials should also be configured as Supabase Edge Function Secrets as described above, because the hosted worker runs inside Supabase. These values must be entered directly in provider dashboards, never pasted into chat or committed.
 
-Do not add Stripe keys in this phase. No Stripe checkout or webhook code is included.
+Do not add Stripe keys. No Stripe checkout or webhook implementation is included.
 
-## 3. Preview smoke tests
+### 3. Parent owner account
 
-After the parent has applied all three migrations and added the server-only Supabase key:
+1. Confirm Supabase Authentication URL Configuration uses the exact Vercel Preview branch URL and explicit redirect URLs only; do not use a wildcard redirect.
+2. Enable email/password authentication and email confirmation.
+3. A parent/guardian creates and verifies their own account through the preview account/support pages.
+4. Once that profile exists, the parent/guardian uses the Supabase SQL Editor to grant owner access to their own verified account:
 
-1. Open `/api/health`; confirm configuration status is reported without revealing secrets.
-2. Open `/api/system-status`; expected defaults are emergency stop on, new orders off, payments off, supplier auto-pay off and chatbot read-only.
-3. Open `/admin.html` and sign in using the parent's owner account.
-4. Confirm the admin dashboard loads, the product candidate remains a draft, and the emergency stop is active.
-5. Create a separate dummy customer account at `/support.html` and `/account.html`; confirm it cannot access admin data or another customer's records.
-6. Test support messaging. Without an OpenAI key, it should save the message and explain that a human support review is needed.
-7. If the parent adds a CJ API key, test only read-only product search/detail/inventory. Do not create a CJ order or spend supplier funds.
-8. Open `/ai-control.html`; confirm the owner-only sign-in and AI controls load. Create one non-sensitive test task and confirm it appears as queued. Confirm no model run or external action occurs.
-9. Confirm GitHub Actions checks pass. Do not test with real customer data, live funds or real orders.
+```sql
+update public.profiles p
+set role = 'owner_admin'
+from auth.users u
+where p.id = u.id
+  and lower(u.email) = lower('PARENT_EMAIL_HERE');
+```
 
-## 4. Product and legal review
+5. Verify that only the parent/guardian account has `owner_admin`. Do not promote a minor's account or share the owner login.
 
-The product catalogue is not ready for sale. The cable organiser is only a sample candidate. Before any product is published, the parent must verify the exact variant/SKU, request and inspect a sample, check stock, confirm shipping to the actual destination, calculate the complete CAD landed cost, and approve the final price and margin.
+### 4. Enable hosted agents only after setup
 
-The privacy, terms and returns pages are drafts, not final legal policies. The parent must confirm business identity, privacy practices, consumer-protection obligations, taxes, product safety, shipping, returns/refunds and required disclosures before launch.
+The live controls are deliberately set as follows:
+- AI model runs: OFF
+- Scheduled runs: OFF
+- Background agents: OFF
+- Product discovery: OFF
+- Emergency stop: ON
+- New orders, payments and supplier auto-pay: OFF
+- Manual review: ON
+- Supplier spend limits: zero
+- Daily AI run cap: 5
 
-## 5. Safety and Stripe stop line
+After verifying the credentials and cost limits, the parent/guardian can use `/ai-control.html` to enable AI model runs, scheduled runs and background agents. Product Research is a separate switch. Keep payment, order creation and supplier auto-pay disabled.
 
-The database starts with emergency stop on, new orders off, payments off, supplier auto-pay off, manual review on and parent approval unconfirmed. Do not change these defaults merely to make a test pass.
+The worker wakes every minute, schedules 12 specialists according to their individual intervals and processes at most one queued AI task per successful tick. It now avoids creating new scheduled tasks when OpenAI credentials are absent or the daily AI-run cap has been reached. Closing the computer does not stop this hosted schedule.
 
-This phase deliberately does not implement:
-- Stripe checkout, payment forms, payment capture or signed webhooks.
-- Customer order creation or payment collection.
-- CJ supplier order creation, fulfilment submission or supplier payments.
-- Automated refunds, cancellations, address changes or live fulfilment workers.
+### 5. Safe preview tests
 
-Customer support can explain verified information and create human-review tickets. It cannot take payment, issue refunds, edit orders, change addresses or submit supplier orders. See `OPERATIONS_AND_SAFETY.md`.
+After the parent/guardian has completed configuration:
+1. Check `/api/health` (it reports configuration status only, not proof of a successful provider call).
+2. Check `/api/system-status`; expected defaults are emergency stop ON, new orders OFF, payments OFF, supplier auto-pay OFF and chatbot read-only.
+3. Sign in to `/admin.html` using the parent/guardian owner account.
+4. Confirm sample/product research candidates remain drafts.
+5. Use a separate dummy customer account to test account and support access boundaries.
+6. Test the support chatbot with a non-sensitive question.
+7. Use the AI Control Centre to queue a harmless task; enable model runs only after the parent accepts the cost implications.
+8. Verify task/run logs and Cron/Edge Function logs.
+9. Confirm GitHub Actions tests pass.
 
-## 6. Production handoff
+The existing automated CI workflow has passed syntax checks and unit tests on the latest code commits. The latest preview deployment is READY.
 
-There is no need to rebuild the site. After the parent reviews the code and completes Preview tests, the same Draft PR #2 can be reviewed and merged into `main). Production still needs its own environment variables, approved Supabase Site URL/redirect URLs, domain configuration, and a separate adult-led launch review. Keep the Preview branch and Production environment separate.
+## Not implemented — do not treat as live
 
-Stripe is a separate future phase. It should begin with test-mode checkout and verified webhooks only after the parent approves the business, products, policies and account setup. Live payments and supplier fulfilment require separate explicit parent approval.
+- Live Stripe checkout, card collection, payment capture or signed payment webhooks.
+- Customer order creation from checkout.
+- CJ supplier order placement, supplier payment or automated fulfilment submission.
+- Automated refunds, cancellations, address changes or live tracking ingestion.
+- A buyer-facing order/tracking simulation flow; the current cart is a preview cart only.
+
+The order schema and order-safety helper are groundwork, not a functioning checkout. Any future buyer simulation must write clearly labelled test-only data and must never call live payment or supplier APIs.
+
+## Product and launch review
+
+The customer catalogue only shows owner-approved listings with positive CAD retail pricing and fresh stock/shipping checks. A parent/guardian must verify exact SKU/variant, inspect samples, confirm destination shipping and product compliance, calculate the complete landed CAD cost, set the retail price and approve publication.
+
+Privacy, terms and returns pages are drafts, not approved legal policies. A parent/guardian must review business identity, privacy practices, consumer protection, taxes, product safety, shipping and refund obligations before launch.
+
+## Production handoff
+
+Keep this preview branch separate from `main`. Do not promote to production until the parent/guardian has tested the preview, reviewed the security posture, approved the product catalogue and policies, and separately decided whether to create a payment integration. Production requires its own environment variables, auth URLs, domain and launch review.
